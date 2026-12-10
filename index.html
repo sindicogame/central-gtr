@@ -59,12 +59,13 @@ svg{display:block}
 #acc[hidden]{display:none}
 </style>
 <div id="gate" hidden><div class="bx" id="gbx"></div></div>
-<div id="acc" hidden><button id="bImp" hidden title="Importa o leads-completo.json do Backup da Central antiga">Importar backup</button><button id="bSair">Sair</button></div>
+<div id="acc" hidden><button id="bEq" hidden title="Criar e gerenciar os logins da equipe">Equipe</button><button id="bImp" hidden title="Importa o leads-completo.json do Backup da Central antiga">Importar backup</button><button id="bSair">Sair</button></div>
 <input type="file" id="fImp" accept=".json,.zip,application/json,application/zip" hidden>
 <script>
 (function(){
 if (typeof claude !== "undefined") return; // dentro do Claude a página usa o banco do próprio artefato
 const SB_URL = "https://hilluzzpvpxdtamtvcry.supabase.co";
+const DOM_EQ = "equipe.central-gtr.sindicogame.github.io";
 const SB_KEY = "sb_publishable_Mk6jedGSj5c-OogqGK5ezQ_2cELoiKt"; // chave pública; os dados ficam protegidos pelas regras do banco (RLS + 2 etapas)
 const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
 const g = document.getElementById("gate"), bx = document.getElementById("gbx");
@@ -86,13 +87,10 @@ function pedirSenhaNova() {
 }
 function pedirLogin() {
   return new Promise(res => {
-    tela(`<p>Acesso só para a equipe. Entre com o seu e-mail e senha.</p><form id="fl"><label>E-mail</label><input type="email" id="em" autocomplete="username" required><label>Senha</label><input type="password" id="pw" autocomplete="current-password" required><button>Entrar</button><div class="er"></div></form><button class="lk" id="esq">Esqueci a senha</button>`);
+    tela(`<p>Acesso só para a equipe.</p><form id="fl"><label>Usuário</label><input type="text" id="em" autocomplete="username" autocapitalize="none" spellcheck="false" required><label>Senha</label><input type="password" id="pw" autocomplete="current-password" required><button>Entrar</button><div class="er"></div></form><p style="margin:14px 0 0;font-size:13px">Esqueceu a senha? Peça ao Timóteo para trocar.</p>`);
     bx.querySelector("#fl").onsubmit = async e => { e.preventDefault();
-      const { error } = await sb.auth.signInWithPassword({ email: bx.querySelector("#em").value.trim(), password: bx.querySelector("#pw").value });
+      const u = bx.querySelector("#em").value.trim().toLowerCase(); const { error } = await sb.auth.signInWithPassword({ email: u.includes("@") ? u : u + "@" + DOM_EQ, password: bx.querySelector("#pw").value });
       if (error) return erro(traduz(error.message)); res(); };
-    bx.querySelector("#esq").onclick = async () => { const em = bx.querySelector("#em").value.trim(); if (!em) return erro("Digite o seu e-mail acima e clique de novo.");
-      const { error } = await sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname });
-      erro(error ? traduz(error.message) : "Se o e-mail for da equipe, chega um link para criar a senha nova."); };
   });
 }
 function pedirCodigo(factorId) {
@@ -122,16 +120,10 @@ async function garantirLogin() {
     const { data: { session } } = await sb.auth.getSession();
     if (!session) { await pedirLogin(); continue; }
     if (fluxoSenha) { await pedirSenhaNova(); continue; }
-    const { data: aal } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
-    if (aal.currentLevel !== "aal2") {
-      if (aal.nextLevel === "aal2") { const { data: lst } = await sb.auth.mfa.listFactors(); await pedirCodigo(lst.totp[0].id); }
-      else await cadastrarApp();
-      continue;
-    }
     const { data: eq } = await sb.from("equipe").select("nome,papel,ativo").eq("user_id", session.user.id).maybeSingle();
     if (!eq || !eq.ativo) { tela(`<p>Seu login funciona, mas o acesso à Central ainda não foi liberado. Fale com o Timóteo.</p><button id="out">Sair</button>`); bx.querySelector("#out").onclick = async () => { await sb.auth.signOut(); location.reload(); }; await new Promise(() => {}); }
     papel = eq.papel; meuNome = eq.nome; g.hidden = true; document.getElementById("acc").hidden = false;
-    if (papel === "admin") document.getElementById("bImp").hidden = false;
+    if (papel === "admin") { document.getElementById("bImp").hidden = false; document.getElementById("bEq").hidden = false; }
     return session;
   }
 }
@@ -175,6 +167,26 @@ function collection(col) {
 }
 window.__DB_SUPABASE__ = async () => { await garantirLogin(); return { doc, collection }; };
 window.__DL__ = { async save({ filename, data }) { const b = data instanceof Blob ? data : new Blob([data]); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); } };
+
+
+// ---- Equipe (só admin): criar login com usuário e senha, trocar senha, desativar ----
+async function eqApi(body) { const { data, error } = await sb.functions.invoke("equipe-admin", { body }); if (error) { let m = error.message; try { m = (await error.context.json()).erro || m } catch (e) {} throw new Error(m) } return data; }
+async function abrirEquipe() {
+  const fechar = () => { g.hidden = true; };
+  const desenhar = async (msg) => {
+    let lista = []; try { lista = (await eqApi({ acao: "listar" })).equipe; } catch (e) { msg = e.message; }
+    bx.innerHTML = `<h1><b>GTR</b> · Equipe</h1><p>Cada pessoa entra com usuário e senha. Você cria a senha provisória e passa para ela.</p>
+    <div style="max-height:180px;overflow:auto;border:1px solid #2a2a2a;border-radius:12px">${lista.map(m => `<div style="display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid #222;font-size:14px"><span style="flex:1">${esc(m.nome)} <span style="color:#888">(${esc(m.usuario || "")})</span>${m.papel === "admin" ? ' · admin' : ''}${m.ativo ? '' : ' · <span style="color:#ff6b6b">desativado</span>'}</span><button class="lk" style="width:auto;margin:0" data-s="${esc(m.usuario)}">Senha</button><button class="lk" style="width:auto;margin:0" data-a="${esc(m.usuario)}" data-v="${m.ativo ? 'desativar' : 'ativar'}">${m.ativo ? 'Desativar' : 'Ativar'}</button></div>`).join("")}</div>
+    <form id="fn"><label>Nome</label><input id="nn" required maxlength="60"><label>Usuário (sem espaço, ex.: luis)</label><input id="nu" required autocapitalize="none" spellcheck="false" pattern="[A-Za-z0-9._-]{3,}"><label>Senha provisória (mínimo 8)</label><input id="ns" type="password" minlength="8" autocomplete="new-password" required><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="na" style="width:auto"> Administrador</label><button>Criar login</button><div class="er">${esc(msg || "")}</div></form><button class="lk" id="fx">Fechar</button>`;
+    g.hidden = false;
+    bx.querySelector("#fx").onclick = fechar;
+    bx.querySelector("#fn").onsubmit = async e => { e.preventDefault(); try { await eqApi({ acao: "criar", nome: bx.querySelector("#nn").value, usuario: bx.querySelector("#nu").value, senha: bx.querySelector("#ns").value, papel: bx.querySelector("#na").checked ? "admin" : "time" }); desenhar("Login criado. Passe o usuário e a senha para a pessoa."); } catch (er) { erro(er.message); } };
+    bx.querySelectorAll("[data-s]").forEach(b => b.onclick = async () => { const nova = prompt("Nova senha para " + b.dataset.s + " (mínimo 8):"); if (!nova) return; try { await eqApi({ acao: "senha", usuario: b.dataset.s, senha: nova }); desenhar("Senha trocada."); } catch (er) { desenhar(er.message); } });
+    bx.querySelectorAll("[data-a]").forEach(b => b.onclick = async () => { try { await eqApi({ acao: b.dataset.v, usuario: b.dataset.a }); desenhar(b.dataset.v === "desativar" ? "Acesso desativado." : "Acesso ativado."); } catch (er) { desenhar(er.message); } });
+  };
+  desenhar("");
+}
+document.getElementById("bEq").onclick = abrirEquipe;
 
 // ---- Importar o backup da Central antiga (só admin) ----
 function lerZipStore(buf) { // zip sem compressão, como o Backup da Central gera
@@ -244,7 +256,7 @@ fImp.onchange = async () => {
   <span class="sp"></span>
   <div class="seg big" role="tablist" aria-label="Seções"><button role="tab" data-tab="dia" aria-selected="true">Hoje</button><button role="tab" data-tab="follow" aria-selected="false">Follow-ups<em id="nFu">0</em></button><button role="tab" data-tab="quadro" aria-selected="false">Funil</button><button role="tab" data-tab="lig" aria-selected="false">Ligações<em id="nLg">0</em></button><button role="tab" data-tab="calls" aria-selected="false">Calls</button><button role="tab" data-tab="passos" aria-selected="false">Próximos passos</button></div>
   <span class="sp"></span>
-  <div class="seg" role="group" aria-label="Marca"><button data-marca="gtr" aria-pressed="true">GTR Foods</button><button data-marca="pump" aria-pressed="false">PUMP</button><button data-marca="pandora" aria-pressed="false">Pandora AI</button></div>
+  <div class="seg" role="group" aria-label="Marca"><button data-marca="gtr" aria-pressed="true">GTR Foods</button><button data-marca="pump" aria-pressed="false">PUMP</button><button data-marca="pandora" aria-pressed="false">PUMP · Pandora AI</button></div>
   <button class="sdrb" id="bSdr" hidden aria-pressed="true" title="Liga ou pausa o atendimento automático no WhatsApp"><i></i><span>WhatsApp ligado</span></button>
   <button class="bkb" id="bBackup" hidden title="Baixa o pacote para retomar o WhatsApp de outro número"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg><span>Backup</span><small id="bkInfo"></small></button>
 </div></header>
@@ -512,7 +524,7 @@ function origem(l){if(l.canal&&ORIG[l.canal])return l.canal;const s=txt(l.source
  if(/indica/i.test(s))return"Indicação";if(/google maps|prospec|regional/i.test(s))return"Prospecção ativa regional";return"Outro"}
 const oc=l=>ORIG[origem(l)]||"#8E8E93";
 const marcaDe=l=>l.marca==="pump"?"pump":l.marca==="pandora"?"pandora":"gtr";
-const MNOME={gtr:"GTR Foods",pump:"PUMP",pandora:"Pandora AI"};
+const MNOME={gtr:"GTR Foods",pump:"PUMP",pandora:"PUMP · Pandora AI"};
 const vend=l=>l.vendedor||l.owner||(marcaDe(l)==="pump"?"Pedro":"Gustavo");
 const ints=l=>Array.isArray(l.interactions)?l.interactions:[];
 const isIn=i=>i.dir==="in"||i.by==="lead";
@@ -852,7 +864,7 @@ function rCalls(){const now=new Date();const ls=base().filter(l=>{const m=D(l.me
  ${Object.keys(g).length?Object.entries(g).map(([k,a])=>`<div class="dayh">${esc(diaLongo(new Date(k+"T12:00:00")))}</div>${list(a.map(l=>{const s=status(l);return `<div class="li" role="button" tabindex="0" data-open="${esc(l.id)}"><span class="ctm">${esc(hora(l.meetingAt))}</span>${av(l)}<span class="tx"><span class="t1">${esc(nome(l))}${sc(l)}</span><span class="t2">${esc([quem(l),vend(l)].filter(Boolean).join(" · "))}</span></span><span class="rt">${od(l)}<span class="pl ${s[1]}">${esc(s[0])}</span>${IC.chev}</span></div>${""}`}))}`).join(""):vazio("Nenhuma call nesse período. Troque o período lá em cima.")}`;
  $("#st").textContent=""}
 
-function render(){document.documentElement.dataset.marca=marca;$("#logo").textContent=marca==="pump"?"PUMP":marca==="pandora"?"AI":"GTR";$("#bsub").textContent=marca==="pump"?"PUMP Agência":marca==="pandora"?"Pandora AI · Pump":"GTR Foods";
+function render(){document.documentElement.dataset.marca=marca;$("#logo").textContent=marca==="pump"?"PUMP":marca==="pandora"?"AI":"GTR";$("#bsub").textContent=marca==="pump"?"PUMP Agência":marca==="pandora"?"Pandora AI · entregável da PUMP":"GTR Foods";
  const vs=[...new Set(L.filter(l=>marcaDe(l)===marca).map(vend))].sort(),sv=$("#fVend").value;$("#fVend").innerHTML=`<option value="">Todos os vendedores</option>`+vs.map(v=>`<option${v===sv?" selected":""}>${esc(v)}</option>`).join("");
  const so=$("#fOrig").value;$("#fOrig").innerHTML=`<option value="">Todas as origens</option>`+Object.keys(ORIG).map(o=>`<option${o===so?" selected":""}>${esc(o)}</option>`).join("");
  const rs=[...new Set(L.map(regiao))].sort(),sr=$("#fReg").value;$("#fReg").innerHTML=`<option value="">Todas as regiões</option>`+rs.map(r=>`<option${r===sr?" selected":""}>${esc(r)}</option>`).join("");
