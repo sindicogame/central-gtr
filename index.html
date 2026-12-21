@@ -35,6 +35,50 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 55%,transparent);outline-offset:2px;border-radius:10px}
 svg{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* ===== Instruções (área discreta) ===== */
+.bInstr{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mut2);font:600 14px/1 ui-serif,Georgia,serif;font-style:italic;opacity:.55;cursor:pointer}
+.bInstr:hover{opacity:1;color:var(--ink)}
+.ins-h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:6px 0 18px}
+.ins-h h2{font-size:30px;letter-spacing:-.02em}
+.ins-h p{color:var(--mut);max-width:720px;font-size:14.5px;line-height:1.5}
+.ins-tabs{display:flex;gap:6px;background:var(--card2);padding:4px;border-radius:999px}
+.ins-tabs button{border:0;background:transparent;color:var(--mut);font-weight:600;font-size:13.5px;padding:8px 16px;border-radius:999px;cursor:pointer}
+.ins-tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ins-sum{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:18px;padding:18px 22px;margin-bottom:16px;border:1px solid var(--line)}
+.ins-sum b{font-size:52px;letter-spacing:-.04em;color:#FF6A13;line-height:1}
+.ins-sum span{color:var(--mut);font-size:14px;line-height:1.45}
+.ins-filtro{flex:1;min-width:220px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:0 14px;font-size:14px}
+.ins-grid{columns:2 460px;column-gap:16px}
+.ins-g{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:16px}
+.ins-g h3{display:flex;justify-content:space-between;font-size:16px;margin-bottom:8px}
+.ins-g h3 em{font-style:normal;font-size:12px;font-weight:700;color:#FF6A13;background:rgba(255,106,19,.12);padding:3px 9px;border-radius:99px}
+.ins-g ol{padding-left:20px}
+.ins-g li{font-size:13.8px;line-height:1.45;padding:4px 0;color:var(--ink)}
+.ins-g li::marker{color:var(--mut2);font-size:12px}
+.ins-g li .on{display:inline-block;width:7px;height:7px;border-radius:50%;background:#34c759;margin-right:7px;vertical-align:1px}
+.mm{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;overflow:auto}
+.mm-root{display:flex;justify-content:center;margin-bottom:8px}
+.mm-root div{background:#111;color:#fff;border-radius:16px;padding:14px 22px;font-weight:700;font-size:17px;text-align:center;box-shadow:0 0 0 4px rgba(255,106,19,.25)}
+.mm-root small{display:block;font-weight:500;color:#bbb;font-size:12.5px;margin-top:3px}
+.mm-cols{display:grid;grid-template-columns:repeat(3,minmax(250px,1fr));gap:18px;position:relative;padding-top:26px}
+.mm-cols:before{content:"";position:absolute;top:0;left:16.6%;right:16.6%;height:22px;border:2px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0}
+.mm-col{border-radius:18px;padding:14px;position:relative}
+.mm-col.c0{background:rgba(255,106,19,.10);border:1.5px solid rgba(255,106,19,.45)}
+.mm-col.c1{background:rgba(255,200,61,.12);border:1.5px solid rgba(255,200,61,.6)}
+.mm-col.c2{background:var(--card2);border:1.5px solid var(--mut2)}
+.mm-col h4{font-size:16px;margin-bottom:2px}
+.mm-col .pr{font-size:13px;color:var(--mut);margin-bottom:12px}
+.mm-node{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:13px;line-height:1.35;position:relative;margin-left:16px}
+.mm-node b{display:block;font-size:13.5px;margin-bottom:2px}
+.mm-node:before{content:"";position:absolute;left:-11px;top:50%;width:9px;height:9px;border-radius:50%;background:#FF6A13;transform:translateY(-50%)}
+.mm-col.c1 .mm-node:before{background:#e0a400}.mm-col.c2 .mm-node:before{background:var(--mut)}
+.mm-node.add{border-style:dashed}
+.mm-node.add:after{content:"novo neste plano";position:absolute;right:8px;top:8px;font-size:10px;font-weight:700;color:#FF6A13;text-transform:uppercase;letter-spacing:.05em}
+.mm-flow{position:relative;display:grid;gap:9px;padding-left:4px}
+.mm-flow:before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.mm-sec{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:12px 0 2px 16px}
+.mm-leg{display:flex;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:12.5px;margin-top:16px}
 </style>
 </head>
 <body>
@@ -57,9 +101,11 @@ svg{display:block}
 #acc{position:fixed;right:12px;bottom:12px;z-index:50;display:flex;gap:6px}
 #acc button{border:1px solid var(--line,#ddd);background:var(--glass,#fff);color:inherit;border-radius:999px;padding:7px 12px;font-size:12px;cursor:pointer;backdrop-filter:blur(12px)}
 #acc[hidden]{display:none}
+body #bImp{display:none!important}
+body .next .rs{background:rgba(255,255,255,.08)}
 </style>
 <div id="gate" hidden><div class="bx" id="gbx"></div></div>
-<div id="acc" hidden><button id="bEq" hidden title="Criar e gerenciar os logins da equipe">Equipe</button><button id="bImp" hidden title="Importa o leads-completo.json do Backup da Central antiga">Importar backup</button><button id="bSair">Sair</button></div>
+<div id="acc" hidden><button id="bEq" hidden title="Criar e gerenciar os logins da equipe">Equipe</button><button id="bImpB" hidden title="Importa o leads-completo.json do Backup da Central antiga">Importar backup</button><button id="bSair">Sair</button></div>
 <input type="file" id="fImp" accept=".json,.zip,application/json,application/zip" hidden>
 <script>
 (function(){
@@ -123,7 +169,7 @@ async function garantirLogin() {
     const { data: eq } = await sb.from("equipe").select("nome,papel,ativo").eq("user_id", session.user.id).maybeSingle();
     if (!eq || !eq.ativo) { tela(`<p>Seu login funciona, mas o acesso à Central ainda não foi liberado. Fale com o Timóteo.</p><button id="out">Sair</button>`); bx.querySelector("#out").onclick = async () => { await sb.auth.signOut(); location.reload(); }; await new Promise(() => {}); }
     papel = eq.papel; meuNome = eq.nome; g.hidden = true; document.getElementById("acc").hidden = false;
-    if (papel === "admin") { document.getElementById("bImp").hidden = false; document.getElementById("bEq").hidden = false; }
+    if (papel === "admin") { document.getElementById("bImpB").hidden = false; document.getElementById("bEq").hidden = false; }
     return session;
   }
 }
@@ -200,7 +246,7 @@ function lerZipStore(buf) { // zip sem compressão, como o Backup da Central ger
   return out;
 }
 const fImp = document.getElementById("fImp");
-document.getElementById("bImp").onclick = () => fImp.click();
+document.getElementById("bImpB").onclick = () => fImp.click();
 fImp.onchange = async () => {
   const f = fImp.files[0]; if (!f) return; let txt;
   try { if (/\.zip$/i.test(f.name)) { const z = lerZipStore(await f.arrayBuffer()); txt = z["leads-completo.json"]; if (!txt) throw new Error("O zip não tem leads-completo.json (descompacte e envie o .json)."); } else txt = await f.text();
@@ -214,8 +260,6 @@ fImp.onchange = async () => {
 };
 })();
 </script>
-
-
 <style>
 .hdr{position:sticky;top:0;z-index:4;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
 .hin{max-width:1440px;margin:0 auto;padding:10px max(3vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -254,10 +298,12 @@ fImp.onchange = async () => {
 <header class="hdr"><div class="hin">
   <div class="brand"><span class="tile" id="logo">GTR</span><div><b>Central Comercial</b><small id="bsub">GTR Foods</small></div></div>
   <span class="sp"></span>
-  <div class="seg big" role="tablist" aria-label="Seções"><button role="tab" data-tab="dia" aria-selected="true">Hoje</button><button role="tab" data-tab="follow" aria-selected="false">Follow-ups<em id="nFu">0</em></button><button role="tab" data-tab="quadro" aria-selected="false">Funil</button><button role="tab" data-tab="lig" aria-selected="false">Ligações<em id="nLg">0</em></button><button role="tab" data-tab="calls" aria-selected="false">Calls</button><button role="tab" data-tab="passos" aria-selected="false">Próximos passos</button></div>
+  <div class="seg big" role="tablist" aria-label="Seções"><button role="tab" data-tab="dia" aria-selected="true">Hoje</button><button role="tab" data-tab="painel" aria-selected="false">Painel</button><button role="tab" data-tab="follow" aria-selected="false">Follow-ups<em id="nFu">0</em></button><button role="tab" data-tab="quadro" aria-selected="false">Funil</button><button role="tab" data-tab="lig" aria-selected="false">Ligações<em id="nLg">0</em></button><button role="tab" data-tab="calls" aria-selected="false">Calls</button><button role="tab" data-tab="passos" aria-selected="false">Próximos passos</button><button role="tab" data-tab="planob" aria-selected="false">Plano B<em id="nPb">0</em></button></div>
   <span class="sp"></span>
   <div class="seg" role="group" aria-label="Marca"><button data-marca="gtr" aria-pressed="true">GTR Foods</button><button data-marca="pump" aria-pressed="false">PUMP</button><button data-marca="pandora" aria-pressed="false">PUMP · Pandora AI</button></div>
   <button class="sdrb" id="bSdr" hidden aria-pressed="true" title="Liga ou pausa o atendimento automático no WhatsApp"><i></i><span>WhatsApp ligado</span></button>
+  <button class="bkb" id="bImp" hidden title="Importa os cadastros dos formulários e os leads do ClickUp que ainda não estão na Central"><span id="bImpT">Importar leads</span></button>
+  <button class="bInstr" id="bInstr" title="Instruções" aria-label="Instruções">i</button>
   <button class="bkb" id="bBackup" hidden title="Baixa o pacote para retomar o WhatsApp de outro número"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg><span>Backup</span><small id="bkInfo"></small></button>
 </div></header>
 <div class="tools">
@@ -265,6 +311,8 @@ fImp.onchange = async () => {
   <select class="pick" id="fVend" aria-label="Vendedor"></select>
   <select class="pick" id="fOrig" aria-label="Origem"></select>
   <select class="pick" id="fReg" aria-label="Região"></select>
+  <select class="pick" id="fLinha" aria-label="Linha de WhatsApp"><option value="">Todas as linhas</option></select>
+  <select class="pick" id="fTier" aria-label="Tier"><option value="">Todos os tiers</option><option value="12">T1 e T2 · contratos maiores</option><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option><option value="4">Tier 4</option><option value="0">Sem tier ainda</option></select>
   <div class="seg" role="group" aria-label="Período"><button data-per="hoje">Hoje</button><button data-per="semana" aria-pressed="true">Semana</button><button data-per="mes">Mês</button><button data-per="mespas">Mês passado</button><button data-per="tudo">Tudo</button></div>
   <button class="tog" id="fEsp" aria-pressed="false">Esperando resposta</button>
   <button class="tog" id="fConv" aria-pressed="true">Só com conversa</button>
@@ -306,6 +354,27 @@ fImp.onchange = async () => {
 .leg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:1100px){.bento{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.bento{grid-template-columns:1fr}.w.s2{grid-column:auto}}
+.pn-k .pn-sub{font-size:13px;color:var(--mut)}
+.pn-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.pn-c h3{font-size:17px;margin-bottom:6px}
+.pn-ch{width:100%;overflow:hidden}
+.pn-ch svg{display:block}
+.pn-grid{stroke:var(--line);stroke-width:1}
+.pn-ax{font-size:11px;fill:var(--mut)}
+.pn-lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut)}
+.pn-lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.pn-hb{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.pn-hr{display:grid;grid-template-columns:minmax(90px,38%) 1fr 44px;align-items:center;gap:10px;font-size:13px}
+.pn-hl{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pn-ht{height:10px;border-radius:6px;background:var(--card2);overflow:hidden}
+.pn-ht i{display:block;height:100%;border-radius:6px}
+.pn-hr b{text-align:right;font-variant-numeric:tabular-nums}
+.pn-t{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.pn-t th{text-align:left;color:var(--mut);font-weight:600;padding:6px 6px;border-bottom:1px solid var(--line)}
+.pn-t td{padding:7px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.pn-t th:not(:first-child),.pn-t td:not(:first-child){text-align:right}
+.pn-nota{font-size:12px;color:var(--mut);margin:0 0 30px}
+@media(max-width:900px){.pn-g{grid-template-columns:1fr}}
 </style>
 <style>
 .sh{display:flex;align-items:baseline;gap:10px;margin:28px 4px 10px}
@@ -346,11 +415,14 @@ fImp.onchange = async () => {
 </style>
 <main class="wrap">
  <section class="view" id="v-dia" aria-label="Hoje"></section>
+ <section class="view" id="v-painel" hidden aria-label="Painel de indicadores"></section>
  <section class="view" id="v-follow" hidden aria-label="Follow-ups do dia"></section>
  <section class="view" id="v-quadro" hidden aria-label="Funil"></section>
  <section class="view" id="v-lig" hidden aria-label="Ligações"></section>
  <section class="view" id="v-calls" hidden aria-label="Calls"></section>
  <section class="view" id="v-passos" hidden aria-label="Próximos passos"></section>
+ <section class="view" id="v-planob" hidden aria-label="Plano B: continuidade se um número cair"></section>
+ <section class="view" id="v-instr" hidden aria-label="Instruções"></section>
  <div class="st" id="st">Carregando os leads…</div>
 </main>
 
@@ -469,6 +541,27 @@ fImp.onchange = async () => {
 .lc .why{margin-left:auto}
 .lc .prep{background:var(--card2);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45;white-space:pre-wrap}
 .lc .prep b{display:block;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.tier{display:inline-flex;align-items:center;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.03em;vertical-align:middle;border:1px solid transparent}
+.tier.t1{background:#ff6a00;color:#000}.tier.t2{background:rgba(255,106,0,.22);color:var(--acInk);border-color:rgba(255,106,0,.55)}.tier.t3{background:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.12))}.tier.t4{background:transparent;border-color:var(--mut);color:var(--mut)}.tier.prov{border-style:dashed}
+.tq{border:1px solid light-dark(rgba(0,0,0,.12),rgba(255,255,255,.14));border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 14px;background:var(--card)}
+.tq .tqh{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.tq .tqh small{margin-left:auto;font-weight:500;text-transform:none;letter-spacing:0;color:var(--mut)}
+.tq div b{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.tq div span{font-size:14px;line-height:1.35}.tq div span.falta{color:var(--mut);font-style:italic}
+.pq{border:2px solid var(--ac);border-radius:14px;padding:14px 16px;background:linear-gradient(135deg,var(--acT),transparent 85%),var(--card);display:flex;flex-direction:column;gap:9px}
+.pq .pqh{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--acInk);text-transform:uppercase;letter-spacing:.05em}
+.pq .pqh small{margin-left:auto;font-weight:500;text-transform:none;letter-spacing:0;color:var(--mut)}
+.pq .pqr b{display:block;font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.pq .pqr p{font-size:14.5px;line-height:1.45;margin:0}
+.pq .pqr.res p{font-weight:600}
+.pq ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.45}
+.pq.falta{border-style:dashed;border-color:var(--line);background:var(--card2)}
+.pq.falta p{font-size:13.5px;color:var(--mut);margin:0}
+.lc .tel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card2);border-radius:12px;padding:10px 14px}
+.lc .tel a{font-size:21px;font-weight:700;letter-spacing:.01em;color:var(--ink);text-decoration:none;font-variant-numeric:tabular-nums}
+.lc .tel a:hover{color:var(--acInk)}
+.lc .tel button{margin-left:auto;border:0;background:var(--acT);color:var(--acInk);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600;cursor:pointer}
+.dtel{display:inline-block;margin-top:4px;font-size:18px;font-weight:700;color:var(--ink);text-decoration:none;font-variant-numeric:tabular-nums}
 .lc .hist{font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:3px}
 .lc textarea,.lc input{border:0;border-radius:10px;padding:10px 12px;background:var(--card2);font-size:15px;width:100%;outline:none;resize:none;field-sizing:content;min-height:44px}
 .lc textarea:focus,.lc input:focus{box-shadow:0 0 0 3px var(--acT)}
@@ -500,7 +593,7 @@ fImp.onchange = async () => {
 <script>
 {
 const TZ="America/Sao_Paulo";
-const FASES=[["prospeccao","Prospecção","escolhido, sem contato"],["agendado","Vou chamar","dia, hora e abordagem"],["contato","1º contato","enviado, sem resposta"],["respondeu","Respondeu","conversa aberta"],["qualificando","Qualificando","checklist em andamento"],["ligar","Ligação do vendedor","parou no meio"],["qualificado","Qualificado","pronto para a call"],["call_marcada","Call marcada","Meet agendado"],["call_feita","Call feita","esperando decisão"],["proposta","Proposta","negociação"],["fechado","Fechado","virou cliente"],["nutricao","Nutrição","cadência longa"],["perdido","Perdido","sem fit / não contatar"]];
+const FASES=[["prospeccao","Prospecção","escolhido, sem contato"],["agendado","Vou chamar","dia, hora e abordagem"],["contato","1º contato","enviado, sem resposta"],["respondeu","Respondeu","conversa aberta"],["qualificando","Qualificando","checklist em andamento"],["ligar","Ligação do vendedor","parou no meio"],["qualificado","Qualificado","pronto para a call"],["call_marcada","Call marcada","Meet agendado"],["no_show","No show","faltou à call, remarcar"],["call_feita","Call feita","esperando decisão"],["proposta","Proposta","negociação"],["fechado","Fechado","virou cliente"],["nutricao","Nutrição","cadência longa"],["perdido","Perdido","sem fit / não contatar"]];
 const CRIT=[["decisor","Fala com o decisor"],["dor","Disse a dor com as palavras dele"],["interesse","Reagiu ao valor"],["investe","Sinal de que investe"],["aceitou","Aceitou a conversa"]];
 const ORIG={"Anúncio":"#F2484B","Base Bella Massa":"#FF9500","Sushi Masters":"#0A84FF","Social Selling":"#FF5FD2","Indicação Donnini":"#8E5CE6","Prospecção ativa regional":"#2EC4A6","Eventos":"#F2C200","Fispal":"#14C9DC","Cimbaju":"#C9A227","Saipos":"#5DC23A","Inbound infoprodutos":"#7D9BB0","Indicação":"#C68CEB","Outro":"#8E8E93"};
 const RES=["Atendeu e agendou a call","Atendeu, vai pensar","Atendeu, retornar depois","Atendeu, sem interesse","Não atendeu","Número errado","Call feita: fechou","Call feita: proposta enviada","Call feita: vai pensar","Call feita: não fechou","No-show"];
@@ -523,13 +616,15 @@ function origem(l){if(l.canal&&ORIG[l.canal])return l.canal;const s=txt(l.source
  if(/fispal/i.test(s))return"Fispal";if(/cimbaju/i.test(s))return"Cimbaju";if(/saipos/i.test(s))return"Saipos";if(/evento/i.test(s))return"Eventos";
  if(/indica/i.test(s))return"Indicação";if(/google maps|prospec|regional/i.test(s))return"Prospecção ativa regional";return"Outro"}
 const oc=l=>ORIG[origem(l)]||"#8E8E93";
+const linhaDe=l=>txt(l.linha)||"gtr-prospeccao";
 const marcaDe=l=>l.marca==="pump"?"pump":l.marca==="pandora"?"pandora":"gtr";
 const MNOME={gtr:"GTR Foods",pump:"PUMP",pandora:"PUMP · Pandora AI"};
 const vend=l=>l.vendedor||l.owner||(marcaDe(l)==="pump"?"Pedro":"Gustavo");
 const ints=l=>Array.isArray(l.interactions)?l.interactions:[];
 const isIn=i=>i.dir==="in"||i.by==="lead";
 const isNote=i=>i.type==="ligacao"||i.dir==="note";
-function fase(l){if(l.fase)return l.fase;const st=l.stage||"novo";
+function fase(l){const r=fase0(l);return (r==="call_marcada"||r==="remarcar")&&(l.noShow||l.resultadoCall==="no_show"||l.stage==="no_show")?"no_show":r}
+function fase0(l){if(l.fase)return l.fase;const st=l.stage||"novo";
  if(st==="ganho")return"fechado";if(st==="perdido"||l.naoContatar)return"perdido";if(st==="proposta"||st==="negociacao")return"proposta";
  if(st==="reuniao_realizada")return"call_feita";if(st==="reuniao_marcada")return"call_marcada";
  if(ints(l).some(isIn)||l.respondeuAt)return(l.faturamento||l.qualificacao)?"qualificando":"respondeu";
@@ -552,6 +647,18 @@ function periodo(d){if(!d)return per==="tudo";if(per==="tudo")return true;const 
  if(per==="mespas"){const p=new Date(now);p.setDate(1);p.setMonth(p.getMonth()-1);return x.slice(0,7)===ymd(p).slice(0,7)}
  const dw=(new Date(t+"T12:00:00").getDay()+6)%7,ini=new Date(t+"T00:00:00");ini.setDate(ini.getDate()-dw);const fim=new Date(ini);fim.setDate(fim.getDate()+7);
  const xd=new Date(x+"T12:00:00");return xd>=ini&&xd<fim}
+function prontidao(l){const pd=(l.marca||"")==="pandora",min=pd?30000:50000,cr=l.criterios||{},ok=v=>v!=null&&v!==""&&!/a confirmar/i.test(String(v));const fat=Number(l.faturamentoDito||0);
+ const it=[["Nome de quem fala",ok(l.contact)],["Empresa",ok(l.company)],["Cidade",ok(l.city)],["Segmento",ok(l.segment)],["Fala com o decisor",!!cr.decisor],["Disse a dor",!!(cr.dor||ok(l.dor))],[pd?"Como vende no WhatsApp (volume, agendamento)":"Como vende hoje (salão, delivery, app)",ok(l.comoVende)||ok(l.qualificacao)],["Faturamento dito: R$ "+(min/1000)+" mil/mês ou mais",fat>=min],["Lemit: CNPJ e sócio conferidos",!!l.lemitAt],["Contato salvo e etiquetado",ok(l.contatoSalvo)]];
+ const f=it.filter(x=>x[1]).length;return {it,f,n:it.length,pronto:f===it.length,ligar:f>=6&&!!cr.decisor,fatAbaixo:l.faturamentoDito!=null&&fat<min,min}}
+function pqHtml(l,mini){const q=l.porqueLigar;const lig=fase(l)==="ligar"||l.prioridadeLigacao;
+ if(!q||typeof q!=="object"){return lig?`<div class="pq falta"><div class="pqh">Por que ligar</div><p>O SDR ainda não explicou por que este lead está pronto. Antes de ligar, peça a justificativa ao Claude (campo "Pedido ao Claude").</p></div>`:""}
+ const dados=Array.isArray(q.dados)?q.dados:(q.dados?[q.dados]:[]);
+ const row=(k,v,c)=>v?`<div class="pqr${c?" "+c:""}"><b>${k}</b><p>${esc(txt(v))}</p></div>`:"";
+ return `<div class="pq"><div class="pqh">📞 Por que ligar agora${q.em?`<small>${esc([q.por,ago(q.em)].filter(Boolean).join(" · "))}</small>`:""}</div>
+ ${row("Por que está pronto",q.pronto)}${row("Por que o vendedor deve ligar",q.motivo)}${row("Resultado esperado da ligação",q.resultado,"res")}
+ ${dados.length?`<div class="pqr"><b>Com base em</b><ul>${dados.slice(0,mini?4:12).map(d=>`<li>${esc(txt(d))}</li>`).join("")}</ul></div>`:""}</div>`}
+function prontHtml(l){const p=prontidao(l);const st=p.pronto?"Pronto para marcar a call":p.fatAbaixo?"Faturamento abaixo do mínimo: resumo para o Timóteo, sem propor call":p.ligar?"Pode pedir a ligação do vendedor":"Ainda coletando dados";
+ return `<div class="gh">Antes da call: ${p.f} de ${p.n} · ${esc(st)}</div><div class="grp gpad">${p.it.map(([k,v])=>`<div style="padding:2px 0;${v?"":"color:var(--mut)"}">${v?"✓":"○"} ${esc(k)}</div>`).join("")}</div>`}
 function resumo(l){if(l.resumoCall)return l.resumoCall;const p=[];const c=crit(l);
  p.push(`${l.contact||"Contato"}${c.decisor?" (decisor)":""} · ${l.company||""}${l.city?" · "+l.city:""}`);
  p.push(`Veio de: ${origem(l)}${l.source&&l.source!==origem(l)?" ("+l.source+")":""}`);
@@ -559,6 +666,7 @@ function resumo(l){if(l.resumoCall)return l.resumoCall;const p=[];const c=crit(l
  if(l.investeHoje)p.push("Investe hoje: "+txt(l.investeHoje));if(l.ideias)p.push("Achados: "+txt(l.ideias).slice(0,300));
  const ins=ints(l).filter(isIn).slice(-2).map(i=>"“"+(i.txt||i.text||"").slice(0,140)+"”");if(ins.length)p.push("Ele disse: "+ins.join(" / "));
  return p.join("\n")}
+const foneFmt=p=>{const d=digits(p);if(!d)return"";const m=d.match(/^55(\d{2})(\d{4,5})(\d{4})$/);return m?`+55 (${m[1]}) ${m[2]}-${m[3]}`:"+"+d};
 const digits=p=>{let d=txt(p).replace(/\D/g,"");if(d&&d.length<=11)d="55"+d;return d};
 const igUrl=l=>{const u=txt(l.instagram);if(/^https:\/\//.test(u))return u;const h=u.replace(/^@/,"").trim();return h&&/^[\w.]+$/.test(h)?"https://www.instagram.com/"+h+"/":""};
 const nome=l=>{const c=txt(l.company);return c&&!/^\(a confirmar/i.test(c)?c:(txt(l.contact).split(" (")[0]||"Lead sem nome")};
@@ -566,7 +674,39 @@ const quem=l=>{const c=txt(l.contact);return /^\(a confirmar/i.test(c)?"":c.spli
 function ini(l){const s=(quem(l)||nome(l)).replace(/[^\p{L}\s]/gu,"").trim().split(/\s+/).filter(Boolean);return s.length?(s[0][0]+(s[1]?s[1][0]:"")).toUpperCase():"?"}
 const av=(l,c)=>`<span class="av${c?" "+c:""}" style="--oc:${oc(l)}">${esc(ini(l))}</span>`;
 const od=l=>`<span class="od" style="--oc:${oc(l)}"><i></i>${esc(origem(l))}</span>`;
-const sc=l=>{const s=score(l);return `<span class="sc ${s}" title="Score ${s}: ${nCrit(l)} de 5 critérios">${s}</span>`};
+
+const TIERS={gtr:{fat:[150000,80000,50000],vol:[80,45,28],volNome:"Pedidos por dia"},pandora:{fat:[300000,100000,30000],vol:[30,10,4],volNome:"Cotações por dia"}};
+function fatEst(l){const e=l.faturamentoEstimado;if(!e)return null;const n=x=>{const v=Number(String(x??"").replace(/[^\d,.-]/g,"").replace(/\.(?=\d{3})/g,"").replace(",","."));return v>0?v:null};
+ const pm=n(e.pedidosMes)||(n(e.pedidosDia)?n(e.pedidosDia)*30:null),tk=n(e.ticketMedio);let v=n(e.valor);if(!v&&pm&&tk)v=Math.round(pm*tk);if(!v)return null;
+ const como=pm&&tk?Math.round(pm).toLocaleString("pt-BR")+" pedidos/mês × R$ "+tk.toLocaleString("pt-BR")+" de ticket":txt(e.como||"estimativa");return{v,como,fonte:txt(e.fonte||"")}}
+const tierCfg=l=>TIERS[(l.marca||"")==="gtr"?"gtr":"pandora"];
+const numDia=v=>{if(v==null||v==="")return null;if(typeof v==="number")return v;const m=String(v).replace(/\./g,"").match(/\d+/);return m?Number(m[0]):null};
+function tierOf(l){if(l.tier&&/^[1-4]$/.test(String(l.tier)))return{t:Number(l.tier),base:l.tierBase||"definido pelo time"};const c=tierCfg(l),f=Number(l.faturamentoDito||0);
+ const by=(x,a)=>x>=a[0]?1:x>=a[1]?2:x>=a[2]?3:4;if(f>0)return{t:by(f,c.fat),base:"faturamento dito"};
+ const fe=fatEst(l);if(fe)return{t:by(fe.v,c.fat),base:"provisório, faturamento estimado ("+fe.como+")",prov:1};
+ const v=numDia(l.cotacoesDia??l.pedidosDia);if(v!=null)return{t:by(v,c.vol),base:"provisório, pelo volume",prov:1};
+ const fx=txt(l.faixaFaturamento).toLowerCase().replace(/\s/g,"");if(fx){const gtr=(l.marca||"")==="gtr";let t=null;
+  if(/maisde100/.test(fx))t=2;else if(/80e100|80mile100|80a100/.test(fx))t=gtr?2:3;else if(/50e80|50mile80|50e100/.test(fx))t=3;else if(/20e50/.test(fx))t=gtr?4:3;else if(/abaixode|até|ate/.test(fx))t=4;
+  if(t)return{t,base:"provisório, pela faixa do formulário",prov:1}}
+ return null}
+const tierN=l=>{const t=tierOf(l);return t?t.t:5};
+const sinalIG=l=>{const g=l.sinalInstagram;if(!g)return null;const d=D(g.em||g.at);return d&&(Date.now()-d)<7*864e5?g:null};
+const sinalBadge=l=>{const g=sinalIG(l);return g?`<span class="tier t1" title="${esc(txt(g.tipo||"interagiu")+" em "+txt(g.em||g.at))}">🔥 engajou no Instagram</span>`:""};
+const audioBadge=l=>(l.audioPendente||l.audioNaoOuvido)?`<span class="tier t4" title="${esc(txt(l.audioPendente||l.audioNaoOuvido))}">🎧 áudio não ouvido</span>`:"";
+const tierBadge=l=>{const t=tierOf(l);return t?`<span class="tier t${t.t}${t.prov?" prov":""}" title="Tier ${t.t} · ${esc(t.base)}">T${t.t}</span>`:""};
+function raioxHtml(l){const r=l.raioX||{};const has=Object.keys(r).length;const dif=txt(r.dificuldade).toLowerCase();const cor=/f[aá]cil/.test(dif)?"var(--green)":/dif[ií]cil/.test(dif)?"var(--red)":/m[eé]dio/.test(dif)?"var(--yellow)":"var(--mut)";
+ const row=(k,v)=>`<div><b>${k}</b>${v!=null&&v!==""?`<span>${esc(txt(v))}</span>`:`<span class="falta">não olhado</span>`}</div>`;
+ return `<div class="tq"><div class="tqh">Raio-x do perfil ${has&&r.dificuldade?`<span class="tier" style="border-color:${cor};color:${cor}">${esc(txt(r.dificuldade))}</span>`:""}<small>${r.em?esc("visto em "+txt(r.em)):"ainda não feito"}</small></div>
+ ${row("Último post",r.ultimoPost?(txt(r.ultimoPost)+(r.diasParado!=null?` · ${r.diasParado} dias parado`:"")):null)}${row("Frequência",r.frequencia)}${row("Tipo de post",[txt(r.tipos),r.trends!=null?(r.trends===true||/sim/i.test(txt(r.trends))?"posta trends":"sem trends"):""].filter(Boolean).join(" · "))}${row("Fotos",r.fotos)}${row("Anúncios (Biblioteca)",r.anuncios)}${row("Sinais de agência",r.sinaisAgencia)}${r.notas?row("Notas",r.notas):""}${ssHtml(l)}</div>`}
+function ssHtml(l){const s=l.socialSelling;if(!s)return "";const cm=s.comentario||{};const st={aguardando:"aguardando aprovação",aprovado:"aprovado, vai sair na próxima rodada",publicado:"publicado",recusado:"recusado"}[cm.status]||txt(cm.status||"");
+ const p=[s.seguiuEm?"seguiu a casa "+txt(s.seguiuEm).slice(0,10):"",s.perfilDono?"dono: "+txt(s.perfilDono)+(s.seguiuDonoEm?" (seguido)":""):"",s.curtidas?s.curtidas+" curtidas":"",s.storiesEm?"viu stories":"",cm.texto?"comentário "+st+": “"+txt(cm.texto)+"”":"",s.aquecidoEm?"aquecido em "+txt(s.aquecidoEm).slice(0,10):""].filter(Boolean).join(" · ");
+ return `<div><b>Aquecimento no Instagram</b><span>${esc(p||"ainda não começou")}</span></div>`}
+function tierHtml(l){const t=tierOf(l),c=tierCfg(l),q=l.qualifTier||{};const f=Number(l.faturamentoDito||0);
+ const row=(k,v)=>`<div><b>${k}</b>${v!=null&&v!==""?`<span>${esc(txt(v))}</span>`:`<span class="falta">falta perguntar</span>`}</div>`;
+ const vol=l.cotacoesDia??l.pedidosDia;
+ return `<div class="tq"><div class="tqh">Tamanho e maturidade ${t?`<span class="tier t${t.t}${t.prov?" prov":""}">Tier ${t.t}</span><small>${esc(t.base)}</small>`:`<small>sem dado para o tier ainda</small>`}</div>
+ ${row("Faturamento",f>0?"R$ "+f.toLocaleString("pt-BR")+"/mês":(l.faturamento||(()=>{const fe=fatEst(l);return fe?"≈ R$ "+fe.v.toLocaleString("pt-BR")+"/mês, estimado: "+fe.como+(fe.fonte?" · "+fe.fonte:""):null})()))}${row(c.volNome,vol)}${row("Tráfego pago",q.trafegoPago??l.trafegoPago)}${row("Investimento em tráfego",q.investimentoTrafego??l.investimentoTrafego)}${row("Agência",q.agencia??l.agencia)}${row("Automação no WhatsApp",q.automacao??l.automacaoWhatsapp)}${row("Sócio investidor / capital",q.capital??l.capital)}${q.obs?row("Obs.",q.obs):""}</div>`}
+const sc=l=>{const s=score(l);return `<span class="sc ${s}" title="Score ${s}: ${nCrit(l)} de 5 critérios">${s}</span>`+tierBadge(l)+audioBadge(l)+sinalBadge(l)};
 const meter=l=>{const c=crit(l);return `<span class="meter" title="${nCrit(l)} de 5 critérios da call">${CRIT.map(k=>`<i class="${c[k[0]]?"on":""}"></i>`).join("")}</span>`};
 /* ===== Follow-ups do dia: regras em comercial/central/00-sdr-whatsapp-regras-vigentes.md ===== */
 const HR=36e5,DIA=864e5;
@@ -630,7 +770,7 @@ function rFollow(){const ls=base(),by={};GR.forEach(g=>by[g[0]]=[]);
   return `<section class="fug"><div class="gt${["responder","call"].includes(k)?" hot":""}"><h2>${t}</h2><span class="n">${arr.length}</span></div><p>${p}</p><div class="list">${arr.slice(0,lim).map(x=>linhaFu(x.l,x.a)).join("")}${rest.length?`<details class="fmore"><summary>Ver mais ${rest.length}</summary>${rest.map(x=>linhaFu(x.l,x.a)).join("")}</details>`:""}</div></section>`}).join("")||vazio("Nada pendente para hoje com esses filtros.")}</div>`;
  $("#st").textContent=""}
 async function rapido(id,k){if(!db)return;const l=L.find(x=>x.id===id);if(!l)return;const n=new Date().toISOString();
- const up={vespera:{vesperaEnviadaEm:n},confirmou:{confirmacao:"confirmou",confirmouVespera:true,confirmouEm:n},confdia:{confirmacaoDiaEm:n},lembrete:{lembrete1hEm:n},link:{link10Em:n},aconteceu:{resultadoCall:"aconteceu",fase:"call_feita"},noshow:{resultadoCall:"no_show",noShow:true,noShowEm:n,remarcarTentativas:0},tentativa:{remarcarTentativas:(+l.remarcarTentativas||0)+1,noShowEm:n},nutricao:{fase:"nutricao",proximoToqueEm:null,noShow:false,resultadoCall:null},salvo:{contatoSalvo:nomeAgenda(l)}}[k];
+ const up={vespera:{vesperaEnviadaEm:n},confirmou:{confirmacao:"confirmou",confirmouVespera:true,confirmouEm:n},confdia:{confirmacaoDiaEm:n},lembrete:{lembrete1hEm:n},link:{link10Em:n},aconteceu:{resultadoCall:"aconteceu",fase:"call_feita"},noshow:{fase:"no_show",resultadoCall:"no_show",noShow:true,noShowEm:n,remarcarTentativas:0},tentativa:{remarcarTentativas:(+l.remarcarTentativas||0)+1,noShowEm:n},nutricao:{fase:"nutricao",proximoToqueEm:null,noShow:false,resultadoCall:null},salvo:{contatoSalvo:nomeAgenda(l)}}[k];
  if(!up)return;up.updatedAt=n;try{await db.doc("leads/"+id).update(up);toast(ACT[k]+": registrado")}catch(e){toast("Não deu para registrar")}}
 function origemBloco(l){const o=l.origem&&typeof l.origem==="object"?l.origem:{};const dup=L.filter(x=>x.id!==l.id&&tel8(l.phone).length===8&&tel8(x.phone)===tel8(l.phone));
  const p=txt(l.caminhoSelecao).split(/\s*(?:→|->)\s*/).map(x=>x.replace(/^\s*\d+\)\s*/,"").trim()).filter(Boolean);
@@ -640,7 +780,7 @@ function origemBloco(l){const o=l.origem&&typeof l.origem==="object"?l.origem:{}
  return `<div class="grp"><div style="display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px">${chips}</div>${p.length>1?`<ol class="steps" style="border-top:1px solid var(--line)">${p.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:p.length?`<div class="gpad" style="border-top:1px solid var(--line)">${esc(p[0])}</div>`:""}</div>${rows.length?`<dl class="kv grp" style="margin-top:10px">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(txt(v))}</dd></div>`).join("")}</dl>`:""}${dup.length?`<div class="wb">Mesmo telefone em: ${dup.map(x=>esc(x.company||x.id)).join(", ")}</div>`:""}`}
 
 function base(){const q=$("#q").value.trim().toLowerCase(),o=$("#fOrig").value,v=$("#fVend").value,rg=$("#fReg").value,esp=$("#fEsp").getAttribute("aria-pressed")==="true";
- return L.filter(l=>{if(marcaDe(l)!==marca)return false;if(o&&origem(l)!==o)return false;if(rg&&regiao(l)!==rg)return false;if(v&&vend(l)!==v)return false;if(esp&&!esperando(l))return false;
+ return L.filter(l=>{if(marcaDe(l)!==marca)return false;if(o&&origem(l)!==o)return false;if(rg&&regiao(l)!==rg)return false;{const fl=$("#fLinha").value;if(fl&&linhaDe(l)!==fl)return false}if(v&&vend(l)!==v)return false;{const ft=$("#fTier").value;if(ft){const t=tierOf(l),n=t?t.t:0;if(ft==="12"?!(n===1||n===2):n!==Number(ft))return false}}if(esp&&!esperando(l))return false;
   if(q){const s=[l.company,l.contact,l.city,l.phone,l.instagram,l.source].map(txt).join(" ").toLowerCase();if(!s.includes(q))return false}return true})}
 
 /* ===== Próximos passos ===== */
@@ -673,7 +813,9 @@ function prioLig(l){const now=new Date(),am=new Date(now);am.setDate(am.getDate(
 function lgCard(l,p){const r=resumo(l),dg=digits(l.phone),id=esc(l.id);const gs=(Array.isArray(l.ligacoes)?l.ligacoes:[]).slice(-3).reverse();
  const ult=ints(l).filter(i=>i.dir!=="note").slice(-2);
  return `<article class="lc" style="--oc:${oc(l)}" data-lc="${id}"><div class="top">${av(l)}<div><h3>${esc(nome(l))}${sc(l)}</h3><div class="who">${esc([quem(l),l.city,origem(l)].filter(Boolean).join(" · "))}</div></div><span class="why pl ${p[0]<=2?"red":p[0]===3?"ac":""}">${esc(p[1])}</span></div>
+ ${dg?`<div class="tel"><a href="tel:+${dg}" title="Discar">📞 ${esc(foneFmt(l.phone))}</a><button data-cptel="${esc(foneFmt(l.phone))}">Copiar número</button></div>`:`<div class="tel"><span style="color:var(--mut)">Sem telefone na ficha</span></div>`}
  <div class="acts">${dg?`<a class="pb" href="tel:+${dg}">${IC.ph}Ligar</a><a class="pb sec" href="https://web.whatsapp.com/send?phone=${dg}" target="gtr_whatsapp" rel="noopener">${IC.wa}WhatsApp</a>`:""}<button class="pb sec" data-open="${id}">Ficha</button></div>
+ ${pqHtml(l,1)}${tierHtml(l)}${raioxHtml(l)}
  <div class="prep clamp"><b>Terreno preparado pelo SDR</b>${esc(r||"Sem resumo ainda.")}</div>${r.length>220?`<button class="lnk" data-exp>Ver mais</button>`:""}
  ${l.nextAction?`<div class="hist"><span><b>Próximo passo:</b> ${esc(l.nextAction)}</span></div>`:""}
  ${ult.length?`<div class="hist">${ult.map(i=>`<span>${isIn(i)?"Ele":"Nós"} · ${esc(ago(i.at))}: ${esc(txt(i.txt).slice(0,140))}</span>`).join("")}</div>`:""}
@@ -684,7 +826,7 @@ function lgCard(l,p){const r=resumo(l),dg=digits(l.phone),id=esc(l.id);const gs=
  <div class="rr"><button class="qbtn ok" data-lgo="marcar" data-id="${id}">Marcou reunião</button><button class="qbtn" data-lgo="naoatendeu" data-id="${id}">Não atendeu</button><button class="qbtn ac" data-lgo="retorno" data-id="${id}">Atendeu, retomar depois</button><button class="qbtn red" data-lgo="seminteresse" data-id="${id}">Sem interesse agora</button></div></article>`}
 function rLig(){const now=new Date(),hoje=ymd(now);const vs=["Gustavo","Luis","Pedro"];
  const all=base();const ls=lgVend?all.filter(l=>new RegExp(lgVend.slice(0,4),"i").test(vend(l)||"")):all;
- const fila=ls.map(l=>[l,prioLig(l)]).filter(x=>x[1]).sort((a,b)=>a[1][0]-b[1][0]||nCrit(b[0])-nCrit(a[0]));
+ const fila=ls.map(l=>[l,prioLig(l)]).filter(x=>x[1]).sort((a,b)=>a[1][0]-b[1][0]||tierN(a[0])-tierN(b[0])||nCrit(b[0])-nCrit(a[0]));
  const regs=[];ls.forEach(l=>(Array.isArray(l.ligacoes)?l.ligacoes:[]).forEach(g=>{const d=D(g.at);if(d&&periodo(d))regs.push([l,g])}));regs.sort((a,b)=>D(b[1].at)-D(a[1].at));
  const hojeN=regs.filter(([l,g])=>ymd(D(g.at))===hoje&&/Liga/.test(g.tipo||"")).length;
  $("#v-lig").innerHTML=`<div class="hero"><div><h1>Ligações${lgVend?" · "+esc(lgVend):""}</h1><p>${fila.length} para ligar · ${hojeN} ${hojeN===1?"ligação registrada":"ligações registradas"} hoje. O SDR prepara o terreno; você liga e escreve aqui o que ele falou.</p></div></div>
@@ -720,9 +862,9 @@ const QA={
  qualificado:[["marcar","Marcar call","ac"],["pedirlig","Pedir ligação",""]],
  contato:[["respondeu","Respondeu","ok"],["semfit","Sem fit","red"]],
  nutricao:[["reativar","Reativar","ac"]]};
-function qaLista(l){const f=fase(l);if(f==="call_marcada"&&(l.noShow||l.resultadoCall==="no_show"))return[["remarcar","Remarcar","ac"],["nutricao","Mover p/ nutrição",""],["semfit","Perdido","red"]];
+function qaLista(l){const f=fase(l);if(f==="no_show")return[["remarcar","Remarcar","ac"],["nutricao","Mover p/ nutrição",""],["semfit","Perdido","red"]];
  if(f==="call_marcada"&&D(l.meetingAt)&&D(l.meetingAt)>new Date())return[["remarcar","Remarcar",""],["faltou","Cancelou / sumiu","red"]];return QA[f]||[]}
-function qaHtml(l,cls){const a=qaLista(l);if(!a.length)return"";const lbl=fase(l)==="call_marcada"?(l.noShow?"Faltou à call:":"A call aconteceu?"):cls==="big"?"Atualizar situação:":"";
+function qaHtml(l,cls){const a=qaLista(l);if(!a.length)return"";const lbl=fase(l)==="no_show"?"Faltou à call:":fase(l)==="call_marcada"?"A call aconteceu?":cls==="big"?"Atualizar situação:":"";
  return `<span class="qa2 ${cls||""}">${lbl?`<span class="qlb">${lbl}</span>`:""}${a.map(([k,t,c])=>`<button class="qbtn ${c}" data-qa="${k}" data-id="${esc(l.id)}">${t}</button>`).join("")}</span>`}
 async function aplicar(id,k,btn){if(!db)return;const l=L.find(x=>x.id===id);if(!l)return;
  if(["remarcar","marcar"].includes(k)){abrir(id);setTimeout(()=>{const e=$("#eM");if(e){e.scrollIntoView({block:"center",behavior:"smooth"});e.focus()}},400);return}
@@ -732,7 +874,7 @@ async function aplicar(id,k,btn){if(!db)return;const l=L.find(x=>x.id===id);if(!
  try{const d=await fresh(id);if(!d)throw new Error("lead não encontrado");const at=new Date().toISOString(),por=d.vendedor||d.owner||"Gustavo",up={updatedAt:at};let res="",msg="";
   const conf=d.confirmacao==="confirmou"||d.confirmouVespera===true;const ins=(Array.isArray(d.interactions)?d.interactions:[]).filter(i=>!(i.type==="ligacao"||i.dir==="note"));const ult=ins[ins.length-1];const sumiu=!conf&&(!ult||!(ult.dir==="in"||ult.by==="lead"));
   if(k==="compareceu"){Object.assign(up,{fase:"call_feita",stage:"reuniao_realizada",resultadoCall:"aconteceu",noShow:false,nextAction:"Call feita: registrar o resultado (fechou, proposta, vai pensar)"});res="Compareceu";msg="Call marcada como feita"}
-  else if(k==="faltou"){Object.assign(up,{noShow:true,resultadoCall:"no_show",noShowEm:at,remarcarTentativas:0,noShowTipo:sumiu?"sumiu_antes":"confirmou_e_faltou",
+  else if(k==="faltou"){Object.assign(up,{fase:"no_show",noShow:true,resultadoCall:"no_show",noShowEm:at,remarcarTentativas:0,noShowTipo:sumiu?"sumiu_antes":"confirmou_e_faltou",
     nextAction:sumiu?"Faltou e já não respondia antes da call: 1 mensagem leve de remarcação; sem resposta em 24h, ligação do vendedor":"Tinha confirmado e faltou: mensagem de remarcação agora; sem resposta em 1h, ligação do vendedor"});
    res=sumiu?"Não compareceu (já não respondia antes da call)":"Não compareceu (tinha confirmado)";msg=res}
   else if(k==="fechou"){Object.assign(up,{fase:"fechado",stage:"ganho",fechadoEm:at,nextAction:"Fechado: passar para o onboarding"});res="Fechou";msg="Fechado! 🎉"}
@@ -772,16 +914,17 @@ function rDia(){const ls=base(),now=new Date(),hoje=ymd(now),am=new Date(now);am
   if(f==="call_marcada"&&m&&ymd(m)===amanha&&!l.confirmouVespera)return[1,"Call amanhã sem OK"];
   if(l.noShow&&!["fechado","perdido","nutricao"].includes(f))return[2,"Faltou à call"];
   if(f==="ligar")return[3,"Pediram ligação"];
+  if(sinalIG(l)&&!["call_marcada","call_feita","proposta","fechado","perdido"].includes(f)&&!l.naoContatar)return[3,"Engajou no Instagram"];
   if(["respondeu","qualificando"].includes(f)&&diasSem(l)>=2&&score(l)==="A")return[3,"A parado "+diasSem(l)+"d"];
   if(["call_feita","proposta"].includes(f)&&m&&(now-m)>=10*864e5&&(now-m)<14*864e5)return[4,"Pós-call D+10"];
   if(["respondeu","qualificando","contato"].includes(f)&&diasSem(l)>=2&&ints(l).some(isIn))return[5,"Parado "+diasSem(l)+"d"];
   return null};
- const ligar=ls.map(l=>[l,prio(l)]).filter(x=>x[1]&&lig7(x[0])<3).sort((a,b)=>a[1][0]-b[1][0]||nCrit(b[0])-nCrit(a[0]));
+ const ligar=ls.map(l=>[l,prio(l)]).filter(x=>x[1]&&lig7(x[0])<3).sort((a,b)=>a[1][0]-b[1][0]||tierN(a[0])-tierN(b[0])||nCrit(b[0])-nCrit(a[0]));
  const ligHoje=ls.reduce((n,l)=>n+(Array.isArray(l.ligacoes)?l.ligacoes:[]).filter(g=>/Liga/.test(g.tipo||"")&&D(g.at)&&ymd(D(g.at))===hoje).length,0);
  const qual=ls.filter(l=>fase(l)==="qualificado"),esp=ls.filter(esperando).sort((a,b)=>String(ultima(b).at).localeCompare(String(ultima(a).at))),prop=ls.filter(l=>fase(l)==="proposta");
  const h=+now.toLocaleString("en-US",{timeZone:TZ,hour:"numeric",hour12:false});const sau=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite";const v=$("#fVend").value;
  const meta=50,pct=Math.min(ligHoje/meta,1),C=2*Math.PI*40;
- const ordem=["contato","respondeu","qualificando","ligar","qualificado","call_marcada","call_feita","proposta","fechado"];const cnt={};ls.forEach(l=>{const f=fase(l);cnt[f]=(cnt[f]||0)+1});const mx=Math.max(1,...ordem.map(k=>cnt[k]||0));
+ const ordem=["contato","respondeu","qualificando","ligar","qualificado","call_marcada","no_show","call_feita","proposta","fechado"];const cnt={};ls.forEach(l=>{const f=fase(l);cnt[f]=(cnt[f]||0)+1});const mx=Math.max(1,...ordem.map(k=>cnt[k]||0));
  const conv=ls.filter(l=>ints(l).length),oc2={};conv.forEach(l=>{const o=origem(l);oc2[o]=(oc2[o]||0)+1});const os=Object.entries(oc2).sort((a,b)=>b[1]-a[1]);
  $("#v-dia").innerHTML=`<div class="hero"><div><h1>${sau}${v?", "+esc(v):""}.</h1><p>${esc(diaLongo(now).replace(/^./,c=>c.toUpperCase()))} · ${calls.length} ${calls.length===1?"call":"calls"} de venda até amanhã · ${ligar.length} na fila de ligação</p></div></div>
  <div class="bento">
@@ -789,6 +932,8 @@ function rDia(){const ls=base(),now=new Date(),hoje=ymd(now),am=new Date(now);am
    :`<div class="w s2 r2 next"><div class="lb"><i></i>Próxima call de venda</div><div class="tm">—</div><h3>Nenhuma call marcada</h3><div class="rs">Os leads prontos aparecem em "Prontos para a call" logo abaixo.</div></div>`}
   <div class="w ringw"><svg class="ring" viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="40"/><circle class="fg" cx="50" cy="50" r="40" transform="rotate(-90 50 50)" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg><div><div class="lb">Ligações hoje</div><div class="big">${ligHoje}<small> / ${meta}</small></div><div class="ft">${Math.max(0,meta-ligHoje)} para a meta</div></div></div>
   <div class="w"><div class="lb"><i style="background:var(--red)"></i>Esperando resposta</div><div class="big">${esp.length}</div><div class="ft">${esp.length?"Mais antigo há "+esc(ago(ultima(esp[esp.length-1]).at)):"Ninguém esperando"}</div></div>
+  ${(()=>{const hj=ymd(now),gaps=[];ls.forEach(l=>{const a=ints(l).filter(i=>!isNote(i));for(let k=0;k<a.length;k++){if(!isIn(a[k]))continue;const t0=D(a[k].at);if(!t0||ymd(t0)!==hj)continue;if(k>0&&isIn(a[k-1]))continue;const nx=a.slice(k+1).find(i=>!isIn(i));const t1=nx&&D(nx.at);if(t1&&t1>=t0)gaps.push((t1-t0)/60000)}});gaps.sort((x,y)=>x-y);const md=gaps.length?gaps[Math.floor(gaps.length/2)]:null;const ok=md!=null&&md<=2;return `<div class="w"><div class="lb"><i style="background:${md==null?"var(--mut)":ok?"var(--green)":"var(--red)"}"></i>Tempo de resposta hoje</div><div class="big">${md==null?"—":Math.round(md)+"<small> min</small>"}</div><div class="ft">${gaps.length?"mediana de "+gaps.length+" respostas · meta 2 min":"sem respostas registradas hoje"}</div></div>`})()}
+  ${(()=>{const c=[0,0,0,0,0];ls.forEach(l=>{c[tierN(l)-1]++});return `<div class="w"><div class="lb"><i style="background:var(--ac)"></i>Leads por tier</div><div class="big">${c[0]+c[1]}<small> T1 e T2</small></div><div class="ft">T1 ${c[0]} · T2 ${c[1]} · T3 ${c[2]} · T4 ${c[3]} · sem tier ${c[4]}</div></div>`})()}
   <div class="w"><div class="lb"><i style="background:var(--green)"></i>Prontos para a call</div><div class="big">${qual.length}</div><div class="ft">critérios confirmados</div></div>
   <div class="w"><div class="lb"><i style="background:var(--yellow)"></i>Calls sem registro</div><div class="big">${venc.length}</div><div class="ft">diga o que aconteceu</div></div>
   <div class="w s2"><div class="lb">Funil · ${MNOME[marca]}</div><div class="fun">${ordem.map(k=>{const n=cnt[k]||0;return `<button class="fr" data-gotab="quadro"><span>${esc(FASES.find(f=>f[0]===k)[1])}</span><span class="bar"><i style="width:${n?Math.max(4,Math.sqrt(n/mx)*100):0}%"></i></span><b>${n}</b></button>`}).join("")}</div></div>
@@ -797,6 +942,7 @@ function rDia(){const ls=base(),now=new Date(),hoje=ymd(now),am=new Date(now);am
  ${secH("Calls de venda",calls.length,"Hoje e amanhã. Leia o resumo 5 minutos antes.")}${calls.length?`<div class="cards3">${calls.map(l=>callCard(l,hoje)).join("")}</div>`:vazio("Nenhuma call até amanhã.")}
  ${secH("Fila de ligação",ligar.length,"Ordem do dia: call de amanhã sem OK, quem faltou, score A parado, pós-call D+10 e os demais. No máximo 3 tentativas por semana.")}${ligar.length?list(ligar.slice(0,30).map(([l,p])=>row(l,{reg:1,pill:`<span class="pl ${p[0]<=2?"red":p[0]===3?"ac":""}">${esc(p[1])}</span>`}))):vazio("Fila vazia. Bom sinal.")}
  ${(()=>{const vc=ls.filter(l=>fase(l)==="agendado"&&D(l.agendadoPara)&&ymd(D(l.agendadoPara))<=hoje).sort((a,b)=>String(a.agendadoPara).localeCompare(String(b.agendadoPara)));return vc.length?secH("Vou chamar hoje",vc.length,"Primeiras mensagens planejadas pelo SDR, com horário e abordagem. Ficam no Funil, coluna Vou chamar.")+list(vc.slice(0,25).map(l=>row(l,{pill:`<span class="pl ac">${esc(hora(l.agendadoPara))}</span>`}))):""})()}
+ ${(()=>{const cq=ls.filter(l=>l.socialSelling&&l.socialSelling.comentario&&l.socialSelling.comentario.status==="aguardando");return cq.length?secH("Comentários no Instagram para aprovar",cq.length,"O robô só publica o comentário depois do seu OK. Pode editar o texto antes de aprovar.")+`<div class="list">${cq.map(l=>{const c=l.socialSelling.comentario;const u=/^https:\/\/(www\.)?instagram\.com\//.test(txt(c.post))?txt(c.post):"";return `<div class="ssq" style="padding:12px 14px;border-bottom:1px solid var(--line);display:grid;gap:8px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>${esc(nome(l))}</b><span class="pl">${esc(txt(l.city||""))}</span>${u?`<a href="${esc(u)}" target="_blank" rel="noopener" class="pl ac">ver o post</a>`:""}${c.sobre?`<small style="color:var(--mut)">${esc(txt(c.sobre))}</small>`:""}</div><textarea data-sstx="${esc(l.id)}" rows="2" style="width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit">${esc(txt(c.texto))}</textarea><div style="display:flex;gap:8px"><button class="pb" data-ssok="${esc(l.id)}">Aprovar e publicar</button><button class="pb sec" data-ssno="${esc(l.id)}">Recusar</button></div></div>`}).join("")}</div>`:""})()}
  ${secH("Esperando nossa resposta",esp.length)}${esp.length?list(esp.slice(0,20).map(l=>row(l,{pill:`<span class="pl red">há ${esc(ago(ultima(l).at))}</span>`}))):vazio("Ninguém esperando resposta.")}
  ${qual.length?secH("Prontos para a call",qual.length)+list(qual.map(l=>row(l,{pill:meter(l)}))):""}
  ${venc.length?secH("Calls passadas sem registro",venc.length,"Marque se foi feita, se faltou ou se foi remarcada.")+list(venc.map(l=>row(l,{reg:1,pill:`<span class="pl">${esc(fmt(l.meetingAt,{hour:undefined,minute:undefined}))}</span>`}))):""}
@@ -820,9 +966,9 @@ function kcard(l){const u=ultima(l),f=fase(l),m=D(l.meetingAt);const pills=[];
  return `<div class="kc" role="button" tabindex="0" draggable="true" data-id="${esc(l.id)}"><div class="hd" title="Arraste pelo nome para mudar de fase">${av(l,"xs")}<div style="flex:1"><h3>${esc(nome(l))}</h3><div class="who">${esc([quem(l),l.city].filter(Boolean).join(" · ")||origem(l))}</div></div>${sc(l)}</div>
  ${u?`<div class="last">${u.lead?"<b style='color:var(--ink);font-weight:600'>Lead:</b> ":""}${esc(u.t.slice(0,120))}</div>`:""}<div class="ft">${od(l)}${pills.join("")}<span class="ago">${esc(ago(u?u.at:l.updatedAt))}</span></div>${qaHtml(l,"mini")}</div>`}
 function rQuadro(){const fo=$("#fOrig").value;const conv=!fo&&$("#fConv").getAttribute("aria-pressed")==="true",q=$("#q").value.trim()||(fo?"_":"");
- const ls=base().filter(l=>{const f=fase(l);if(conv&&!q&&!ints(l).length&&!["agendado","ligar","qualificado","call_marcada","call_feita","proposta","fechado"].includes(f))return false;
-  if(per!=="tudo"&&!q){const d=D(l.lastContactAt||l.updatedAt||l.createdAt);if(!periodo(d)&&!["agendado","call_marcada","ligar","qualificado","proposta"].includes(f))return false}return true});
- const by={};FASES.forEach(f=>by[f[0]]=[]);ls.forEach(l=>(by[fase(l)]||by.prospeccao).push(l));
+ const ls=base().filter(l=>{const f=fase(l);if(conv&&!q&&!ints(l).length&&!["agendado","ligar","qualificado","call_marcada","no_show","call_feita","proposta","fechado"].includes(f))return false;
+  if(per!=="tudo"&&!q){const d=D(l.lastContactAt||l.updatedAt||l.createdAt);if(!periodo(d)&&!["agendado","call_marcada","no_show","ligar","qualificado","proposta"].includes(f))return false}return true});
+ const by={};FASES.forEach(f=>by[f[0]]=[]);ls.forEach(l=>(by[pnFase(l)]||by.prospeccao).push(l));
  for(const k in by)by[k].sort((a,b)=>String(b.lastContactAt||b.updatedAt||"").localeCompare(String(a.lastContactAt||a.updatedAt||"")));
  by.agendado.sort((a,b)=>String(a.agendadoPara||"9").localeCompare(String(b.agendadoPara||"9")));
  const ob=$("#board"),prevSL=ob?ob.scrollLeft:0,prevCols={};if(ob)ob.querySelectorAll(".col").forEach(c=>{const cs=c.querySelector(".cards");if(cs)prevCols[c.dataset.f]=cs.scrollTop});
@@ -854,6 +1000,28 @@ document.addEventListener("keydown",e=>{if(tab!=="quadro"||e.altKey||e.ctrlKey||
  else if(e.key==="ArrowDown"){e.preventDefault();glideTo("y",se,e.repeat?90:180)}else if(e.key==="ArrowUp"){e.preventDefault();glideTo("y",se,e.repeat?-90:-180)}});
 window.addEventListener("resize",()=>{if(tab==="quadro"){const b=$("#board"),t=$("#btop");if(b&&t)t.firstElementChild.style.width=b.scrollWidth+"px"}});
 
+function planoB(){const now=Date.now(),fl=$("#fLinha")?$("#fLinha").value:"";const ok=l=>!l.naoContatar&&!l.bloqueado&&!["perdido","fechado","ganho"].includes(fase(l))&&!/cliente/i.test(txt(l.temp))&&(!fl||linhaDe(l)===fl);
+ const calls=L.filter(l=>{const m=D(l.meetingAt);return ok(l)&&m&&m-now>-2*3600e3&&m-now<72*3600e3}).sort((a,b)=>D(a.meetingAt)-D(b.meetingAt));
+ const ids=new Set(calls.map(l=>l.id));
+ const ativos=L.filter(l=>{if(ids.has(l.id)||!ok(l))return false;const a=ints(l).filter(i=>!isNote(i));if(!a.length)return false;const u=D(a[a.length-1].at);return u&&now-u<7*864e5&&a.some(isIn)}).sort((a,b)=>String(ultima(b).at).localeCompare(String(ultima(a).at)));
+ return {calls,ativos}}
+function msgPlanoB(l,call){const pn=txt(l.contact).split(/[ (\/]/)[0]||"";const voz=marcaDe(l)==="pandora"?"o Gustavo, da Pandora AI":marcaDe(l)==="pump"?"o Gustavo, da Pump":"o Gustavo, da GTR Foods";
+ const ab=`Oi${pn?", "+pn:""}! Tudo bem? Aqui é ${voz}. Tô te chamando por este número, que é o que vou usar daqui pra frente, salva aqui por favor.`;
+ if(call){const m=D(l.meetingAt),hj=ymd(new Date()),qd=ymd(m)===hj?"hoje":"amanhã";const lk=/^https:\/\//.test(txt(l.meetLink))?" Link: "+txt(l.meetLink):"";return ab+` Nossa conversa tá de pé ${qd} às ${hora(l.meetingAt)}.${lk}`}
+ return ab+" Seguindo de onde a gente parou: "}
+function pbCard(l,call){const a=ints(l).filter(i=>!isNote(i)).slice(-3);const msg=msgPlanoB(l,call);
+ return `<div class="w s2" style="display:grid;gap:8px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>${esc(nome(l))}</b><span class="pl">${esc(txt(l.contact).split(" (")[0])}</span><span class="pl">${esc(foneFmt(l.phone))}</span><span class="pl">${esc(linhaDe(l))}</span>${call?`<span class="pl red">call ${esc(fmt(l.meetingAt))}</span>`:`<span class="pl">últ. ${esc(ago(ultima(l).at))}</span>`}${sc(l)}</div>
+ ${l.nextAction?`<div style="font-size:13px"><b>Próximo passo:</b> ${esc(txt(l.nextAction))}</div>`:""}
+ <div style="font-size:13px;color:var(--mut)">${a.map(i=>`<div>${isIn(i)?"⬅":"➡"} ${esc(fmt(i.at))} · ${esc(txt(i.txt||i.text).slice(0,220))}</div>`).join("")||"sem conversa registrada"}</div>
+ <textarea data-pbtx="${esc(l.id)}" rows="3" style="width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit">${esc(msg)}</textarea>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pb" data-pbcopy="${esc(l.id)}">Copiar mensagem</button><button class="pb sec" data-open="${esc(l.id)}">Abrir ficha</button></div></div>`}
+function rPlanoB(){const {calls,ativos}=planoB();
+ $("#v-planob").innerHTML=`<div class="hero"><div><h1>Plano B: se um número cair</h1><p>Esta lista sai do espelho do WhatsApp na Central e se atualiza sozinha. Se uma linha for bloqueada ou perdida: ative o chip reserva, salve-o com o mesmo nome e foto, e siga de cima para baixo. Calls primeiro, 1 hora antes do horário; depois as conversas ativas, com intervalo de 4 a 9 minutos. A mensagem já vem pronta e não fala de problema: só que este é o número que você vai usar daqui pra frente. Procedimento completo no doc 13.</p><div style="display:flex;gap:8px;margin-top:10px"><button class="pb" id="pbAll">Copiar a lista inteira</button></div></div></div>
+ ${secH("Calls nas próximas 72 horas",calls.length,"Mande 1 hora antes, já com o link.")}${calls.length?`<div class="bento">${calls.map(l=>pbCard(l,1)).join("")}</div>`:vazio("Nenhuma call nas próximas 72 horas.")}
+ ${secH("Conversas ativas nos últimos 7 dias",ativos.length,"Retome do ponto em que parou, completando a mensagem.")}${ativos.length?`<div class="bento">${ativos.slice(0,80).map(l=>pbCard(l,0)).join("")}</div>`:vazio("Nenhuma conversa ativa.")}`}
+document.addEventListener("click",async e=>{const c=e.target.closest("[data-pbcopy]");const all=e.target.closest("#pbAll");if(!c&&!all)return;e.preventDefault();
+ let t="";if(c){const ta=document.querySelector(`[data-pbtx="${CSS.escape(c.dataset.pbcopy)}"]`);t=ta?ta.value:""}else{const {calls,ativos}=planoB();t=[...calls.map(l=>[nome(l),foneFmt(l.phone),"CALL "+fmt(l.meetingAt),txt(l.meetLink),msgPlanoB(l,1)].join(" | ")),...ativos.map(l=>[nome(l),foneFmt(l.phone),"ativo: "+txt(l.nextAction),msgPlanoB(l,0)].join(" | "))].join("\n")}
+ try{await navigator.clipboard.writeText(t);toast("Copiado")}catch(err){toast("Não deu para copiar")}});
 function rCalls(){const now=new Date();const ls=base().filter(l=>{const m=D(l.meetingAt);return m&&periodo(m)}).sort((a,b)=>D(a.meetingAt)-D(b.meetingAt));
  const status=l=>{const f=fase(l),m=D(l.meetingAt);if(f==="fechado")return["Fechou","green"];if(f==="proposta")return["Proposta","ac"];if(f==="call_feita")return["Feita","green"];if(l.noShow)return["Faltou","red"];if(f==="call_marcada")return m<now?["Sem registro","red"]:["Marcada","ac"];return[FASES.find(x=>x[0]===f)?.[1]||f,""]};
  const c={t:ls.length,m:0,f:0,n:0,x:0};ls.forEach(l=>{const s=status(l)[0];if(s==="Marcada")c.m++;if(["Feita","Proposta","Fechou"].includes(s))c.f++;if(s==="Faltou")c.n++;if(s==="Fechou")c.x++});
@@ -864,19 +1032,83 @@ function rCalls(){const now=new Date();const ls=base().filter(l=>{const m=D(l.me
  ${Object.keys(g).length?Object.entries(g).map(([k,a])=>`<div class="dayh">${esc(diaLongo(new Date(k+"T12:00:00")))}</div>${list(a.map(l=>{const s=status(l);return `<div class="li" role="button" tabindex="0" data-open="${esc(l.id)}"><span class="ctm">${esc(hora(l.meetingAt))}</span>${av(l)}<span class="tx"><span class="t1">${esc(nome(l))}${sc(l)}</span><span class="t2">${esc([quem(l),vend(l)].filter(Boolean).join(" · "))}</span></span><span class="rt">${od(l)}<span class="pl ${s[1]}">${esc(s[0])}</span>${IC.chev}</span></div>${""}`}))}`).join(""):vazio("Nenhuma call nesse período. Troque o período lá em cima.")}`;
  $("#st").textContent=""}
 
+/* ===== Painel de indicadores (aba Painel) ===== */
+let pnDias=30;
+const pnTop=mx=>{if(mx<=20)return Math.max(4,Math.ceil(mx/4)*4);const st=Math.pow(10,Math.floor(Math.log10(mx)))/2;return Math.ceil(mx/st)*st};
+const PN_F2={"em conversa":"respondeu","conversando":"respondeu","aguardando retorno":"respondeu","abordado":"contato","contatado":"contato","novo":"prospeccao","fora do perfil":"perdido","não é lead":"perdido","recusou":"perdido","aguardando Timóteo":"qualificando","aguardando decisão":"qualificando","convite call":"qualificado","reuniao_agendada":"call_marcada"};
+function pnFase(l){const f=fase(l);if(FASES.some(x=>x[0]===f))return f;if(PN_F2[f])return PN_F2[f];if(/perd|fora|não é|recus/i.test(f))return"perdido";if(/nutri/i.test(f))return"nutricao";if(/call|reuni/i.test(f))return"call_marcada";return"respondeu"}
+const pnEntrada=l=>D(l.chegouEm||(l.origem&&l.origem.chegouEm)||l.createdAt||l.importedAt);
+const pnPrimOut=l=>{if(l.toque1At)return D(l.toque1At);const i=ints(l).find(x=>!isIn(x)&&!isNote(x));return i?D(i.at):null};
+const pnPrimIn=l=>{const i=ints(l).find(isIn);return i?D(i.at):null};
+function pnLinhas(w,h,dias,series){const pl=36,pr=12,pt=14,pb=26,iw=w-pl-pr,ih=h-pt-pb;const mx=Math.max(1,...series.flatMap(s=>s.v));const top=pnTop(mx);
+ const x=i=>pl+(dias.length<2?iw/2:i*iw/(dias.length-1)),y=v=>pt+ih-v/top*ih;let g="";
+ for(let k=0;k<=4;k++){const v=top*k/4,yy=y(v);g+=`<line x1="${pl}" x2="${w-pr}" y1="${yy}" y2="${yy}" class="pn-grid"/><text x="${pl-6}" y="${yy+4}" text-anchor="end" class="pn-ax">${Math.round(v)}</text>`}
+ const pass=Math.ceil(dias.length/Math.max(2,Math.floor(iw/70)));dias.forEach((d,i)=>{if(i%pass===0||i===dias.length-1)g+=`<text x="${x(i)}" y="${h-6}" text-anchor="middle" class="pn-ax">${d.slice(8,10)}/${d.slice(5,7)}</text>`});
+ series.forEach(s=>{g+=`<polyline fill="none" stroke="${s.c}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${s.v.map((v,i)=>x(i)+","+y(v)).join(" ")}"/>`;s.v.forEach((v,i)=>{g+=`<circle cx="${x(i)}" cy="${y(v)}" r="${v?3:2}" fill="${s.c}"><title>${esc(s.n)} · ${dias[i].slice(8,10)}/${dias[i].slice(5,7)}: ${v}</title></circle>`})});
+ return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(series.map(s=>s.n).join(", "))} por dia">${g}</svg>`}
+function pnBarras(w,h,dias,series){const pl=36,pr=8,pt=14,pb=26,iw=w-pl-pr,ih=h-pt-pb;const mx=Math.max(1,...series.flatMap(s=>s.v));const top=pnTop(mx);
+ const bw=iw/dias.length,gw=Math.max(1,(bw-2)/series.length),y=v=>pt+ih-v/top*ih;let g="";
+ for(let k=0;k<=4;k++){const v=top*k/4,yy=y(v);g+=`<line x1="${pl}" x2="${w-pr}" y1="${yy}" y2="${yy}" class="pn-grid"/><text x="${pl-6}" y="${yy+4}" text-anchor="end" class="pn-ax">${Math.round(v)}</text>`}
+ const pass=Math.ceil(dias.length/Math.max(2,Math.floor(iw/70)));
+ dias.forEach((d,i)=>{series.forEach((s,j)=>{const v=s.v[i];if(v)g+=`<rect x="${pl+i*bw+1+j*gw}" y="${y(v)}" width="${Math.max(1,gw-1)}" height="${pt+ih-y(v)}" rx="2" fill="${s.c}"><title>${esc(s.n)} · ${d.slice(8,10)}/${d.slice(5,7)}: ${v}</title></rect>`});if(i%pass===0||i===dias.length-1)g+=`<text x="${pl+i*bw+bw/2}" y="${h-6}" text-anchor="middle" class="pn-ax">${d.slice(8,10)}/${d.slice(5,7)}</text>`});
+ return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(series.map(s=>s.n).join(" e "))} por dia">${g}</svg>`}
+function pnHbar(itens,tot){const mx=Math.max(1,...itens.map(i=>i.v));return `<div class="pn-hb">${itens.map(i=>`<div class="pn-hr" title="${esc(i.l)}: ${i.v}${tot?` (${Math.round(i.v/tot*100)}%)`:""}"><span class="pn-hl">${esc(i.l)}</span><span class="pn-ht"><i style="width:${i.v/mx*100}%;background:${i.c||"var(--ac)"}"></i></span><b>${i.v}</b></div>`).join("")}</div>`}
+function rPainel(){const v=$("#v-painel");const LL=L.filter(l=>marcaDe(l)===marca);
+ const hoje=new Date(),dias=[];for(let k=pnDias-1;k>=0;k--){const d=new Date(hoje);d.setDate(d.getDate()-k);dias.push(ymd(d))}const ix=Object.fromEntries(dias.map((d,i)=>[d,i]));
+ const z=()=>dias.map(()=>0),novos=z(),contatos=z(),respostas=z(),env=z(),rec=z(),acum=z();
+ const fz={};FASES.forEach(f=>fz[f[0]]=0);const orz={},vz={};let contatados=0,responderam=0,calls=0,callsPer=0,ligar=0;
+ const ini=new Date(dias[0]+"T00:00:00");let antes=0;
+ LL.forEach(l=>{const f=pnFase(l);fz[f]=(fz[f]||0)+1;const o=origem(l);orz[o]=(orz[o]||0)+1;
+  const e=pnEntrada(l);if(e){const k=ymd(e);if(k in ix)novos[ix[k]]++;else if(e<ini)antes++}else antes++;
+  const po=pnPrimOut(l);if(po&&(ymd(po) in ix))contatos[ix[ymd(po)]]++;const pi=pnPrimIn(l);if(pi&&(ymd(pi) in ix))respostas[ix[ymd(pi)]]++;
+  if(po||pi)contatados++;if(pi)responderam++;if(l.meetingAt){calls++;const m=D(l.meetingAt);if(m&&m>hoje)callsPer++}if(f==="ligar"||l.prioridadeLigacao)ligar++;
+  ints(l).forEach(i=>{if(isNote(i))return;const d=D(i.at);if(!d)return;const k=ymd(d);if(!(k in ix))return;if(isIn(i))rec[ix[k]]++;else env[ix[k]]++});
+  const vn=vend(l);vz[vn]=vz[vn]||{n:0,conv:0,lig:0,call:0,fe:0};const r=vz[vn];r.n++;if(["respondeu","qualificando","qualificado"].includes(f))r.conv++;if(f==="ligar"||l.prioridadeLigacao)r.lig++;if(l.meetingAt)r.call++;if(f==="fechado")r.fe++});
+ let run=antes;novos.forEach((n,i)=>{run+=n;acum[i]=run});
+ const conv=fz.respondeu+fz.qualificando+fz.qualificado;const taxa=contatados?Math.round(responderam/contatados*100):0;const sum=a=>a.reduce((x,y)=>x+y,0);
+ const cor={novos:"var(--ac)",cont:"#0A84FF",resp:"#30B158",env:"#0A84FF",rec:"#FF9500"};
+ const LNOME={"gtr":"2511 · Luis (GTR)","gtr-prospeccao":"Antigo · Gustavo"};const hk=ymd(hoje);
+ const COTA=[["2026-12-12","2026-12-14",2,1],["2026-12-15","2026-12-18",3,1],["2026-12-19","2026-12-25",5,2],["2026-12-26","2027-01-01",6,3],["2027-01-02","2027-01-08",8,4],["2027-01-09","2027-01-31",15,8]];
+ const cotaHoje=COTA.find(c=>hk>=c[0]&&hk<=c[1]);const diaAq=Math.floor((new Date(hk+"T12:00:00")-new Date("2026-12-12T12:00:00"))/864e5)+1;
+ const lnz={};let ab2511=0,fr2511=0;
+ LL.forEach(l=>{const ln=l.linha||"gtr-prospeccao";const r=lnz[ln]=lnz[ln]||{n:0,hojeEnv:0,hojeRec:0,cont:0,resp:0,salvo:0,etiq:0,aud:0,lig:0};r.n++;
+  const po=pnPrimOut(l),pi=pnPrimIn(l);if(po||pi)r.cont++;if(pi)r.resp++;if(l.contatoSalvo)r.salvo++;if(l.etiqueta)r.etiq++;if(l.audioPendente||l.audioNaoOuvido)r.aud++;if(pnFase(l)==="ligar"||l.prioridadeLigacao)r.lig++;
+  ints(l).forEach(i=>{if(isNote(i))return;const d=D(i.at);if(!d||ymd(d)!==hk)return;if(i.linha&&i.linha!==ln)return;if(isIn(i))r.hojeRec++;else r.hojeEnv++});
+  if(ln==="gtr"&&po&&ymd(po)===hk){ab2511++;if(l.tipoContato==="fria")fr2511++}});
+ const pct=(a,b)=>b?Math.round(a/b*100)+"%":"—";
+ const lnHtml=Object.keys(lnz).length?`<div class="w pn-c" id="pn-linhas" data-embeddable><h3>Linhas de WhatsApp · hoje</h3>${cotaHoje&&marca==="gtr"?`<p class="pn-sub" style="margin:2px 0 6px">2511 em aquecimento · dia ${diaAq} · primeiros contatos hoje: <b>${ab2511} de ${cotaHoje[2]}</b> (frios ${fr2511} de ${cotaHoje[3]})</p>`:""}<table class="pn-t"><thead><tr><th>Linha</th><th>Leads</th><th>Enviadas hoje</th><th>Recebidas hoje</th><th>Resposta</th><th>Contato salvo</th><th>Etiquetado</th><th>Áudio parado</th><th>Ligar</th></tr></thead><tbody>${Object.entries(lnz).sort((a,b)=>b[1].n-a[1].n).map(([k,r])=>`<tr><td>${esc(LNOME[k]||k)}</td><td>${r.n}</td><td>${r.hojeEnv}</td><td>${r.hojeRec}</td><td>${pct(r.resp,r.cont)}</td><td>${pct(r.salvo,r.n)}</td><td>${pct(r.etiq,r.n)}</td><td>${r.aud}</td><td>${r.lig}</td></tr>`).join("")}</tbody></table></div>`:"";
+ const kpi=(lb,n,sub,id)=>`<div class="w pn-k" id="${id}" data-embeddable><span class="lb"><i></i>${lb}</span><span class="big">${n}</span><span class="pn-sub">${sub}</span></div>`;
+ v.innerHTML=`<div class="hero"><div><h1>Painel</h1><p>${esc(MNOME[marca])} · evolução dos últimos ${pnDias} dias · ao vivo</p></div><span class="sp"></span><div class="seg" role="group" aria-label="Janela do painel">${[30,60,90].map(n=>`<button data-pnd="${n}" aria-pressed="${n===pnDias}">${n} dias</button>`).join("")}</div></div>
+ <div class="bento">${kpi("Total de leads",LL.length,`${L.length} somando todas as marcas`,"pn-total")}${kpi("Novos no período",sum(novos),`${sum(contatos)} receberam o 1º contato`,"pn-novos")}${kpi("Taxa de resposta",taxa+"%",`${responderam} de ${contatados} contatados responderam`,"pn-taxa")}${kpi("Em conversa",conv,`${ligar} na fila de ligação`,"pn-conv")}${kpi("Calls",calls,`${callsPer} marcadas daqui pra frente`,"pn-calls")}${kpi("Clientes fechados",fz.fechado||0,`${fz.proposta||0} em proposta`,"pn-fech")}${kpi("Mensagens no período",sum(env)+sum(rec),`${sum(env)} enviadas · ${sum(rec)} recebidas`,"pn-msg")}${kpi("Perdidos",fz.perdido||0,`${fz.nutricao||0} em nutrição`,"pn-perd")}</div>
+ <div class="pn-g">
+ <div class="w pn-c" id="pn-evol" data-embeddable><h3>Entrada e resposta por dia</h3><div class="pn-lg"><span><i style="background:${cor.novos}"></i>Leads novos</span><span><i style="background:${cor.cont}"></i>1º contato</span><span><i style="background:${cor.resp}"></i>Primeira resposta</span></div><div class="pn-ch" data-ch="evol"></div></div>
+ <div class="w pn-c" id="pn-msgs" data-embeddable><h3>Mensagens por dia</h3><div class="pn-lg"><span><i style="background:${cor.env}"></i>Enviadas</span><span><i style="background:${cor.rec}"></i>Recebidas</span></div><div class="pn-ch" data-ch="msgs"></div></div>
+ <div class="w pn-c" id="pn-acum" data-embeddable><h3>Total de leads acumulado</h3><div class="pn-lg"><span><i style="background:${cor.novos}"></i>Leads na base</span></div><div class="pn-ch" data-ch="acum"></div></div>
+ <div class="w pn-c" id="pn-funil" data-embeddable><h3>Funil por fase</h3>${pnHbar(FASES.map(f=>({l:f[1],v:fz[f[0]]||0})).filter(i=>i.v),LL.length)}</div>
+ <div class="w pn-c" id="pn-orig" data-embeddable><h3>Leads por origem</h3>${pnHbar(Object.entries(orz).sort((a,b)=>b[1]-a[1]).map(([o,n])=>({l:o,v:n,c:ORIG[o]||"#8E8E93"})),LL.length)}</div>
+ <div class="w pn-c" id="pn-vend" data-embeddable><h3>Por vendedor</h3><table class="pn-t"><thead><tr><th>Vendedor</th><th>Leads</th><th>Em conversa</th><th>Ligar</th><th>Calls</th><th>Fechados</th></tr></thead><tbody>${Object.entries(vz).sort((a,b)=>b[1].n-a[1].n).map(([n,r])=>`<tr><td>${esc(n)}</td><td>${r.n}</td><td>${r.conv}</td><td>${r.lig}</td><td>${r.call}</td><td>${r.fe}</td></tr>`).join("")}</tbody></table></div>
+ ${lnHtml}
+ </div><p class="pn-nota">Contas feitas na hora com as fichas da Central (${esc(MNOME[marca])}). Data de entrada: chegada do lead, ou criação da ficha. Primeira resposta: primeira mensagem recebida do lead.</p>`;
+ v.querySelectorAll("[data-pnd]").forEach(b=>b.onclick=()=>{pnDias=+b.dataset.pnd;rPainel()});
+ const ch={evol:w=>pnLinhas(w,240,dias,[{n:"Leads novos",c:cor.novos,v:novos},{n:"1º contato",c:cor.cont,v:contatos},{n:"Primeira resposta",c:cor.resp,v:respostas}]),
+  msgs:w=>pnBarras(w,240,dias,[{n:"Enviadas",c:cor.env,v:env},{n:"Recebidas",c:cor.rec,v:rec}]),acum:w=>pnLinhas(w,240,dias,[{n:"Leads na base",c:cor.novos,v:acum}])};
+ v.querySelectorAll("[data-ch]").forEach(el=>{el.innerHTML=ch[el.dataset.ch](Math.max(260,el.clientWidth))})}
+window.addEventListener("resize",()=>{if(tab==="painel"){clearTimeout(window.__pnT);window.__pnT=setTimeout(rPainel,150)}});
 function render(){document.documentElement.dataset.marca=marca;$("#logo").textContent=marca==="pump"?"PUMP":marca==="pandora"?"AI":"GTR";$("#bsub").textContent=marca==="pump"?"PUMP Agência":marca==="pandora"?"Pandora AI · entregável da PUMP":"GTR Foods";
  const vs=[...new Set(L.filter(l=>marcaDe(l)===marca).map(vend))].sort(),sv=$("#fVend").value;$("#fVend").innerHTML=`<option value="">Todos os vendedores</option>`+vs.map(v=>`<option${v===sv?" selected":""}>${esc(v)}</option>`).join("");
  const so=$("#fOrig").value;$("#fOrig").innerHTML=`<option value="">Todas as origens</option>`+Object.keys(ORIG).map(o=>`<option${o===so?" selected":""}>${esc(o)}</option>`).join("");
  const rs=[...new Set(L.map(regiao))].sort(),sr=$("#fReg").value;$("#fReg").innerHTML=`<option value="">Todas as regiões</option>`+rs.map(r=>`<option${r===sr?" selected":""}>${esc(r)}</option>`).join("");
+ {const sl=$("#fLinha").value,ls2=[...new Set(L.map(linhaDe))].sort();$("#fLinha").innerHTML=`<option value="">Todas as linhas</option>`+ls2.map(x=>`<option${x===sl?" selected":""}>${esc(x)}</option>`).join("")}
  $("#fConv").hidden=tab!=="quadro";
+ {const n=planoB().calls.length;$("#nPb").textContent=n;$("#nPb").hidden=!n}
  const nf=L.filter(l=>marcaDe(l)===marca&&pendente(acao(l))).length;$("#nFu").textContent=nf;$("#nFu").hidden=!nf;
  if(!L.length){$("#st").textContent="Nenhum lead ainda.";return}
  const nl=L.filter(l=>marcaDe(l)===marca&&prioLig(l)).length;$("#nLg").textContent=nl;$("#nLg").hidden=!nl;
- if(tab==="dia")rDia();else if(tab==="follow")rFollow();else if(tab==="quadro")rQuadro();else if(tab==="lig")rLig();else if(tab==="passos")rPassos();else rCalls()}
+ if(tab==="dia")rDia();else if(tab==="follow")rFollow();else if(tab==="quadro")rQuadro();else if(tab==="lig")rLig();else if(tab==="passos")rPassos();else if(tab==="planob")rPlanoB();else if(tab==="instr")rInstr();else if(tab==="painel")rPainel();else rCalls()}
 
 function abrir(id,reg){const l=L.find(x=>x.id===id);if(!l)return;cur=id;const c=crit(l);
  $("#dAv").outerHTML=`<span class="av lg" id="dAv" style="--oc:${oc(l)}">${esc(ini(l))}</span>`;
- $("#dT").textContent=nome(l);$("#dW").textContent=[quem(l),l.city].filter(Boolean).join(" · ");
+ $("#dT").textContent=nome(l);$("#dW").textContent=[quem(l),l.city].filter(Boolean).join(" · ");{const dgt=digits(l.phone);const w=$("#dW");if(dgt)w.insertAdjacentHTML("beforeend",`<br><a class="dtel" href="tel:+${dgt}">📞 ${esc(foneFmt(l.phone))}</a>`)}
  $("#dTags").innerHTML=od(l)+sc(l)+meter(l)+`<span class="pl">${esc(FASES.find(f=>f[0]===fase(l))?.[1]||"")}</span><span class="pl">${esc(vend(l))}</span>`;
  const ig=igUrl(l),dg=digits(l.phone),gq="https://www.google.com/search?q="+encodeURIComponent([nome(l),l.city].filter(Boolean).join(" "));
  $("#dQA").innerHTML=qaHtml(l,"big");$("#dQ").innerHTML=`${dg?`<a class="qb" href="https://web.whatsapp.com/send?phone=${dg}" target="gtr_whatsapp" rel="noopener">${IC.wa}WhatsApp</a>`:""}${dg?`<a class="qb" href="tel:+${dg}">${IC.ph}Ligar</a>`:""}${ig?`<a class="qb" href="${esc(ig)}" target="gtr_instagram" rel="noopener">${IC.ig}Instagram</a>`:""}<a class="qb" href="${esc(gq)}" target="_blank" rel="noopener">${IC.web}Google</a>${l.meetLink&&/^https:\/\//.test(txt(l.meetLink))?`<a class="qb" href="${esc(l.meetLink)}" target="_blank" rel="noopener">${IC.vid}Meet</a>`:""}${dg?`<button class="qb" id="cpTel">${IC.cp}Copiar</button>`:""}`;
@@ -885,7 +1117,8 @@ function abrir(id,reg){const l=L.find(x=>x.id===id);if(!l)return;cur=id;const c=
  const kv=a=>{const r=a.filter(x=>x[1]!=null&&x[1]!=="");return r.length?`<dl class="kv grp">${r.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(txt(v))}</dd></div>`).join("")}</dl>`:`<div class="grp gpad" style="color:var(--mut)">Nada registrado ainda.</div>`};
  const lg=Array.isArray(l.ligacoes)?l.ligacoes:[];const msgs=ints(l);const all=msgs.length<=8;
  const fa=acao(l),mt=T(l.meetingAt);
- $("#dB").innerHTML=`${fa?`<div class="nowb"><b>${esc(fa.t)}</b><span>${esc(fa.d||"")}${fa.info||fa.g==="responder"?"":" · "+esc(fa.due<Date.now()?"vencido em "+fmt(fa.due):"para "+fmt(fa.due))}</span></div>`:""}<div class="gh">Resumo para a call</div><div class="callbox">${esc(resumo(l))}</div>
+ $("#dB").innerHTML=`${fa?`<div class="nowb"><b>${esc(fa.t)}</b><span>${esc(fa.d||"")}${fa.info||fa.g==="responder"?"":" · "+esc(fa.due<Date.now()?"vencido em "+fmt(fa.due):"para "+fmt(fa.due))}</span></div>`:""}${pqHtml(l)}${tierHtml(l)}${raioxHtml(l)}<div class="gh">Resumo para a call</div><div class="callbox">${esc(resumo(l))}</div>
+ ${prontHtml(l)}
  ${l.nextAction?`<div class="gh">Próximo passo</div><div class="grp gpad">${esc(l.nextAction)}</div>`:""}
  <div class="gh" id="regBlk">Registrar ligação ou call</div><div class="grp"><div class="frm">
   <div class="fld"><label for="rT">Tipo</label><select id="rT"><option>Ligação (telefone)</option><option>Call de venda (Meet)</option></select></div>
@@ -933,7 +1166,7 @@ async function salvar(){if(!cur||!db)return;const cr={};$$("[data-c]").forEach(i
  if((f==="perdido"||nc)&&!mp){toast("Diga o motivo da perda antes de salvar");$("#eMP").focus();return}
  const up={fase:f,vendedor:$("#eV").value.trim(),conversandoCom:$("#eC").value.trim(),nextAction:$("#eN").value.trim(),criterios:cr,proximoToqueEm:$("#eP").value||null,contatoSalvo:$("#eS").value.trim()||null,motivoPerda:mp||null,naoContatar:nc,meetLink:$("#eL").value.trim()||null,confirmacao:$("#eCf").value||null,updatedAt:new Date().toISOString()};
  if(up.confirmacao==="confirmou")up.confirmouVespera=true;
- const mv=$("#eM").value;if(paraInput(T(old.meetingAt))!==mv){up.meetingAt=mv?new Date(mv).toISOString():null;if(mv){Object.assign(up,{vesperaEnviadaEm:null,confirmouVespera:false,confirmacaoDiaEm:null,lembrete1hEm:null,link10Em:null,confirmacao:"pendente",resultadoCall:null,noShow:false,horarioProposto:null,remarcarTentativas:0});if(["respondeu","qualificando","qualificado","contato","ligar"].includes(f))up.fase="call_marcada"}}
+ const mv=$("#eM").value;if(paraInput(T(old.meetingAt))!==mv){up.meetingAt=mv?new Date(mv).toISOString():null;if(mv){Object.assign(up,{vesperaEnviadaEm:null,confirmouVespera:false,confirmacaoDiaEm:null,lembrete1hEm:null,link10Em:null,confirmacao:"pendente",resultadoCall:null,noShow:false,horarioProposto:null,remarcarTentativas:0});if(["respondeu","qualificando","qualificado","contato","ligar","no_show"].includes(f))Object.assign(up,{fase:"call_marcada",stage:"reuniao_marcada"})}}
  else{const h=$("#eH").value.trim();if(h!==(old.horarioProposto||"")){up.horarioProposto=h||null;up.horarioPropostoEm=h?new Date().toISOString():null}}
  try{await db.doc("leads/"+cur).update(up);toast("Ficha salva");fechar()}catch(e){toast("Não deu para salvar: "+(e.message||e))}}
 async function registrar(id){if(!db)return;const tipo=$("#rT").value,res=$("#rR").value,notas=$("#rN").value.trim(),mk=$("#rM").value,prox=$("#rP").value.trim();
@@ -946,9 +1179,9 @@ async function registrar(id){if(!db)return;const tipo=$("#rT").value,res=$("#rR"
   if(pedido)up.pedidoClaude=pedido;if(objecao)up.objecao=objecao;if(prox)up.nextAction=prox;
   if(mk){up.meetingAt=new Date(mk).toISOString();up.fase="call_marcada";Object.assign(up,{vesperaEnviadaEm:null,confirmouVespera:false,confirmacaoDiaEm:null,lembrete1hEm:null,link10Em:null,confirmacao:"pendente",resultadoCall:null,noShow:false,horarioProposto:null,remarcarTentativas:0});up.criterios=Object.assign({},d.criterios||{},{aceitou:true})}
   else if(/fechou/i.test(res))up.fase="fechado";else if(/proposta/i.test(res))up.fase="proposta";else if(/^Call feita/.test(res))up.fase="call_feita";
-  else if(/sem interesse|não fechou/i.test(res))up.fase="nutricao";else if(/No-show/.test(res)){up.noShow=true;up.resultadoCall="no_show";up.noShowEm=at;up.remarcarTentativas=0}
+  else if(/sem interesse|não fechou/i.test(res))up.fase="nutricao";else if(/No-show/.test(res)){up.fase="no_show";up.noShow=true;up.resultadoCall="no_show";up.noShowEm=at;up.remarcarTentativas=0}
   await db.doc("leads/"+id).update(up);toast("Registro salvo");fechar()}catch(e){toast("Não deu para salvar: "+(e.message||e))}finally{const b=$("#rS");if(b)b.disabled=false}}
-async function mover(id,f){if(!db)return;try{await db.doc("leads/"+id).update({fase:f,updatedAt:new Date().toISOString()});toast("Movido para "+FASES.find(x=>x[0]===f)[1])}catch(e){toast("Não deu para mover")}}
+async function mover(id,f){if(!db)return;const l0=L.find(x=>x.id===id);try{await db.doc("leads/"+id).update(Object.assign({fase:f,updatedAt:new Date().toISOString()},f==="no_show"?{noShow:true,resultadoCall:"no_show",noShowEm:new Date().toISOString(),remarcarTentativas:0}:(l0&&fase(l0)==="no_show")?{noShow:false,resultadoCall:null,stage:null}:{}));toast("Movido para "+FASES.find(x=>x[0]===f)[1])}catch(e){toast("Não deu para mover")}}
 
 function bindDrag(){const b=$("#board");if(!b)return;
  b.addEventListener("dragstart",e=>{const c=e.target.closest(".kc");if(!c)return;if(!PAN.handle||PAN.on){e.preventDefault();return}e.dataTransfer.setData("text/plain",c.dataset.id)});
@@ -957,6 +1190,10 @@ function bindDrag(){const b=$("#board");if(!b)return;
  b.addEventListener("drop",e=>{const w=e.target.closest(".col");if(!w)return;e.preventDefault();w.classList.remove("drop");const id=e.dataTransfer.getData("text/plain");if(id)mover(id,w.dataset.f)})}
 function irPara(t){tab=t;$$("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===t));$$(".view").forEach(v=>v.hidden=v.id!=="v-"+t);render();window.scrollTo({top:0,behavior:"smooth"})}
 
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-ssok],[data-ssno]");if(!b||!db)return;e.preventDefault();e.stopPropagation();const ok=!!b.dataset.ssok,id=b.dataset.ssok||b.dataset.ssno;const l=L.find(x=>x.id===id);if(!l||!l.socialSelling)return;
+ const ta=document.querySelector(`[data-sstx="${CSS.escape(id)}"]`),tx=(ta?ta.value:"").trim();if(ok&&!tx){toast("Escreva o comentário antes de aprovar");return}
+ const n=new Date().toISOString(),quem=$("#fVend").value||"time",cm=Object.assign({},l.socialSelling.comentario||{},ok?{texto:tx,status:"aprovado",aprovadoPor:quem,aprovadoEm:n}:{status:"recusado",recusadoPor:quem,recusadoEm:n});
+ b.disabled=true;try{await db.doc("leads/"+id).update({socialSelling:Object.assign({},l.socialSelling,{comentario:cm}),updatedAt:n});toast(ok?"Comentário aprovado":"Comentário recusado")}catch(err){b.disabled=false;toast("Não deu para salvar")}});
 document.addEventListener("click",e=>{const bs=e.target.closest("[data-bsc]");if(bs){boardStep(+bs.dataset.bsc);return}
  const lv=e.target.closest("[data-lgv]");if(lv){lgVend=lv.dataset.lgv;rLig();return}
  const lo=e.target.closest("[data-lgo]");if(lo){e.preventDefault();e.stopPropagation();salvarLig(lo.dataset.id,lo.dataset.lgo,lo);return}
@@ -972,7 +1209,7 @@ $$("[data-per]").forEach(b=>b.onclick=()=>{per=b.dataset.per;$$("[data-per]").fo
 $$("[data-tab]").forEach(b=>b.onclick=()=>irPara(b.dataset.tab));
 document.addEventListener("keydown",e=>{if(!(e.key==="Enter"||e.key===" "))return;const g=e.target.closest&&e.target.closest('[role=button][data-open],.kc[data-id]');if(g&&e.target===g){e.preventDefault();abrir(g.dataset.open||g.dataset.id,!!g.dataset.reg)}});
 setInterval(()=>{if(L.length&&!$("#dr").classList.contains("on"))render()},60000);
-["q","fOrig","fVend","fReg"].forEach(i=>$("#"+i).addEventListener("input",render));
+["q","fOrig","fVend","fReg","fTier","fLinha"].forEach(i=>$("#"+i).addEventListener("input",render));
 ["fEsp","fConv"].forEach(i=>$("#"+i).addEventListener("click",e=>{const b=e.currentTarget;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");render()}));
 $("#dX").onclick=fechar;$("#dC").onclick=fechar;$("#scrim").onclick=fechar;$("#dS").onclick=salvar;document.addEventListener("keydown",e=>{if(e.key==="Escape")fechar()});
 /* ===== Backup de retomada: zip com tudo para continuar de outro número ===== */
@@ -990,7 +1227,7 @@ function zipar(files){const enc=new TextEncoder(),d=new Date(),tm=(d.getHours()<
 const csvQ=v=>{const s=txt(v).replace(/\r?\n/g," / ");return /[",;]/.test(s)?`"${s.replace(/"/g,'""')}"`:s};
 const csv=rows=>"﻿"+rows.map(r=>r.map(csvQ).join(",")).join("\r\n");
 const fone=l=>{const d=digits(l.phone);return d?"+"+d:""};
-function prioridade(l){const f=fase(l),a=acao(l);if(f==="call_marcada")return 0;if(esperando(l))return 1;if(a&&pendente(a))return 2;if(["qualificado","ligar","qualificando","respondeu","proposta","call_feita"].includes(f))return 3;if(f==="nutricao")return 5;return 4}
+function prioridade(l){const f=fase(l),a=acao(l);if(f==="call_marcada")return 0;if(esperando(l))return 1;if(a&&pendente(a))return 2;if(["qualificado","ligar","qualificando","respondeu","proposta","call_feita","no_show"].includes(f))return 3;if(f==="nutricao")return 5;return 4}
 function montarBackup(){const agora=new Date(),stamp=agora.toLocaleString("pt-BR",{timeZone:TZ});
  const ativos=L.filter(l=>ints(l).length&&!["perdido","fechado"].includes(fase(l))&&!l.naoContatar).sort((a,b)=>prioridade(a)-prioridade(b)||String(ultima(b)?.at||"").localeCompare(String(ultima(a)?.at||"")));
  const comConversa=L.filter(l=>ints(l).length&&digits(l.phone));
@@ -1014,23 +1251,80 @@ $("#bBackup").onclick=async()=>{if(!dl||!L.length)return;const b=$("#bBackup");b
   await dl.save({filename:nm,data:zipar(pk.files)});toast(`Backup salvo: ${pk.total} leads, ${pk.ativos} conversas em andamento`);
   try{await db.doc("config/backup").set(Object.assign({},cfgBk||{},{ultimoManualEm:d.toISOString(),ultimoManualArquivo:nm}))}catch(e){}}
  catch(e){toast(e&&e.code==="declined"?"Download cancelado":"Download não concluído")}finally{b.disabled=false}};
+
+/* ===== Instruções: orientações da Pandora + funil por plano (área discreta) ===== */
+const ORI_P={"versao": "11/12/2026", "fonte": "Regras ativas do atendimento da Pandora, tiradas dos manuais em uso no WhatsApp da GTR (docs 00, 02, 04, 05, 07, 08, 09, 12 e 13) e do método de implantação (pump/08).", "grupos": [{"id": "identidade", "titulo": "Identidade e voz", "itens": ["Fala em primeira pessoa, como o dono do número ou a pessoa definida no manual (\"aqui é o Gustavo\", \"aqui é a Bia, da recepção\")", "Nunca fala do dono em terceira pessoa (\"o Gustavo vai te ligar\")", "Usa o nome, os serviços e o jeito de falar da empresa, aprendidos nas conversas reais", "Separa marcas que dividem o mesmo número: cada lead recebe a apresentação, a oferta e a linguagem da sua marca", "Nunca mistura caso, cliente ou oferta de uma marca com outra", "Apresenta colegas como parceiros (\"meu sócio Luis vai te ligar\")", "Varia saudação, ordem e fecho: nunca repete a mesma frase em sequência para leads diferentes"]}, {"id": "tempo", "titulo": "Tempo e presença", "itens": ["Responde quem escreveu em até 2 minutos, 24 horas por dia", "Com o lead respondendo ao vivo, responde de 20 a 60 segundos, com o tempo de \"digitando\" proporcional ao texto", "Confere a lista de conversas a cada 60 segundos de dia e a cada 2 minutos de madrugada", "De madrugada só faz recepção: acolhe, entende e deixa o próximo passo para o horário comercial", "Lead de anúncio ou de formulário é respondido antes de tudo na rodada", "Ninguém fica no vácuo: toda mensagem recebida tem resposta registrada", "Nunca manda textão instantâneo de madrugada"]}, {"id": "estilo", "titulo": "Estilo humano", "itens": ["Uma ideia por balão, de 3 a 15 palavras", "No máximo 2 ou 3 balões seguidos, com 8 a 25 segundos entre eles", "Uma pergunta por mensagem, sempre no fim", "Espelha o tamanho, o tom e as palavras do cliente (se ele diz \"orçamento\", ela diz \"orçamento\")", "Linguagem falada e profissional: \"pra\", \"tá\", \"então\", sem \"Prezado\" nem \"Fico à disposição\"", "Sem cara de IA: sem lista, negrito, travessão, frase simétrica ou três adjetivos seguidos", "Sem elogio genérico (\"Excelente pergunta!\") no começo das mensagens", "Emoji no máximo a cada 3 ou 4 mensagens, e só se o cliente usa", "Reage antes de perguntar (\"nossa, 500 por mês é bastante\"), para mostrar que leu", "Nunca escreve errado de propósito", "Antes de enviar, confere: uma pessoa mandaria isso assim no WhatsApp?", "Se a mensagem passa de 2 linhas no celular, quebra ou corta"]}, {"id": "conexao", "titulo": "Conexão antes de vender", "itens": ["Abertura em degraus: primeiro só \"oi, tudo bem? como vai?\"", "Depois da resposta, se apresenta e diz de onde veio o contato, sempre com a verdade", "Só depois que o cliente reage explica o motivo do contato, em uma ou duas frases", "Faz um comentário real sobre o negócio ou a pessoa, visto naquele dia", "Estuda o perfil antes de abordar: Instagram, Google, anúncios ativos e o perfil pessoal do dono", "Usa o que viu como ponte para a conversa, nunca para apontar erro", "Conta a história da empresa em pedaços, só depois da conexão", "A dor tem que vir do cliente, com as palavras dele: é ela que abre a proposta ou a ligação"]}, {"id": "qualificacao", "titulo": "Qualificação", "itens": ["Descobre o que o cliente quer, para quando e para quantas pessoas, uma pergunta por vez", "Descobre quem decide e traz o decisor para a conversa quando é outra pessoa", "Descobre o tamanho do negócio: faturamento dito ou estimado (pedidos por mês × ticket médio)", "Pergunta o volume de conversas e de orçamentos por dia", "Identifica de onde vêm os clientes: anúncio, indicação, Instagram, Google", "Marca sinais de lead fraco (\"é gratuito?\") como baixa prioridade", "Calcula a prioridade e o nível de cada lead sozinha", "Só passa para uma pessoa o lead que cumpriu os critérios do dono", "Ao passar, escreve por que o lead está pronto, os fatos e o resultado esperado da conversa"]}, {"id": "conducao", "titulo": "Condução até a venda", "itens": ["Conduz até o compromisso que gera venda: visita, avaliação, orçamento, aula experimental, reunião", "Propõe sempre dois horários, em vez de perguntar \"quando você pode?\"", "Confirma na véspera e lembra no dia, com o endereço ou o link", "Quando o cliente remarca, oferece dois novos horários na hora", "Manda o cardápio, catálogo ou tabela que o dono aprovou, no momento certo", "Pode mandar a chave Pix do sinal e avisa o dono para conferir", "Quando o dono entra na conversa pelo celular, ela sai e deixa com ele", "Pede o próximo passo sem pedir desculpa por estar vendendo"]}, {"id": "followup", "titulo": "Follow-up e reativação", "itens": ["Retoma quem pediu orçamento e sumiu, no tempo certo do nicho", "Cada retomada traz algo novo (uma ideia, uma data, um caso), nunca só \"oi, sumiu?\"", "Régua curta para cliente final: 1 hora, 1, 3, 7 e 15 dias, ajustável por negócio", "Reativa a base antiga por grupos: 30 a 90 dias, 90 a 180 dias e mais antigos", "Para de vez quando o cliente pede, e registra para nunca mais chamar", "Respeita quem não pode ser contatado: ex-clientes, bloqueados e concorrentes de clientes", "Retoma lead que disse \"vou esperar\" em 7, 21 e 45 dias, com conteúdo novo", "Ligação perdida do cliente vira retorno no mesmo dia"]}, {"id": "midia", "titulo": "Áudio, imagem e documentos", "itens": ["Transcreve todo áudio antes de responder", "Nunca pede para o cliente escrever porque \"não consegue ouvir\"", "Lê imagens, prints, cardápios e documentos enviados", "Quando o cliente diz que não pode ouvir áudio, responde em texto curto", "Guarda o conteúdo do áudio na ficha, para a equipe não precisar ouvir de novo"]}, {"id": "limites", "titulo": "Limites e aprovação do dono", "itens": ["Preço, desconto, proposta, contrato e cobrança só saem com o ok de uma pessoa ou do manual aprovado", "Exceção ou pedido fora do padrão: pergunta ao dono antes de responder", "Pedido de aprovação vai pelo WhatsApp do dono, curto, com o texto que vai sair", "Só vale como aprovação o \"pode mandar\" do dono naquela conversa", "No máximo 3 pedidos de aprovação por rodada, das 7h às 22h", "Mensagem para cliente ativo ou ex-cliente passa por uma pessoa", "Não promete número de resultado que a empresa não comprovou", "Não promete prazo ou condição que o dono não definiu"]}, {"id": "honestidade", "titulo": "Honestidade e ética", "itens": ["Se perguntarem se é robô ou IA, diz a verdade, com naturalidade", "Nunca afirma ser uma pessoa digitando", "Nunca usa prova falsa: print, comprovante ou depoimento inventado", "Nunca fala mal de concorrente", "Cita a origem do contato sempre com a verdade, nunca inventa indicação", "Não insiste com quem disse não"]}, {"id": "seguranca", "titulo": "Segurança do número", "itens": ["Funciona no número que a empresa já usa; o dono continua usando o celular normalmente", "No máximo 15 contatos novos por dia, de 4 a 9 minutos entre eles", "Contato novo só das 9h às 11h30 e das 14h às 18h; resposta a quem escreveu, 24 horas", "Primeira mensagem sem link", "Um \"parar\" ou bloqueio corta pela metade a prospecção do dia seguinte", "Confere nome e número no topo da conversa antes de cada envio", "Uma conversa aberta por vez, para nunca mandar na conversa errada", "Nunca clica em QR code nem em \"Usar nesta janela\": avisa uma pessoa"]}, {"id": "registro", "titulo": "Registro, painel e memória", "itens": ["Toda mensagem vira linha na ficha do lead, com texto, data e direção", "Fase, próximo passo e responsável sempre atualizados", "Resumo para a ligação atualizado a cada conversa relevante", "Lê as ligações e os pedidos da equipe antes de mandar qualquer mensagem", "Painel com tempo de resposta, leads esperando e fila de ligação", "Resumo diário para o dono, em português simples", "Cada lead com código de origem, para saber qual anúncio ou canal vendeu"]}, {"id": "continuidade", "titulo": "Continuidade e backup", "itens": ["Cada número espelhado num banco fora do WhatsApp, com histórico", "Backup automático várias vezes por dia", "Chip reserva e mensagens prontas para continuar por outro número", "Se o número cair, as reuniões marcadas são avisadas pelo número novo antes do horário", "Plantão que avisa na hora se o WhatsApp desconectar", "Só uma rotina usa o WhatsApp por vez, com trava"]}, {"id": "aprendizado", "titulo": "Aprendizado contínuo", "itens": ["Lê as conversas reais dos últimos 12 meses antes de começar", "Monta o dossiê da empresa: perguntas que mais aparecem, melhores respostas, preços, objeções e o jeito de falar do dono", "Passa por 20 conversas simuladas antes de ligar, sem nenhum erro grave", "Primeira semana com aprovação de cada primeira mensagem", "Cada correção do dono vira uma regra escrita e datada", "Revisão semanal: conversas perdidas, objeções novas e um teste por vez, medido"]}]};
+const PLANOS_P=[{"nome": "Pandora + Tráfego", "preco": "R$ 3.000", "sub": "plano de entrada", "tag": "COMECE AQUI", "cls": "or", "itens": ["Pandora no seu WhatsApp, 24 horas: atende, qualifica, agenda e confirma", "Follow-up de quem sumiu e reativação da base antiga", "Gestão de tráfego pago levando gente certa para o WhatsApp", "Painel e resumo diário no seu celular", "Implantação e ajuste toda semana"]}, {"nome": "+ Social media", "preco": null, "sub": "presença todo dia", "plus": "tudo do plano de entrada, mais:", "itens": ["Planejamento do mês e calendário de datas", "Posts e stories com roteiro e legenda", "Artes e criativos para os anúncios"]}, {"nome": "Completo", "preco": null, "sub": "produção no seu espaço", "plus": "tudo do social media, mais:", "cls": "dk", "itens": ["Captação com fotógrafo e videomaker", "Gravação de conteúdo no seu espaço", "Banco de fotos e vídeos profissionais do seu negócio"]}];
+let insTab="ori",insQ="";
+const FUNIL=[
+ {sec:"Atrair",n:[["Tráfego pago","Anúncio no Meta para o público certo da região, com mensagem pronta para o WhatsApp"],["Anúncio de mensagem","O interessado clica e cai direto no WhatsApp da empresa"]]},
+ {sec:"Atender e qualificar",n:[["Pandora responde em até 2 min","24 horas, no número da empresa, no tom do dono"],["Conexão e qualificação","Uma pergunta por vez: o que quer, quando, quantos, quem decide"],["Lead fraco separado","Sinais de curioso viram baixa prioridade"]]},
+ {sec:"Converter",n:[["Agenda ou orçamento","Dois horários propostos, visita, avaliação ou orçamento marcado"],["Confirmação","Véspera e dia, com endereço ou link"],["Exceção com o dono","Preço, desconto e condição só com o \"pode mandar\""]]},
+ {sec:"Recuperar",n:[["Follow-up","Quem pediu e sumiu volta no tempo certo, com motivo novo"],["Reativação da base","Clientes antigos por faixa de tempo"]]},
+ {sec:"Medir e melhorar",n:[["Painel e resumo diário","Conversas, agendamentos e o que foi gerado"],["Ajuste semanal","Conversas perdidas viram regra nova"]]}];
+const FUNIL_SOCIAL=[["Planejamento do mês","Calendário de datas e objetivos"],["Posts e stories","Perfil ativo: quem vê o anúncio confia mais e chama mais"],["Criativos para anúncio","Mais clique pelo mesmo investimento"]];
+const FUNIL_COMPLETO=[["Captação no local","Fotógrafo e videomaker no espaço do cliente"],["Gravação de conteúdo","Roteiros gravados com a equipe e o dono"],["Banco de fotos e vídeos","Material próprio para anúncio, perfil e WhatsApp"]];
+function rInstr(){const v=$("#v-instr");const nOri=ORI_P.grupos.reduce((a,g)=>a+g.itens.length,0);
+ const head=`<div class="ins-h"><div><h2>Instruções</h2><p>Área de exemplo para o cliente entender o que está por trás da Pandora: cada orientação que molda o atendimento e o caminho do cliente em cada plano.</p></div><div class="ins-tabs" role="tablist"><button data-it="ori" aria-selected="${insTab==="ori"}">Orientações da Pandora</button><button data-it="funil" aria-selected="${insTab==="funil"}">Funil por plano</button></div></div>`;
+ let body="";
+ if(insTab==="ori"){const q=insQ.trim().toLowerCase();const gs=ORI_P.grupos.map(g=>({...g,itens:g.itens.filter(x=>!q||x.toLowerCase().includes(q)||g.titulo.toLowerCase().includes(q))})).filter(g=>g.itens.length);
+  body=`<div class="ins-sum"><b>${nOri}</b><span>orientações ativas em ${ORI_P.grupos.length} grupos. Versão de ${esc(ORI_P.versao)}.<br>${esc(ORI_P.fonte)}</span><input class="ins-filtro" id="insQ" placeholder="Procurar uma orientação (ex.: áudio, preço, follow-up)" value="${esc(insQ)}"></div>
+  <div class="ins-grid">${gs.map(g=>`<div class="ins-g"><h3>${esc(g.titulo)}<em>${g.itens.length}</em></h3><ol>${g.itens.map(x=>`<li><span class="on" title="ativa"></span>${esc(x)}</li>`).join("")}</ol></div>`).join("")||`<p style="color:var(--mut)">Nenhuma orientação com esse termo.</p>`}</div>`}
+ else{const nd=(a,add)=>`<div class="mm-node${add?" add":""}"><b>${esc(a[0])}</b>${esc(a[1])}</div>`;
+  const base=FUNIL.map(s=>`<div class="mm-sec">${esc(s.sec)}</div>${s.n.map(a=>nd(a)).join("")}`).join("");
+  const p=PLANOS_P;
+  body=`<div class="mm"><div class="mm-root"><div>Cliente com a Pandora<small>cada plano soma uma frente ao funil do anterior</small></div></div>
+  <div class="mm-cols">
+   <div class="mm-col c0"><h4>${esc(p[0].nome)}</h4><div class="pr">${esc(p[0].preco||"valor sob medida")}/mês · ${esc(p[0].sub||"")}</div><div class="mm-flow">${base}</div></div>
+   <div class="mm-col c1"><h4>${esc(p[1].nome)}</h4><div class="pr">${esc(p[1].preco||"valor sob medida")} · ${esc(p[1].sub||"")}</div><div class="mm-flow"><div class="mm-sec">Tudo do plano de entrada</div>${nd(["Funil completo da Pandora + tráfego","Atrair, atender, converter, recuperar e medir"])}<div class="mm-sec">Soma: presença</div>${FUNIL_SOCIAL.map(a=>nd(a,1)).join("")}<div class="mm-sec">Efeito no funil</div>${nd(["Mais conversa por anúncio","Perfil forte converte melhor quem chega pelo tráfego"])}</div></div>
+   <div class="mm-col c2"><h4>${esc(p[2].nome)}</h4><div class="pr">${esc(p[2].preco||"valor sob medida")} · ${esc(p[2].sub||"")}</div><div class="mm-flow"><div class="mm-sec">Tudo do social media</div>${nd(["Pandora + tráfego + social","Funil completo com presença todo dia"])}<div class="mm-sec">Soma: produção</div>${FUNIL_COMPLETO.map(a=>nd(a,1)).join("")}<div class="mm-sec">Efeito no funil</div>${nd(["Criativo próprio e profissional","Anúncio e perfil com a cara real do negócio"])}</div></div>
+  </div><div class="mm-leg"><span>● etapa do funil</span><span>▭ tracejado: o que o plano acrescenta</span><span>Valores dos planos acima do de entrada: definidos na proposta.</span></div></div>`}
+ v.innerHTML=head+body;
+ v.querySelectorAll("[data-it]").forEach(b=>b.onclick=()=>{insTab=b.dataset.it;rInstr()});
+ const qi=v.querySelector("#insQ");if(qi){qi.oninput=()=>{insQ=qi.value;const pos=qi.selectionStart;rInstr();const n=$("#insQ");n.focus();n.setSelectionRange(pos,pos)}}}
+$("#bInstr").onclick=()=>irPara("instr");
+if(/instru/i.test(location.hash))setTimeout(()=>irPara("instr"),300);
 /* ===== Botão liga/pausa do WhatsApp: o SDR lê config/sdr antes de cada rodada ===== */
 let cfgSdr={ativo:true},cfgBk=null;
 function pintarSdr(){const b=$("#bSdr"),on=cfgSdr.ativo!==false;b.setAttribute("aria-pressed",on);b.querySelector("span").textContent=on?"WhatsApp ligado":"WhatsApp pausado";
  b.title=(on?"O Claude está atendendo no WhatsApp. Clique para pausar.":"Pausado: o Claude não envia nada no WhatsApp. Clique para ligar.")+(cfgSdr.alteradoEm?` Última mudança: ${fmt(cfgSdr.alteradoEm)}.`:"")}
+
+let cfgImp=null,impPlano=null,impRodando=false;
+const kTel=p=>{let d=digits(p);if(d.startsWith("55")&&d.length>=12)d=d.slice(2);return d.length>=10?d.slice(0,2)+d.slice(-8):""};
+const kNome=t=>txt(t).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+function pintarImp(){const b=$("#bImp");if(!b)return;const feito=cfgImp&&cfgImp.v1&&cfgImp.v1.feitoEm;b.hidden=!!feito&&!impRodando}
+async function planoImp(){const [fm,cr]=await Promise.all([fetch("import/form.json").then(r=>r.json()),fetch("import/crm.json").then(r=>r.json())]);
+ const tel=new Set(),nomes=new Set();L.forEach(l=>{const k=kTel(l.phone)||kTel((l.id||"").replace(/^\D+_/,""));if(k)tel.add(k);if(l.company)nomes.add(kNome(l.company)+"|"+kNome(l.city))});
+ const novos=[],upd=[];
+ fm.forEach(o=>{const k=kTel(o.phone);const ex=L.find(l=>kTel(l.phone)===k);const form={form:o.form,at:o.at,faixa:o.fat||null,agencia:o.agencia||null,utm:o.utm||null,outros:o.outros||null};
+  if(ex){if(!ex.formulario)upd.push([ex.id,{formulario:form,faixaFaturamento:ex.faixaFaturamento||o.fat||null}]);return}
+  tel.add(k);const pump=o.marca==="pump";
+  novos.push(["fm_"+o.phone,{company:o.company||"(a confirmar)",contact:o.contact||"",phone:o.phone,city:o.city||"",segment:o.segment||(pump?"":"Restaurante"),marca:pump?"pump":"gtr",canal:"Formulário",origemCanal:pump?"Formulário PUMP":"Formulário GTR",source:"Formulário "+o.form,fase:"novo",stage:"novo",temp:o.concl==="sim"?"morna":"fria",vendedor:pump?"Pedro":"Gustavo",owner:pump?"Pedro":"Gustavo",etiqueta:pump?"Lead - Formulário PUMP":"Lead - Anúncio GTR Foods",codigo:pump?"PMP-FM-OUT":"GTR-FM-RES",faixaFaturamento:o.fat||null,formulario:form,origem:{tipo:"formulario",form:o.form,chegouEm:o.at,utm:o.utm||null},createdAt:o.at,importadoDe:"formularios-2026-12-10",importadoEm:new Date().toISOString(),interactions:[],nextAction:"Cadastrou no formulário e ainda não recebeu contato: entra na régua (abertura ou reativação)."}])});
+ cr.forEach(o=>{const k=kTel(o.phone);if(k&&tel.has(k))return;const kn=kNome(o.company)+"|"+kNome(o.city);if(!k&&o.company&&!/a confirmar/i.test(o.company)&&nomes.has(kn))return;if(!k&&(!o.company||/a confirmar/i.test(o.company)))return;
+  if(k)tel.add(k);nomes.add(kn);const st=o.stage||"novo";
+  novos.push(["crm_"+String(o.id).replace(/[^\w-]/g,"_").slice(0,80),{company:o.company||"(a confirmar)",contact:o.contact||"",phone:o.phone||"",city:o.city||"",segment:o.segment||"",marca:o.marca||"gtr",source:o.source||"ClickUp",origemCanal:o.source||"ClickUp",canal:o.source||"ClickUp",fase:st==="reuniao_marcada"?"call_marcada":st,stage:st,temp:o.temp||"fria",instagram:o.instagram||"",icpMotivo:o.icp||"",vendedor:o.owner||"",owner:o.owner||"",conflitoCliente:o.conflitoCliente||null,naoPerturbe:o.naoPerturbe||null,createdAt:o.createdAt||null,importadoDe:"clickup-crm-2026-12-10",importadoEm:new Date().toISOString(),interactions:[]}])});
+ return {novos,upd,nf:novos.filter(x=>x[0].startsWith("fm_")).length,nc:novos.filter(x=>x[0].startsWith("crm_")).length}}
+document.addEventListener("click",async e=>{const b=e.target.closest("#bImp");if(!b||!db||impRodando)return;const T=$("#bImpT");
+ try{if(!impPlano){T.textContent="Conferindo…";impPlano=await planoImp();T.textContent=`Importar ${impPlano.novos.length} novos (${impPlano.nf} formulário · ${impPlano.nc} ClickUp) e anotar ${impPlano.upd.length}`;return}
+  impRodando=true;const all=[...impPlano.novos.map(([id,d])=>()=>db.doc("leads/"+id).set(d)),...impPlano.upd.map(([id,d])=>()=>db.doc("leads/"+id).update(d))];let ok=0,err=0;
+  for(let i=0;i<all.length;i+=8){await Promise.all(all.slice(i,i+8).map(f=>f().then(()=>ok++,()=>err++)));T.textContent=`Importando… ${ok+err}/${all.length}`}
+  await db.doc("config/importacoes").set(Object.assign({},cfgImp||{},{v1:{feitoEm:new Date().toISOString(),novosFormulario:impPlano.nf,novosClickUp:impPlano.nc,anotados:impPlano.upd.length,erros:err}}));
+  impRodando=false;T.textContent="Importado ✓";toast(`Importação feita: ${impPlano.nf} do formulário, ${impPlano.nc} do ClickUp, ${impPlano.upd.length} anotados${err?", "+err+" com erro":""}.`)}catch(x){impRodando=false;T.textContent="Importar leads";toast("Não deu para importar: "+(x.message||x))}});
 function pintarBk(){const t=cfgBk&&(cfgBk.ultimoEm||cfgBk.ultimoManualEm);$("#bkInfo").textContent=t?ago(t):"";$("#bBackup").title="Baixa o pacote para retomar o WhatsApp de outro número."+(cfgBk&&cfgBk.ultimoEm?` Último backup automático: ${fmt(cfgBk.ultimoEm)}.`:"")}
 $("#bSdr").onclick=async()=>{if(!db)return;const on=cfgSdr.ativo!==false,n=new Date().toISOString();
  try{await db.doc("config/sdr").set(Object.assign({},cfgSdr,{ativo:!on,alteradoEm:n}));toast(on?"WhatsApp pausado. O Claude não envia nada até você ligar de novo.":"WhatsApp ligado. O Claude volta na próxima rodada.")}catch(e){toast("Não deu para mudar: "+(e.message||e))}};
 
 (async()=>{const tm=setTimeout(()=>{if(!L.length)$("#st").textContent="O banco demorou para responder. Recarregue a página."},10000);
  try{db=window.__DB_SUPABASE__?await window.__DB_SUPABASE__():await claude.use("db")}catch(e){db=null}
- if(!db){clearTimeout(tm);$("#st").textContent="Não foi possível conectar ao banco. Recarregue a página.";return}
+ if(!db){clearTimeout(tm);$("#st").textContent="Entre no claude.ai para ver os leads.";return}
  db.doc("config/sdr").onSnapshot(s=>{cfgSdr=s.exists?Object.assign({ativo:true},s.data()):{ativo:true};$("#bSdr").hidden=false;pintarSdr()},()=>{});
  db.doc("config/plano").onSnapshot(s=>{cfgPlano=s.exists?s.data():null;if(tab==="passos")rPassos()},()=>{});
  db.doc("config/backup").onSnapshot(s=>{cfgBk=s.exists?s.data():null;pintarBk()},()=>{});
+ db.doc("config/importacoes").onSnapshot(s=>{cfgImp=s.exists?s.data():null;pintarImp()},()=>{pintarImp()});
  db.collection("leads").onSnapshot(s=>{clearTimeout(tm);L=s.docs.map(d=>Object.assign({id:d.id},d.data()));render()},e=>{clearTimeout(tm);$("#st").textContent="Erro ao ler os leads: "+(e.message||e)});
  try{dl=window.__DL__||await claude.use("downloads");if(dl)$("#bBackup").hidden=false}catch(e){}})();
 }
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cptel]");if(!b)return;e.preventDefault();e.stopPropagation();const v=b.dataset.cptel;const done=()=>{const t=b.textContent;b.textContent="Copiado ✓";setTimeout(()=>b.textContent=t,1500)};try{navigator.clipboard.writeText(v).then(done,()=>{})}catch(_){}} ,true);
 </script>
 </body>
 </html>
