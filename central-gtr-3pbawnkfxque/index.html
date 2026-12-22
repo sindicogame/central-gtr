@@ -102,7 +102,7 @@ svg{display:block}
 #acc{position:fixed;right:12px;bottom:12px;z-index:50;display:flex;gap:6px}
 #acc button{border:1px solid var(--line,#ddd);background:var(--glass,#fff);color:inherit;border-radius:999px;padding:7px 12px;font-size:12px;cursor:pointer;backdrop-filter:blur(12px)}
 #acc[hidden]{display:none}
-body #bImp,body #bInstr{display:none!important}
+body #bImp{display:none!important}
 body .next .rs{background:rgba(255,255,255,.08)}
 </style>
 <div id="gate" hidden><div class="bx" id="gbx"></div></div>
@@ -183,7 +183,7 @@ async function garantirLogin() {
     const { data: eq } = await sb.from("equipe").select("nome,papel,ativo,frentes").eq("user_id", session.user.id).maybeSingle();
     if (!eq || !eq.ativo) { tela(`<p>Seu login funciona, mas o acesso à Central ainda não foi liberado. Fale com o Timóteo.</p><button id="out">Sair</button>`); bx.querySelector("#out").onclick = async () => { await sb.auth.signOut(); location.reload(); }; await new Promise(() => {}); }
     papel = eq.papel; meuNome = eq.nome; const fr = papel === "admin" ? ["gtr", "pump", "pandora"] : (eq.frentes || ["gtr"]); document.querySelectorAll("button[data-marca]").forEach(b => { if (!fr.includes(b.dataset.marca)) b.remove(); }); const seg = document.querySelector('.seg[aria-label="Marca"]'); if (seg && fr.length < 2) seg.hidden = true; if (!fr.includes("gtr")) setTimeout(() => document.querySelector("button[data-marca]")?.click(), 0); g.hidden = true; document.getElementById("acc").hidden = false;
-    if (papel === "admin") { document.getElementById("bImpB").hidden = false; document.getElementById("bEq").hidden = false; }
+    if (papel === "admin") { document.getElementById("bImpB").hidden = false; document.getElementById("bEq").hidden = false; } else { const z = document.getElementById("bSdr"); if (z) { z.style.pointerEvents = "none"; z.setAttribute("aria-disabled", "true"); z.tabIndex = -1; } }
     return session;
   }
 }
@@ -268,7 +268,8 @@ fImp.onchange = async () => {
     if (!confirm(`Importar ${leads.length} leads para a Central? Leads com o mesmo id são substituídos pela versão do arquivo.`)) return;
     const linhas = leads.filter(l => l && l.id).map(l => { const { id, ...data } = l; return { colecao: "leads", id: String(id), data }; });
     for (let k = 0; k < linhas.length; k += 300) { const { error } = await sb.from(T).upsert(linhas.slice(k, k + 300)); if (error) throw error; }
-    if (j.sdr) await sb.from(T).upsert({ colecao: "config", id: "sdr", data: j.sdr });
+    const cfg = Object.assign({}, j.config || {}, j.sdr ? { sdr: j.sdr } : {});
+    for (const [id, data] of Object.entries(cfg)) { const { error } = await sb.from(T).upsert({ colecao: "config", id, data }); if (error) throw error; }
     alert(`Pronto: ${linhas.length} leads importados.`);
   } catch (e) { alert("Não deu para importar: " + (e.message || e)); } finally { fImp.value = ""; }
 };
@@ -317,7 +318,7 @@ fImp.onchange = async () => {
   <div class="seg" role="group" aria-label="Marca"><button data-marca="gtr" aria-pressed="true">GTR Foods</button><button data-marca="pump" aria-pressed="false">PUMP</button><button data-marca="pandora" aria-pressed="false">PUMP · Pandora AI</button></div>
   <button class="sdrb" id="bSdr" hidden aria-pressed="true" title="Liga ou pausa o atendimento automático no WhatsApp"><i></i><span>WhatsApp ligado</span></button>
   <button class="bkb" id="bImp" hidden title="Importa os cadastros dos formulários e os leads do ClickUp que ainda não estão na Central"><span id="bImpT">Importar leads</span></button>
-  <button class="bInstr" id="bInstr" title="Instruções" aria-label="Instruções">i</button>
+  <button class="bInstr" id="bInstr" hidden title="Instruções" aria-label="Instruções">i</button>
   <button class="bkb" id="bBackup" hidden title="Baixa o pacote para retomar o WhatsApp de outro número"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg><span>Backup</span><small id="bkInfo"></small></button>
 </div></header>
 <div class="tools">
@@ -1267,8 +1268,8 @@ $("#bBackup").onclick=async()=>{if(!dl||!L.length)return;const b=$("#bBackup");b
  catch(e){toast(e&&e.code==="declined"?"Download cancelado":"Download não concluído")}finally{b.disabled=false}};
 
 /* ===== Instruções: orientações da Pandora + funil por plano (área discreta) ===== */
-const ORI_P={"versao":"","fonte":"","grupos":[]}; // conteúdo interno fica fora da página pública
-const PLANOS_P=[]; // conteúdo interno fica fora da página pública
+let ORI_P={"versao":"","fonte":"","grupos":[]}; // vem do banco (config/instrucoes), só para quem pode ver
+let PLANOS_P=[];
 let insTab="ori",insQ="";
 const FUNIL=[
  {sec:"Atrair",n:[["Tráfego pago","Anúncio no Meta para o público certo da região, com mensagem pronta para o WhatsApp"],["Anúncio de mensagem","O interessado clica e cai direto no WhatsApp da empresa"]]},
@@ -1296,7 +1297,7 @@ function rInstr(){const v=$("#v-instr");const nOri=ORI_P.grupos.reduce((a,g)=>a+
  v.innerHTML=head+body;
  v.querySelectorAll("[data-it]").forEach(b=>b.onclick=()=>{insTab=b.dataset.it;rInstr()});
  const qi=v.querySelector("#insQ");if(qi){qi.oninput=()=>{insQ=qi.value;const pos=qi.selectionStart;rInstr();const n=$("#insQ");n.focus();n.setSelectionRange(pos,pos)}}}
-$("#bInstr").onclick=()=>{};
+$("#bInstr").onclick=()=>irPara("instr");
 
 /* ===== Botão liga/pausa do WhatsApp: o SDR lê config/sdr antes de cada rodada ===== */
 let cfgSdr={ativo:true},cfgBk=null;
@@ -1332,6 +1333,7 @@ $("#bSdr").onclick=async()=>{if(!db)return;const on=cfgSdr.ativo!==false,n=new D
  try{db=window.__DB_SUPABASE__?await window.__DB_SUPABASE__():await claude.use("db")}catch(e){db=null}
  if(!db){clearTimeout(tm);$("#st").textContent="Entre no claude.ai para ver os leads.";return}
  db.doc("config/sdr").onSnapshot(s=>{cfgSdr=s.exists?Object.assign({ativo:true},s.data()):{ativo:true};$("#bSdr").hidden=false;pintarSdr()},()=>{});
+ db.doc("config/instrucoes").onSnapshot(s=>{if(!s.exists)return;const d=s.data();ORI_P=d.ori;PLANOS_P=d.planos;$("#bInstr").hidden=false;if(tab==="instr")rInstr()},()=>{});
  db.doc("config/plano").onSnapshot(s=>{cfgPlano=s.exists?s.data():null;if(tab==="passos")rPassos()},()=>{});
  db.doc("config/backup").onSnapshot(s=>{cfgBk=s.exists?s.data():null;pintarBk()},()=>{});
  db.doc("config/importacoes").onSnapshot(s=>{cfgImp=s.exists?s.data():null;pintarImp()},()=>{pintarImp()});
