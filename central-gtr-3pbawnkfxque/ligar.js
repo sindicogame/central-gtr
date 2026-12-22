@@ -83,8 +83,8 @@ function comecar(f, treino, o) {
   S.ids = treino ? S.ex.map(x => x.id) : f.ids.filter(i => !S.vistos.includes(i)); S.total = S.ids.length;
   cx.innerHTML = `${treino ? `<div class="tr">Treino: nada é gravado e o telefone é de mentira</div>` : ""}<div class="lb1"><div><div class="tm" id="ltm">00:00</div><small id="lct"></small></div><span class="g"></span><button class="lbt" id="lps">Pausar</button><button class="lbt" id="lfim">Encerrar</button></div><div class="lpg"><i id="lpg"></i></div>
    <div class="lmb"><div class="dk" id="dk"></div><div class="lside" id="lside"></div></div>
-   <div class="lac"><button class="nao" data-a="nao">Não atendeu</button><a class="lig" data-a="lig">${IC.ph}Ligar</a><button class="sim" data-a="sim">Atendeu</button></div>
-   <div class="lac2"><a data-a="wa" target="gtr_whatsapp" rel="noopener">WhatsApp</a><button data-a="pular">Pular</button><button data-a="desfazer" id="ldf" hidden>Desfazer última</button></div>`;
+   <div class="lac"><a class="lig" data-a="lig">${IC.ph}<span>Ligar<small>pela operadora</small></span></a><a class="lig wz" data-a="wa" target="gtr_whatsapp" rel="noopener">${IC.wa}<span>Ligar<small>pelo WhatsApp</small></span></a><button class="nao" data-a="nao">Não atendeu</button><button class="sim" data-a="sim">Atendeu</button></div>
+   <div class="lac2"><button data-a="pular">Pular</button><button data-a="desfazer" id="ldf" hidden>Desfazer última</button></div>`;
   $("#lps").onclick = () => pausar(!!S.desde); $("#lfim").onclick = encerrar;
   cx.querySelector(".lac").onclick = cx.querySelector(".lac2").onclick = acoes;
   if (!treino && !S.id && !semTabela) abrirSessao(); clearInterval(tique); tique = setInterval(() => { pintarTempo(); salvarSessao() }, 1000); mostrar();
@@ -156,10 +156,10 @@ function carta(l) {
    <button class="cmais" data-mais>Ver ficha completa</button><div class="cful" hidden></div></div>`;
 }
 function mostrar() {
-  S.lig = 0; while (S.i < S.ids.length) { const l = pega(S.ids[S.i]), g = l && !S.treino && (Array.isArray(l.ligacoes) ? l.ligacoes : []).slice(-1)[0]; if (l && !G.foraDaFila(l) && !(g && Date.now() - +D(g.at) < 10 * MIN && g.por !== eu())) break; S.i++ }
+  S.lig = 0; S.via = {}; while (S.i < S.ids.length) { const l = pega(S.ids[S.i]), g = l && !S.treino && (Array.isArray(l.ligacoes) ? l.ligacoes : []).slice(-1)[0]; if (l && !G.foraDaFila(l) && !(g && Date.now() - +D(g.at) < 10 * MIN && g.por !== eu())) break; S.i++ }
   pintarTopo(); const dk = $("#dk"); if (S.i >= S.ids.length) return encerrar(true);
   const l = S.l = pega(S.ids[S.i]), sobra = S.ids.length - S.i - 1; dk.innerHTML = `${sobra > 1 ? `<div class="gc b"></div>` : ""}${sobra ? `<div class="gc a"></div>` : ""}<article class="ct" id="ct" tabindex="-1">${carta(l)}</article>`;
-  const dg = G.digits(l.phone); cx.querySelectorAll("a[data-a=lig]").forEach(a => S.treino ? a.removeAttribute("href") : a.href = "tel:+" + dg); const wa = cx.querySelector("[data-a=wa]"); if (S.treino) wa.removeAttribute("href"); else wa.href = G.waUrl(dg);
+  const dg = G.digits(l.phone); cx.querySelectorAll("a[data-a=lig]").forEach(a => S.treino ? a.removeAttribute("href") : a.href = "tel:+" + dg); const wa = cx.querySelector(".lac [data-a=wa]"); if (S.treino) wa.removeAttribute("href"); else wa.href = G.waUrl(dg);
   $("#lside").innerHTML = `<h3>Ficha completa</h3><div class="cful">${cheia(l)}</div>`; $("#lside").scrollTop = 0;
   const ct = $("#ct"); ct.onclick = e => { const m = e.target.closest("[data-mais]"); if (m) { const f = ct.querySelector(".cful"); if (!f.innerHTML) f.innerHTML = cheia(l); f.hidden = !f.hidden; m.textContent = f.hidden ? "Ver ficha completa" : "Esconder ficha" } const c = e.target.closest("[data-cp]"); if (c) { try { navigator.clipboard.writeText(c.dataset.cp).then(() => { c.textContent = "Copiado" }) } catch (x) {} } if (e.target.closest("[data-a=lig]")) acoes(e); const k = e.target.closest("[data-pk]"); if (k) anotar(l, k) };
   arrastar(ct);
@@ -180,8 +180,8 @@ const solta = () => { const c = $("#ct"); if (c) { c.classList.add("vai"); c.sty
 function sair(d) { const c = $("#ct"); S.i++; if (!c) return mostrar(); c.classList.add("vai"); c.style.transform = d ? `translateX(${d * innerWidth}px) rotate(${d * 14}deg)` : "translateY(-60px) scale(.94)"; c.style.opacity = d ? 1 : 0; setTimeout(() => S && mostrar(), 240) }
 function acoes(e) {
   const b = e.target.closest("[data-a]"); if (!b || !S) return; const a = b.dataset.a; mexeu();
-  if (a === "lig") { if (!S.desde) pausar(false); S.lig = S.lig || Date.now(); pintarTempo(); if (S.treino) G.toast("No treino o telefone não disca. Finja que ligou e arraste a carta.") }
-  else if (a === "wa") { if (S.treino) G.toast("No treino o WhatsApp não abre") }
+  if (a === "lig") { if (!S.desde) pausar(false); S.via.tel = 1; S.lig = S.lig || Date.now(); pintarTempo(); if (S.treino) G.toast("No treino o telefone não disca. Finja que ligou e arraste a carta.") }
+  else if (a === "wa") { if (!S.desde) pausar(false); S.lig = S.lig || Date.now(); S.via.wa = 1; pintarTempo(); G.toast(S.treino ? "No treino o WhatsApp não abre. Finja que ligou e arraste a carta." : "Na conversa, toque no telefone lá em cima para ligar") }
   else if (a === "sim") atendeu(); else if (a === "nao") naoAtendeu();
   else if (a === "pular") { S.n.p++; if (!S.treino) S.ids.push(S.ids[S.i]), S.pul = (S.pul || 0) + 1; if (S.pul > S.total) { S.i = S.ids.length; return encerrar(true) } sair(0) }
   else if (a === "desfazer") desfazer();
@@ -201,7 +201,7 @@ function ligaOps(f, st, muda) { f.addEventListener("click", e => { const b = e.t
 
 function naoAtendeu() {
   if (!S || document.querySelector(".lfs")) return; const l = S.l, vs = voltas(), n = (Array.isArray(l.ligacoes) ? l.ligacoes : []).filter(g => /Não atendeu/.test(g.resultado || "") && Date.now() - +D(g.at) < 7 * DIA).length;
-  const st = { tel: "tocou", wa: "nao", vol: String(+vs[0]) };
+  const st = { tel: S.via.wa && !S.via.tel ? "nao" : "tocou", wa: S.via.wa ? "tocou" : "nao", vol: String(+vs[0]) };
   const f = folha(`<header><div><h2>Não atendeu</h2><p>${esc(G.nome(l))}${n ? ` · ${n + 1}ª tentativa na semana` : ""}</p></div>${X}</header><div class="cp">
    <div class="q"><b>Pelo telefone</b>${ops("tel", [["tocou", "Tocou e não atendeu"], ["caixa", "Caixa postal"], ["mudo", "Nem tocou"], ["inexiste", "Número não existe"], ["nao", "Não tentei"]], st.tel)}</div>
    <div class="q"><b>Pelo WhatsApp</b>${ops("wa", [["nao", "Não tentei"], ["tocou", "Tocou e não atendeu"], ["mudo", "Nem tocou"], ["sem", "Não tem WhatsApp"]], st.wa)}</div>
@@ -254,7 +254,7 @@ function atendeu() {
     else if (r === "errado") { res = "Número errado"; Object.assign(up, { telefoneInvalido: true, nextAction: "Número errado: achar outro telefone antes de ligar de novo" }) }
     else { const g = bl.querySelector("[data-gd]").checked, para = /não ligar mais/.test(st.mot); res = "Sem interesse: " + st.mot.toLowerCase(); up.objecao = st.mot;
       Object.assign(up, g ? { fase: "nutricao", proximoToqueEm: dLoc(new Date(Date.now() + 30 * DIA)), nextAction: "Sem interesse agora (" + st.mot.toLowerCase() + "): retomar em 30 dias" } : { fase: "perdido", motivoPerda: st.mot, nextAction: para ? "Pediu para não ligar mais: não contatar" : "Encerrado: " + st.mot.toLowerCase() }); if (para) up.naoContatar = true }
-    gravar(f, res, notas, up, dados.length ? { dados: dados.join("; ") } : {}, tp, 1);
+    gravar(f, res, notas, up, Object.assign(S.via.wa || S.via.tel ? { canal: S.via.wa && S.via.tel ? "operadora e WhatsApp" : S.via.wa ? "WhatsApp" : "operadora" } : {}, dados.length ? { dados: dados.join("; ") } : {}), tp, 1);
   };
 }
 
