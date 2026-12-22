@@ -319,6 +319,14 @@ function pintarEquipe() {
 document.addEventListener("click", e => { const b = e.target.closest("[data-eqp]"); if (b) { eqP = b.dataset.eqp; pintarEquipe() } });
 window.LigPainel = () => { pintarEquipe(); lerEquipe() }; setInterval(() => { if (!document.hidden && G.tab === "lig" && !window.LIGANDO) lerEquipe() }, 60000);
 
+/* ---------- versão nova do site: avisa e troca sem depender do cache do navegador ---------- */
+let vT = 0; async function versao() {
+  if (document.hidden || Date.now() - vT < 60000 || document.querySelector(".vnova")) return; vT = Date.now(); let v = ""; try { const r = await fetch("versao.txt?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) return; v = (await r.text()).trim() } catch (e) { return }
+  if (!/^\w{6,20}$/.test(v) || v <= (window.VERSAO || "")) return; const ir = () => location.replace(location.pathname + "?v=" + v), livre = !window.LIGANDO && !document.querySelector(".sheet.on,.conv,.lfs") && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "") && !new URLSearchParams(location.search).get("v")?.includes(v);
+  if (livre && Date.now() - ini < 15000) return ir(); const b = document.createElement("button"); b.className = "vnova"; b.textContent = "O site foi atualizado. Tocar para ver"; b.onclick = ir; document.body.append(b);
+}
+const ini = Date.now(); versao(); setInterval(versao, 180000); document.addEventListener("visibilitychange", versao);
+
 /* ---------- convite para o time testar ---------- */
 function convite() {
   if (!window.EU || window.LIGANDO) return; const v = guarda.ler("viu_" + N, null); if (v === "testou" || v === "nao" || (v && Date.now() - v < 20 * H)) return; const vez = guarda.ler("vez_" + N, 0) + 1; guarda.por("vez_" + N, vez);
