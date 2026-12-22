@@ -81,6 +81,7 @@ svg{display:block}
 .mm-sec{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:12px 0 2px 16px}
 .mm-leg{display:flex;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:12.5px;margin-top:16px}
 </style>
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#000" media="(prefers-color-scheme:dark)">
 </head>
 <body>
 <script src="supabase.js"></script>
@@ -99,9 +100,6 @@ svg{display:block}
 #gate .qr{background:#fff;border-radius:12px;padding:10px;display:grid;place-items:center;margin:8px 0}
 #gate .qr img{width:190px;height:190px}
 #gate code{display:block;word-break:break-all;background:#0f0f0f;border:1px solid #333;border-radius:8px;padding:8px;font-size:12px;color:#ddd}
-#acc{position:fixed;right:12px;bottom:12px;z-index:50;display:flex;gap:6px}
-#acc button{border:1px solid var(--line,#ddd);background:var(--glass,#fff);color:inherit;border-radius:999px;padding:7px 12px;font-size:12px;cursor:pointer;backdrop-filter:blur(12px)}
-#acc[hidden]{display:none}
 body #bImp{display:none!important}
 #fin{position:fixed;inset:0;z-index:9000;background:#0F0D0B;display:flex;flex-direction:column}#fin[hidden]{display:none}
 #fin .t{display:flex;align-items:center;gap:12px;padding:8px 14px;background:#000;color:#F4EFEA;font:14px system-ui,sans-serif}
@@ -112,7 +110,16 @@ body .next .rs{background:rgba(255,255,255,.08)}
 </style>
 <div id="gate" hidden><div class="bx" id="gbx"></div></div>
 <div id="fin" hidden><div class="t"><button id="finX">← Voltar aos CRMs</button><span>Financeiro · só Timóteo e Gustavo</span></div></div>
-<div id="acc" hidden><button id="bEq" hidden title="Criar e gerenciar os logins da equipe">Equipe</button><button id="bImpB" hidden title="Importa o leads-completo.json do Backup da Central antiga">Importar backup</button><button id="bSair">Sair</button></div>
+<div class="nscrim" id="nscrim"></div>
+<aside class="nav" id="nav" aria-label="Menu">
+  <div class="brand"><span class="tile" id="logo" data-logo>GTR</span><div><b>Central Comercial</b><small id="bsub" data-bsub>GTR Foods</small></div></div>
+  <div class="seg mseg nseg" role="group" aria-label="Marca"><button data-marca="gtr" aria-pressed="true">GTR</button><button data-marca="pandora" aria-pressed="false">Pandora</button><button data-marca="pump" aria-pressed="false">Pump</button></div>
+  <div class="ntabs" role="tablist" aria-label="Seções"><button role="tab" data-tab="dia" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Hoje</span></button><button role="tab" data-tab="lig" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>Ligações</span><em id="nLg">0</em></button><button role="tab" data-tab="follow" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v11H9l-5 4z"/></svg><span>Follow-ups</span><em id="nFu">0</em></button><button role="tab" data-tab="quadro" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="4.5" height="16" rx="1.5"/><rect x="10.5" y="4" width="4.5" height="11" rx="1.5"/><path d="M19.5 4v7"/></svg><span>Funil</span></button><button role="tab" data-tab="calls" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3z"/></svg><span>Calls</span></button><button role="tab" data-tab="painel" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg><span>Painel</span></button><button role="tab" data-tab="passos" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Próximos passos</span></button><button role="tab" data-tab="planob" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span>Plano B</span><em id="nPb">0</em></button></div>
+  <div class="nut"><button class="sdrb" id="bSdr" hidden aria-pressed="true" title="Liga ou pausa o atendimento automático no WhatsApp"><i></i><span>WhatsApp ligado</span></button><button class="bkb" id="bImp" hidden title="Importa os cadastros dos formulários e os leads do ClickUp que ainda não estão na Central"><span id="bImpT">Importar leads</span></button><button class="bkb" id="bBackup" hidden title="Baixa o pacote para retomar o WhatsApp de outro número"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg><span>Backup</span><small id="bkInfo"></small></button>
+<button class="bInstr" id="bInstr" hidden title="Instruções"><i>i</i>Instruções</button><div id="acc" hidden><button id="bEq" hidden title="Criar e gerenciar os logins da equipe">Equipe</button><button id="bImpB" hidden title="Importa o leads-completo.json do Backup da Central antiga">Importar backup</button><button id="bSair">Sair</button></div></div>
+</aside>
+<nav class="bn" aria-label="Seções principais"><button data-tab="dia" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Hoje</span></button><button data-tab="quadro" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="4.5" height="16" rx="1.5"/><rect x="10.5" y="4" width="4.5" height="11" rx="1.5"/><path d="M19.5 4v7"/></svg><span>Funil</span></button><button data-tab="lig" aria-selected="false" class="bnc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>Ligações</span></button><button data-tab="calls" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3z"/></svg><span>Calls</span></button><button id="bMais" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><span>Mais</span></button></nav>
+
 <input type="file" id="fImp" accept=".json,.zip,application/json,application/zip" hidden>
 <script>
 (function(){
@@ -188,7 +195,7 @@ async function garantirLogin() {
     if (fluxoSenha) { await pedirSenhaNova(); continue; }
     const { data: eq } = await sb.from("equipe").select("nome,papel,ativo,frentes").eq("user_id", session.user.id).maybeSingle();
     if (!eq || !eq.ativo) { tela(`<p>Seu login funciona, mas o acesso à Central ainda não foi liberado. Fale com o Timóteo.</p><button id="out">Sair</button>`); bx.querySelector("#out").onclick = async () => { await sb.auth.signOut(); location.reload(); }; await new Promise(() => {}); }
-    papel = eq.papel; meuNome = eq.nome; const fr = papel === "admin" ? ["gtr", "pump", "pandora"] : (eq.frentes || ["gtr"]); document.querySelectorAll("button[data-marca]").forEach(b => { if (!fr.includes(b.dataset.marca)) b.remove(); }); const seg = document.querySelector('.seg[aria-label="Marca"]'); if (seg && fr.length < 2) seg.hidden = true; if (!fr.includes("gtr")) setTimeout(() => document.querySelector("button[data-marca]")?.click(), 0); g.hidden = true; document.getElementById("acc").hidden = false;
+    papel = eq.papel; meuNome = eq.nome; const fr = papel === "admin" ? ["gtr", "pump", "pandora"] : (eq.frentes || ["gtr"]); window.EU = { nome: meuNome, papel, frentes: fr, id: session.user.id }; window.__SB__ = sb; document.querySelectorAll(".mseg").forEach(x => x.hidden = fr.length < 2); dispatchEvent(new Event("central-entrou")); document.querySelectorAll("button[data-marca]").forEach(b => { if (!fr.includes(b.dataset.marca)) b.remove(); }); if (!fr.includes("gtr")) setTimeout(() => document.querySelector("button[data-marca]")?.click(), 0); g.hidden = true; document.getElementById("acc").hidden = false;
     if (papel === "admin") { document.getElementById("bImpB").hidden = false; document.getElementById("bEq").hidden = false; botaoFin(); } else { const z = document.getElementById("bSdr"); if (z) { z.style.pointerEvents = "none"; z.setAttribute("aria-disabled", "true"); z.tabIndex = -1; } }
     return session;
   }
@@ -340,28 +347,23 @@ fImp.onchange = async () => {
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .st{font-size:13px;color:var(--mut);padding:10px 2px 0}
 </style>
-<header class="hdr"><div class="hin">
-  <div class="brand"><span class="tile" id="logo">GTR</span><div><b>Central Comercial</b><small id="bsub">GTR Foods</small></div></div>
-  <span class="sp"></span>
-  <div class="seg big" role="tablist" aria-label="Seções"><button role="tab" data-tab="dia" aria-selected="true">Hoje</button><button role="tab" data-tab="painel" aria-selected="false">Painel</button><button role="tab" data-tab="follow" aria-selected="false">Follow-ups<em id="nFu">0</em></button><button role="tab" data-tab="quadro" aria-selected="false">Funil</button><button role="tab" data-tab="lig" aria-selected="false">Ligações<em id="nLg">0</em></button><button role="tab" data-tab="calls" aria-selected="false">Calls</button><button role="tab" data-tab="passos" aria-selected="false">Próximos passos</button><button role="tab" data-tab="planob" aria-selected="false">Plano B<em id="nPb">0</em></button></div>
-  <span class="sp"></span>
-  <div class="seg" role="group" aria-label="Marca"><button data-marca="gtr" aria-pressed="true">GTR Foods</button><button data-marca="pump" aria-pressed="false">PUMP</button><button data-marca="pandora" aria-pressed="false">PUMP · Pandora AI</button></div>
-  <button class="sdrb" id="bSdr" hidden aria-pressed="true" title="Liga ou pausa o atendimento automático no WhatsApp"><i></i><span>WhatsApp ligado</span></button>
-  <button class="bkb" id="bImp" hidden title="Importa os cadastros dos formulários e os leads do ClickUp que ainda não estão na Central"><span id="bImpT">Importar leads</span></button>
-  <button class="bInstr" id="bInstr" hidden title="Instruções" aria-label="Instruções">i</button>
-  <button class="bkb" id="bBackup" hidden title="Baixa o pacote para retomar o WhatsApp de outro número"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg><span>Backup</span><small id="bkInfo"></small></button>
-</div></header>
-<div class="tools">
-  <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q" placeholder="Buscar restaurante, contato, cidade ou telefone" aria-label="Buscar"></label>
+<header class="tbar"><span class="tile" data-logo>GTR</span><div class="seg mseg " role="group" aria-label="Marca"><button data-marca="gtr" aria-pressed="true">GTR</button><button data-marca="pandora" aria-pressed="false">Pandora</button><button data-marca="pump" aria-pressed="false">Pump</button></div><span class="tbt" data-bsub>GTR Foods</span></header>
+
+<div class="tools" id="tools">
+  <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q" placeholder="Buscar lead ou cidade" aria-label="Buscar"></label>
+  <button class="fbt" id="bFlt" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span>Filtros</span><em id="nFlt" hidden>0</em></button>
+  <div class="flt" id="flt"><div class="flh"><b>Filtros</b><button class="lnk" id="bLimpa">Limpar</button></div>
   <select class="pick" id="fVend" aria-label="Vendedor"></select>
   <select class="pick" id="fOrig" aria-label="Origem"></select>
   <select class="pick" id="fReg" aria-label="Região"></select>
   <select class="pick" id="fLinha" aria-label="Linha de WhatsApp"><option value="">Todas as linhas</option></select>
   <select class="pick" id="fTier" aria-label="Tier"><option value="">Todos os tiers</option><option value="12">T1 e T2 · contratos maiores</option><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option><option value="4">Tier 4</option><option value="0">Sem tier ainda</option></select>
-  <div class="seg" role="group" aria-label="Período"><button data-per="hoje">Hoje</button><button data-per="semana" aria-pressed="true">Semana</button><button data-per="mes">Mês</button><button data-per="mespas">Mês passado</button><button data-per="tudo">Tudo</button></div>
+  <div class="seg perseg" role="group" aria-label="Período"><button data-per="hoje">Hoje</button><button data-per="semana" aria-pressed="true">Semana</button><button data-per="mes">Mês</button><button data-per="mespas">Mês passado</button><button data-per="tudo">Tudo</button></div>
   <button class="tog" id="fEsp" aria-pressed="false">Esperando resposta</button>
   <button class="tog" id="fConv" aria-pressed="true">Só com conversa</button>
+<button class="pb flok" id="bFltOk">Ver resultados</button></div>
 </div>
+
 
 <style>
 .hero{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:22px 0 18px}
@@ -629,7 +631,7 @@ fImp.onchange = async () => {
 </style>
 <div class="scrim" id="scrim"></div>
 <aside class="sheet" id="dr" aria-label="Ficha do lead">
-  <div class="shd"><div class="t"><span class="av lg" id="dAv"></span><div><h2 id="dT"></h2><div class="who" id="dW"></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px" id="dTags"></div></div><button class="iconb x" id="dX" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="qa" id="dQ"></div><div id="dQA"></div></div>
+  <div class="shd"><div class="t"><span class="av lg" id="dAv"></span><div><h2 id="dT"></h2><div class="who" id="dW"></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px" id="dTags"></div></div><button class="iconb x" id="dX" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="qa" id="dQ"></div><div id="dQA"></div><div class="dnav" id="dNav" aria-label="Ir para"></div></div>
   <div class="sbd" id="dB"></div>
   <div class="sft"><button class="pb" id="dS">Salvar ficha</button><button class="pb gr" id="dC">Fechar</button></div>
 </aside>
@@ -713,6 +715,7 @@ function resumo(l){if(l.resumoCall)return l.resumoCall;const p=[];const c=crit(l
  return p.join("\n")}
 const foneFmt=p=>{const d=digits(p);if(!d)return"";const m=d.match(/^55(\d{2})(\d{4,5})(\d{4})$/);return m?`+55 (${m[1]}) ${m[2]}-${m[3]}`:"+"+d};
 const digits=p=>{let d=txt(p).replace(/\D/g,"");if(d&&d.length<=11)d="55"+d;return d};
+const TOQUE=matchMedia("(pointer:coarse)").matches;const waUrl=d=>TOQUE?"https://wa.me/"+d:"https://web.whatsapp.com/send?phone="+d;
 const igUrl=l=>{const u=txt(l.instagram);if(/^https:\/\//.test(u))return u;const h=u.replace(/^@/,"").trim();return h&&/^[\w.]+$/.test(h)?"https://www.instagram.com/"+h+"/":""};
 const nome=l=>{const c=txt(l.company);return c&&!/^\(a confirmar/i.test(c)?c:(txt(l.contact).split(" (")[0]||"Lead sem nome")};
 const quem=l=>{const c=txt(l.contact);return /^\(a confirmar/i.test(c)?"":c.split(" (")[0]};
@@ -846,7 +849,9 @@ function rPassos(){const now=Date.now(),lim=dia0(now)+8*DIA,ls=base();const its=
  $("#st").textContent=""}
 /* ===== Aba Ligações ===== */
 let lgVend="";
-function prioLig(l){const now=new Date(),am=new Date(now);am.setDate(am.getDate()+1);const amanha=ymd(am);const f=fase(l),m=D(l.meetingAt);
+const foraDaFila=l=>!!(l.naoContatar||l.bloqueado||l.telefoneInvalido||l.naoPerturbe==="bloqueado"||(D(l.ligarDepoisDe)&&D(l.ligarDepoisDe)>new Date()));
+function prioLig(l){if(foraDaFila(l))return null;{const rt=D(l.retornoLigacaoEm);if(rt&&!["fechado","perdido"].includes(fase(l)))return rt<=new Date(fimHoje())?[0,"Combinou "+(ymd(rt)===ymd(new Date())?hora(rt):fmt(rt))]:null}
+ const now=new Date(),am=new Date(now);am.setDate(am.getDate()+1);const amanha=ymd(am);const f=fase(l),m=D(l.meetingAt);
  const lig7=(Array.isArray(l.ligacoes)?l.ligacoes:[]).filter(g=>/Liga/.test(g.tipo||"")&&D(g.at)&&(now-D(g.at))<7*864e5).length;if(lig7>=3)return null;
  if(f==="call_marcada"&&m&&ymd(m)===amanha&&!l.confirmouVespera)return[1,"Call amanhã sem OK"];
  if(l.noShow&&!["fechado","perdido","nutricao"].includes(f))return[2,"Faltou à call"];
@@ -857,9 +862,9 @@ function prioLig(l){const now=new Date(),am=new Date(now);am.setDate(am.getDate(
  return null}
 function lgCard(l,p){const r=resumo(l),dg=digits(l.phone),id=esc(l.id);const gs=(Array.isArray(l.ligacoes)?l.ligacoes:[]).slice(-3).reverse();
  const ult=ints(l).filter(i=>i.dir!=="note").slice(-2);
- return `<article class="lc" style="--oc:${oc(l)}" data-lc="${id}"><div class="top">${av(l)}<div><h3>${esc(nome(l))}${sc(l)}</h3><div class="who">${esc([quem(l),l.city,origem(l)].filter(Boolean).join(" · "))}</div></div><span class="why pl ${p[0]<=2?"red":p[0]===3?"ac":""}">${esc(p[1])}</span></div>
+ return `<details class="lc" style="--oc:${oc(l)}" data-lc="${id}"${LCA.has(l.id)?" open":""}><summary><div class="top">${av(l)}<div class="lcn"><h3>${esc(nome(l))}${sc(l)}</h3><div class="who">${esc([quem(l),l.city].filter(Boolean).join(" · ")||origem(l))}</div><span class="why pl ${p[0]<=2?"red":p[0]===3?"ac":""}">${esc(p[1])}</span></div>${dg?`<a class="lcl" href="tel:+${dg}" aria-label="Ligar para ${esc(nome(l))}">${IC.ph}</a>`:""}</div></summary><div class="lcb">
  ${dg?`<div class="tel"><a href="tel:+${dg}" title="Discar">📞 ${esc(foneFmt(l.phone))}</a><button data-cptel="${esc(foneFmt(l.phone))}">Copiar número</button></div>`:`<div class="tel"><span style="color:var(--mut)">Sem telefone na ficha</span></div>`}
- <div class="acts">${dg?`<a class="pb" href="tel:+${dg}">${IC.ph}Ligar</a><a class="pb sec" href="https://web.whatsapp.com/send?phone=${dg}" target="gtr_whatsapp" rel="noopener">${IC.wa}WhatsApp</a>`:""}<button class="pb sec" data-open="${id}">Ficha</button></div>
+ <div class="acts">${dg?`<a class="pb" href="tel:+${dg}">${IC.ph}Ligar</a><a class="pb sec" href="${waUrl(dg)}" target="gtr_whatsapp" rel="noopener">${IC.wa}WhatsApp</a>`:""}<button class="pb sec" data-open="${id}">Ficha</button></div>
  ${pqHtml(l,1)}${tierHtml(l)}${raioxHtml(l)}
  <div class="prep clamp"><b>Terreno preparado pelo SDR</b>${esc(r||"Sem resumo ainda.")}</div>${r.length>220?`<button class="lnk" data-exp>Ver mais</button>`:""}
  ${l.nextAction?`<div class="hist"><span><b>Próximo passo:</b> ${esc(l.nextAction)}</span></div>`:""}
@@ -868,26 +873,29 @@ function lgCard(l,p){const r=resumo(l),dg=digits(l.phone),id=esc(l.id);const gs=
  <textarea placeholder="O que ele falou na ligação? (o SDR usa isso no WhatsApp)" data-lgn="${id}"></textarea>
  <input placeholder="Pedido ao Claude (opcional): ex. mandar o case do Rokkon amanhã" data-lgp="${id}">
  <div class="mk" data-lgmk="${id}"><input type="datetime-local" data-lgm="${id}"><button class="qbtn ok" data-lgo="reuniao" data-id="${id}">Salvar reunião</button></div>
- <div class="rr"><button class="qbtn ok" data-lgo="marcar" data-id="${id}">Marcou reunião</button><button class="qbtn" data-lgo="naoatendeu" data-id="${id}">Não atendeu</button><button class="qbtn ac" data-lgo="retorno" data-id="${id}">Atendeu, retomar depois</button><button class="qbtn red" data-lgo="seminteresse" data-id="${id}">Sem interesse agora</button></div></article>`}
-function rLig(){const now=new Date(),hoje=ymd(now);const vs=["Gustavo","Luis","Pedro"];
+ <div class="rr"><button class="qbtn ok" data-lgo="marcar" data-id="${id}">Marcou reunião</button><button class="qbtn" data-lgo="naoatendeu" data-id="${id}">Não atendeu</button><button class="qbtn ac" data-lgo="retorno" data-id="${id}">Atendeu, retomar depois</button><button class="qbtn red" data-lgo="seminteresse" data-id="${id}">Sem interesse agora</button></div></div></details>`}
+const LCA=new Set();document.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.lc"))d.open?LCA.add(d.dataset.lc):LCA.delete(d.dataset.lc)},true);
+
+function rLig(){const now=new Date(),hoje=ymd(now);const vs=["Gustavo","Luis","Pedro"].filter(v=>!window.EU||EU.papel==="admin"||L.some(l=>vend(l)===v));const rasc={};$$("[data-lgn],[data-lgp]").forEach(e=>{if(e.value)rasc[(e.dataset.lgn?"n":"p")+(e.dataset.lgn||e.dataset.lgp)]=e.value});
  const all=base();const ls=lgVend?all.filter(l=>new RegExp(lgVend.slice(0,4),"i").test(vend(l)||"")):all;
  const fila=ls.map(l=>[l,prioLig(l)]).filter(x=>x[1]).sort((a,b)=>a[1][0]-b[1][0]||tierN(a[0])-tierN(b[0])||nCrit(b[0])-nCrit(a[0]));
  const regs=[];ls.forEach(l=>(Array.isArray(l.ligacoes)?l.ligacoes:[]).forEach(g=>{const d=D(g.at);if(d&&periodo(d))regs.push([l,g])}));regs.sort((a,b)=>D(b[1].at)-D(a[1].at));
  const hojeN=regs.filter(([l,g])=>ymd(D(g.at))===hoje&&/Liga/.test(g.tipo||"")).length;
- $("#v-lig").innerHTML=`<div class="hero"><div><h1>Ligações${lgVend?" · "+esc(lgVend):""}</h1><p>${fila.length} para ligar · ${hojeN} ${hojeN===1?"ligação registrada":"ligações registradas"} hoje. O SDR prepara o terreno; você liga e escreve aqui o que ele falou.</p></div></div>
+ $("#v-lig").innerHTML=`<div class="hero"><div><h1>Ligações${lgVend?" · "+esc(lgVend):""}</h1><p>${fila.length} para ligar · ${hojeN} ${hojeN===1?"ligação registrada":"ligações registradas"} hoje. O SDR prepara o terreno; você liga e conta aqui o que ele falou.</p></div></div>
+ <button class="lgi" id="bIniciar"><span class="lgi-i">${IC.ph}</span><span class="lgi-t"><b>Iniciar ligações</b><small>Um lead por vez, com o contexto na tela e o tempo contado</small></span>${IC.chev}</button><div id="lgEq"></div>
  <div class="lgv">${["",...vs].map(v=>`<button data-lgv="${esc(v)}" aria-pressed="${lgVend===v}">${v||"Todos"}</button>`).join("")}</div>
  ${secH("Para ligar",fila.length,"Ordem: call de amanhã sem OK, quem faltou, prontos para ligar, score A parado, pós-call D+10 e os demais. Até 3 tentativas por semana.")}
- ${fila.length?`<div class="cards3">${fila.slice(0,40).map(([l,p])=>lgCard(l,p)).join("")}</div>`:vazio("Ninguém na fila agora.")}
+ ${fila.length?`<div class="cards3">${fila.slice(0,LIM.lig||12).map(([l,p])=>lgCard(l,p)).join("")}</div>${fila.length>(LIM.lig||12)?`<button class="vtd solto" data-more="lig">Mostrar mais</button>`:""}`:vazio("Ninguém na fila agora.")}
  ${secH("Ligações registradas",regs.length,"No período escolhido lá em cima.")}${regs.length?`<div class="lgh">${list(regs.slice(0,60).map(([l,g])=>`<div class="li" role="button" tabindex="0" data-open="${esc(l.id)}">${av(l)}<span class="tx"><span class="t1">${esc(nome(l))} · ${esc(g.resultado||"")}</span><span class="t2">${esc(fmt(g.at))} · ${esc(g.por||"")} · ${esc(g.tipo||"")}${g.notas?" — "+esc(txt(g.notas).slice(0,200)):""}</span></span><span class="rt">${IC.chev}</span></div>`))}</div>`:vazio("Nenhuma ligação registrada nesse período.")}`;
- $("#st").textContent=""}
+ $$("[data-lgn],[data-lgp]").forEach(e=>{const v=rasc[(e.dataset.lgn?"n":"p")+(e.dataset.lgn||e.dataset.lgp)];if(v)e.value=v});dobrar($("#v-lig"),8);if(window.LigPainel)LigPainel();$("#st").textContent=""}
 async function salvarLig(id,k,btn){if(!db)return;const card=document.querySelector(`[data-lc="${CSS.escape(id)}"]`);const notas=(card.querySelector("[data-lgn]").value||"").trim(),pedido=(card.querySelector("[data-lgp]").value||"").trim();
  if(k==="marcar"){card.querySelector("[data-lgmk]").classList.add("on");card.querySelector("[data-lgm]").focus();return}
  if(k!=="naoatendeu"&&!notas)return toast("Escreva o que ele falou");
  let mk=null;if(k==="reuniao"){const v=card.querySelector("[data-lgm]").value;if(!v)return toast("Escolha dia e hora da reunião");mk=new Date(v)}
- btn.disabled=true;try{const d=await fresh(id);if(!d)throw new Error("lead não encontrado");const at=new Date().toISOString(),por=lgVend||d.vendedor||"Gustavo";
+ btn.disabled=true;try{const d=await fresh(id);if(!d)throw new Error("lead não encontrado");const at=new Date().toISOString(),por=(window.EU&&EU.nome)||lgVend||d.vendedor||"Gustavo";
   const res={reuniao:"Marcou reunião",naoatendeu:"Não atendeu",retorno:"Atendeu, retomar depois",seminteresse:"Sem interesse agora"}[k];
   const g={at,tipo:"Ligação (telefone)",resultado:res,notas,por,pedidoClaude:pedido};
-  const up={ligacoes:(Array.isArray(d.ligacoes)?d.ligacoes:[]).concat([g]),interactions:(Array.isArray(d.interactions)?d.interactions:[]).concat([{at,by:por,dir:"note",type:"ligacao",txt:`Ligação (telefone) · ${res}${notas?": "+notas:""}${pedido?" · pedido ao Claude: "+pedido:""}`}]),updatedAt:at};
+  const up={ligacoes:(Array.isArray(d.ligacoes)?d.ligacoes:[]).concat([g]),interactions:(Array.isArray(d.interactions)?d.interactions:[]).concat([{at,by:por,dir:"note",type:"ligacao",txt:`Ligação (telefone) · ${res}${notas?": "+notas:""}${pedido?" · pedido ao Claude: "+pedido:""}`}]),updatedAt:at,retornoLigacaoEm:null,ligarDepoisDe:null};
   if(pedido)up.pedidoClaude=pedido;
   if(k==="reuniao"){Object.assign(up,{meetingAt:mk.toISOString(),fase:"call_marcada",vesperaEnviadaEm:null,confirmouVespera:false,confirmacaoDiaEm:null,lembrete1hEm:null,link10Em:null,confirmacao:"pendente",resultadoCall:null,noShow:false,horarioProposto:null,remarcarTentativas:0,nextAction:"Reunião marcada por ligação: SDR manda confirmação com dia, hora e link"});up.criterios=Object.assign({},d.criterios||{},{aceitou:true})}
   else if(k==="naoatendeu")up.nextAction="Não atendeu: SDR manda mensagem leve e o vendedor tenta de novo em 1 dia útil";
@@ -948,14 +956,14 @@ const secH=(t,n,p)=>`<div class="sh"><div class="shw"><h2>${t}</h2><span class="
 const vazio=t=>`<div class="empty">${t}</div>`;
 function callCard(l,hoje){const m=D(l.meetingAt),r=resumo(l);return `<article class="cc" style="--oc:${oc(l)}"><div class="top">${av(l)}<div><h3>${esc(nome(l))}</h3><div class="who">${esc(quem(l))}</div></div><div class="tm"><b>${esc(hora(l.meetingAt))}</b><span>${ymd(m)===hoje?"hoje":"amanhã"} · ${esc(ate(l.meetingAt))}</span></div></div>
  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${od(l)}${meter(l)}</div><div class="rs clamp">${esc(r)}</div>${r.length>200||r.split("\n").length>4?`<button class="lnk" data-exp>Ver mais</button>`:""}
- <div class="acts">${l.meetLink&&/^https:\/\//.test(txt(l.meetLink))?`<a class="pb" href="${esc(l.meetLink)}" target="_blank" rel="noopener">${IC.vid}Entrar</a>`:""}${digits(l.phone)?`<a class="pb sec" href="https://web.whatsapp.com/send?phone=${digits(l.phone)}" target="gtr_whatsapp" rel="noopener">${IC.wa}WhatsApp</a>`:""}<button class="pb gr" data-open="${esc(l.id)}" data-reg="1">Registrar</button></div>${qaHtml(l)}</article>`}
+ <div class="acts">${l.meetLink&&/^https:\/\//.test(txt(l.meetLink))?`<a class="pb" href="${esc(l.meetLink)}" target="_blank" rel="noopener">${IC.vid}Entrar</a>`:""}${digits(l.phone)?`<a class="pb sec" href="${waUrl(digits(l.phone))}" target="gtr_whatsapp" rel="noopener">${IC.wa}WhatsApp</a>`:""}<button class="pb gr" data-open="${esc(l.id)}" data-reg="1">Registrar</button></div>${qaHtml(l)}</article>`}
 
 function rDia(){const ls=base(),now=new Date(),hoje=ymd(now),am=new Date(now);am.setDate(am.getDate()+1);const amanha=ymd(am);
  const calls=ls.filter(l=>{const m=D(l.meetingAt);return m&&fase(l)==="call_marcada"&&[hoje,amanha].includes(ymd(m))}).sort((a,b)=>D(a.meetingAt)-D(b.meetingAt));
  const prox=ls.filter(l=>{const m=D(l.meetingAt);return m&&fase(l)==="call_marcada"&&m>now}).sort((a,b)=>D(a.meetingAt)-D(b.meetingAt))[0];
  const venc=ls.filter(l=>{const m=D(l.meetingAt);return m&&fase(l)==="call_marcada"&&m<now&&ymd(m)!==hoje});
  const lig7=l=>(Array.isArray(l.ligacoes)?l.ligacoes:[]).filter(g=>/Liga/.test(g.tipo||"")&&D(g.at)&&(now-D(g.at))<7*864e5).length;
- const prio=l=>{const f=fase(l),m=D(l.meetingAt);
+ const prio=l=>{if(foraDaFila(l)||D(l.retornoLigacaoEm))return prioLig(l);const f=fase(l),m=D(l.meetingAt);
   if(f==="call_marcada"&&m&&ymd(m)===amanha&&!l.confirmouVespera)return[1,"Call amanhã sem OK"];
   if(l.noShow&&!["fechado","perdido","nutricao"].includes(f))return[2,"Faltou à call"];
   if(f==="ligar")return[3,"Pediram ligação"];
@@ -1017,10 +1025,10 @@ function rQuadro(){const fo=$("#fOrig").value;const conv=!fo&&$("#fConv").getAtt
  for(const k in by)by[k].sort((a,b)=>String(b.lastContactAt||b.updatedAt||"").localeCompare(String(a.lastContactAt||a.updatedAt||"")));
  by.agendado.sort((a,b)=>String(a.agendadoPara||"9").localeCompare(String(b.agendadoPara||"9")));
  const ob=$("#board"),prevSL=ob?ob.scrollLeft:0,prevCols={};if(ob)ob.querySelectorAll(".col").forEach(c=>{const cs=c.querySelector(".cards");if(cs)prevCols[c.dataset.f]=cs.scrollTop});
- $("#v-quadro").innerHTML=`<div class="bbar"><span class="bst" id="bst"></span><button type="button" data-bsc="-1" title="Colunas à esquerda (seta ←)" aria-label="Rolar para a esquerda">‹</button><button type="button" data-bsc="1" title="Colunas à direita (seta →)" aria-label="Rolar para a direita">›</button></div><div class="btop" id="btop"><div></div></div><div class="board" id="board">${FASES.map(([k,n,s])=>{const a=by[k],lim=LIM[k]||40;return `<section class="col" data-f="${k}"><div class="colh"><h2>${n}<small>${s}</small></h2><span class="n">${a.length}</span></div><div class="cards">${a.slice(0,lim).map(kcard).join("")}</div>${a.length>lim?`<button class="more" data-more="${k}">Mostrar mais ${Math.min(40,a.length-lim)}</button>`:""}</section>`}).join("")}</div>`;
+ $("#v-quadro").innerHTML=`<div class="bbar"><span class="bst" id="bst"></span><button type="button" data-bsc="-1" title="Colunas à esquerda (seta ←)" aria-label="Rolar para a esquerda">‹</button><button type="button" data-bsc="1" title="Colunas à direita (seta →)" aria-label="Rolar para a direita">›</button></div><div class="fchips" id="fchips">${FASES.map(([k,n])=>`<button data-fcol="${k}">${n}<b>${by[k].length}</b></button>`).join("")}</div><div class="btop" id="btop"><div></div></div><div class="board" id="board">${FASES.map(([k,n,s])=>{const a=by[k],lim=LIM[k]||40;return `<section class="col" data-f="${k}"><div class="colh"><h2>${n}<small>${s}</small></h2><span class="n">${a.length}</span></div><div class="cards">${a.slice(0,lim).map(kcard).join("")}</div>${a.length>lim?`<button class="more" data-more="${k}">Mostrar mais ${Math.min(40,a.length-lim)}</button>`:""}</section>`}).join("")}</div>`;
  const stt=`${ls.length} leads no funil · ${per==="tudo"||fo?"todo o período":"com atividade no período"}${conv?" · só com conversa":""}. Arraste o cartão para mudar a fase; use as setas do teclado para andar pelo quadro.`;$("#bst").textContent=stt;$("#st").textContent="";bindDrag();
  const nb=$("#board");if(nb){nb.scrollLeft=glide.x.t!==null?nb.scrollLeft:prevSL;nb.querySelectorAll(".col").forEach(c=>{const cs=c.querySelector(".cards");if(cs&&prevCols[c.dataset.f])cs.scrollTop=prevCols[c.dataset.f]});if(glide.x.t!==null)nb.scrollLeft=prevSL}
- syncTop()}
+ syncTop();const fx=$("#fchips"),marcar=()=>{const x=nb.scrollLeft+nb.clientWidth*.35;let a=null;nb.querySelectorAll(".col").forEach(c=>{if(c.offsetLeft-nb.offsetLeft<=x)a=c.dataset.f});fx.querySelectorAll("button").forEach(b=>{const on=b.dataset.fcol===a;if(on&&b.getAttribute("aria-current")!=="true"&&fx.offsetParent)fx.scrollLeft=b.offsetLeft-fx.offsetLeft-fx.clientWidth/2+b.offsetWidth/2;b.setAttribute("aria-current",on)})};nb.addEventListener("scroll",()=>{clearTimeout(nb._m);nb._m=setTimeout(marcar,60)},{passive:true});marcar()}
 /* Quadro fluido: barra de cima sincronizada, deslizar suave por teclado e arrastar com o mouse */
 const glide={x:{t:null,raf:0},y:{t:null,raf:0}};
 function glideTo(ax,el,dt){const g=glide[ax],key=ax==="x"?"scrollLeft":"scrollTop",max=ax==="x"?el.scrollWidth-el.clientWidth:el.scrollHeight-el.clientHeight;
@@ -1139,7 +1147,14 @@ function rPainel(){const v=$("#v-painel");const LL=L.filter(l=>marcaDe(l)===marc
   msgs:w=>pnBarras(w,240,dias,[{n:"Enviadas",c:cor.env,v:env},{n:"Recebidas",c:cor.rec,v:rec}]),acum:w=>pnLinhas(w,240,dias,[{n:"Leads na base",c:cor.novos,v:acum}])};
  v.querySelectorAll("[data-ch]").forEach(el=>{el.innerHTML=ch[el.dataset.ch](Math.max(260,el.clientWidth))})}
 window.addEventListener("resize",()=>{if(tab==="painel"){clearTimeout(window.__pnT);window.__pnT=setTimeout(rPainel,150)}});
-function render(){document.documentElement.dataset.marca=marca;$("#logo").textContent=marca==="pump"?"PUMP":marca==="pandora"?"AI":"GTR";$("#bsub").textContent=marca==="pump"?"PUMP Agência":marca==="pandora"?"Pandora AI · entregável da PUMP":"GTR Foods";
+const COMPACTO=matchMedia("(max-width:999px)");
+function menu(on){$("#nav").classList.toggle("on",on);$("#nscrim").classList.toggle("on",on);$("#bMais").setAttribute("aria-expanded",on)}
+function filtros(on){$("#flt").classList.toggle("on",on);$("#bFlt").setAttribute("aria-expanded",on);if(COMPACTO.matches)$("#nscrim").classList.toggle("on",on)}
+function pintarFlt(){let n=0;["fVend","fOrig","fReg","fLinha","fTier"].forEach(i=>{if($("#"+i).value)n++});if($("#fEsp").getAttribute("aria-pressed")==="true")n++;if(per!=="semana")n++;$("#nFlt").textContent=n;$("#nFlt").hidden=!n;$("#bLimpa").hidden=!n}
+function digitando(){const a=document.activeElement;return !!(a&&/^(TEXTAREA|INPUT)$/.test(a.tagName)&&a.closest("main.wrap"))}
+const ABERTAS=new Set();
+function dobrar(raiz,n){raiz.querySelectorAll(".list").forEach(li=>{const c=[...li.children];if(c.length<=n+2)return;const h=li.previousElementSibling,k=tab+"|"+((h&&h.querySelector("h2")||{}).textContent||"");if(ABERTAS.has(k))return;c.slice(n).forEach(x=>x.hidden=true);const b=document.createElement("button");b.className="vtd";b.textContent="Ver todos os "+c.length;b.onclick=e=>{e.stopPropagation();ABERTAS.add(k);c.forEach(x=>x.hidden=false);b.remove()};li.append(b)})}
+function render(){if(window.LIGANDO)return;if(digitando()){clearTimeout(render._t);render._t=setTimeout(render,4000);return}document.documentElement.dataset.marca=marca;$$("[data-logo]").forEach(e=>e.textContent=marca==="pump"?"PUMP":marca==="pandora"?"AI":"GTR");$$("[data-bsub]").forEach(e=>e.textContent=marca==="pump"?"PUMP Agência":marca==="pandora"?"Pandora AI":"GTR Foods");pintarFlt();
  const vs=[...new Set(L.filter(l=>marcaDe(l)===marca).map(vend))].sort(),sv=$("#fVend").value;$("#fVend").innerHTML=`<option value="">Todos os vendedores</option>`+vs.map(v=>`<option${v===sv?" selected":""}>${esc(v)}</option>`).join("");
  const so=$("#fOrig").value;$("#fOrig").innerHTML=`<option value="">Todas as origens</option>`+Object.keys(ORIG).map(o=>`<option${o===so?" selected":""}>${esc(o)}</option>`).join("");
  const rs=[...new Set(L.map(regiao))].sort(),sr=$("#fReg").value;$("#fReg").innerHTML=`<option value="">Todas as regiões</option>`+rs.map(r=>`<option${r===sr?" selected":""}>${esc(r)}</option>`).join("");
@@ -1149,14 +1164,14 @@ function render(){document.documentElement.dataset.marca=marca;$("#logo").textCo
  const nf=L.filter(l=>marcaDe(l)===marca&&pendente(acao(l))).length;$("#nFu").textContent=nf;$("#nFu").hidden=!nf;
  if(!L.length){$("#st").textContent="Nenhum lead ainda.";return}
  const nl=L.filter(l=>marcaDe(l)===marca&&prioLig(l)).length;$("#nLg").textContent=nl;$("#nLg").hidden=!nl;
- if(tab==="dia")rDia();else if(tab==="follow")rFollow();else if(tab==="quadro")rQuadro();else if(tab==="lig")rLig();else if(tab==="passos")rPassos();else if(tab==="planob")rPlanoB();else if(tab==="instr")rInstr();else if(tab==="painel")rPainel();else rCalls()}
+ if(tab==="dia"){rDia();dobrar($("#v-dia"),6)}else if(tab==="follow")rFollow();else if(tab==="quadro")rQuadro();else if(tab==="lig")rLig();else if(tab==="passos")rPassos();else if(tab==="planob")rPlanoB();else if(tab==="instr")rInstr();else if(tab==="painel")rPainel();else rCalls()}
 
 function abrir(id,reg){const l=L.find(x=>x.id===id);if(!l)return;cur=id;const c=crit(l);
  $("#dAv").outerHTML=`<span class="av lg" id="dAv" style="--oc:${oc(l)}">${esc(ini(l))}</span>`;
  $("#dT").textContent=nome(l);$("#dW").textContent=[quem(l),l.city].filter(Boolean).join(" · ");{const dgt=digits(l.phone);const w=$("#dW");if(dgt)w.insertAdjacentHTML("beforeend",`<br><a class="dtel" href="tel:+${dgt}">📞 ${esc(foneFmt(l.phone))}</a>`)}
  $("#dTags").innerHTML=od(l)+sc(l)+meter(l)+`<span class="pl">${esc(FASES.find(f=>f[0]===fase(l))?.[1]||"")}</span><span class="pl">${esc(vend(l))}</span>`;
  const ig=igUrl(l),dg=digits(l.phone),gq="https://www.google.com/search?q="+encodeURIComponent([nome(l),l.city].filter(Boolean).join(" "));
- $("#dQA").innerHTML=qaHtml(l,"big");$("#dQ").innerHTML=`${dg?`<a class="qb" href="https://web.whatsapp.com/send?phone=${dg}" target="gtr_whatsapp" rel="noopener">${IC.wa}WhatsApp</a>`:""}${dg?`<a class="qb" href="tel:+${dg}">${IC.ph}Ligar</a>`:""}${ig?`<a class="qb" href="${esc(ig)}" target="gtr_instagram" rel="noopener">${IC.ig}Instagram</a>`:""}<a class="qb" href="${esc(gq)}" target="_blank" rel="noopener">${IC.web}Google</a>${l.meetLink&&/^https:\/\//.test(txt(l.meetLink))?`<a class="qb" href="${esc(l.meetLink)}" target="_blank" rel="noopener">${IC.vid}Meet</a>`:""}${dg?`<button class="qb" id="cpTel">${IC.cp}Copiar</button>`:""}`;
+ $("#dQA").innerHTML=qaHtml(l,"big");$("#dQ").innerHTML=`${dg?`<a class="qb" href="${waUrl(dg)}" target="gtr_whatsapp" rel="noopener">${IC.wa}WhatsApp</a>`:""}${dg?`<a class="qb" href="tel:+${dg}">${IC.ph}Ligar</a>`:""}${ig?`<a class="qb" href="${esc(ig)}" target="gtr_instagram" rel="noopener">${IC.ig}Instagram</a>`:""}<a class="qb" href="${esc(gq)}" target="_blank" rel="noopener">${IC.web}Google</a>${l.meetLink&&/^https:\/\//.test(txt(l.meetLink))?`<a class="qb" href="${esc(l.meetLink)}" target="_blank" rel="noopener">${IC.vid}Meet</a>`:""}${dg?`<button class="qb" id="cpTel">${IC.cp}Copiar</button>`:""}`;
  const sel=[["Etiqueta","Lead - "+origem(l)],["Lista de origem",l.source],["Passo a passo",l.caminhoSelecao],["Por que entrou",l.icpMotivo],["Sinais de porte",l.sinaisPorte],["Lemit",l.lemitAt?`${l.lemitAt}: ${txt(l.lemitResumo)}`:"não consultado"],["Não Perturbe",l.naoPerturbe?`${l.naoPerturbe} (${txt(l.naoPerturbeAt)})`:""],["Achados do raio-x",l.ideias]];
  const kn=[["Telefone",l.phone],["Decisor",l.decisor],["Faturamento",l.faturamento],["Qualificação",l.qualificacao],["Dor",l.dor],["Momento",l.momento],["Investe hoje",l.investeHoje],["Oferta",l.oferta],["Call de venda",l.meetingAt?fmt(l.meetingAt):""]];
  const kv=a=>{const r=a.filter(x=>x[1]!=null&&x[1]!=="");return r.length?`<dl class="kv grp">${r.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(txt(v))}</dd></div>`).join("")}</dl>`:`<div class="grp gpad" style="color:var(--mut)">Nada registrado ainda.</div>`};
@@ -1167,7 +1182,7 @@ function abrir(id,reg){const l=L.find(x=>x.id===id);if(!l)return;cur=id;const c=
  ${l.nextAction?`<div class="gh">Próximo passo</div><div class="grp gpad">${esc(l.nextAction)}</div>`:""}
  <div class="gh" id="regBlk">Registrar ligação ou call</div><div class="grp"><div class="frm">
   <div class="fld"><label for="rT">Tipo</label><select id="rT"><option>Ligação (telefone)</option><option>Call de venda (Meet)</option></select></div>
-  <div class="fld"><label for="rQ">Quem falou com ele</label><select id="rQ">${["Gustavo","Luis","Pedro","Timóteo"].map(n=>`<option${n===vend(l)?" selected":""}>${n}</option>`).join("")}</select></div>
+  <div class="fld"><label for="rQ">Quem falou com ele</label><select id="rQ">${["Gustavo","Luis","Pedro","Timóteo"].map(n=>`<option${n===((window.EU&&EU.nome)||vend(l))?" selected":""}>${n}</option>`).join("")}</select></div>
   <div class="fld full"><label for="rR">Resultado</label><select id="rR">${RES.map(r=>`<option>${r}</option>`).join("")}</select></div>
   <div class="fld full"><label for="rN">O que ele falou: perfil, dor e o que vocês combinaram</label><textarea id="rN" rows="2" placeholder="Ex.: atendeu na 2ª tentativa, 2 lojas, ~60 pedidos/dia, quer sair da dependência do iFood"></textarea></div>
   <div class="fld"><label for="rI">Interesse</label><select id="rI"><option value="">—</option><option value="1">1 · frio</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 · quer agora</option></select></div>
@@ -1200,10 +1215,11 @@ function abrir(id,reg){const l=L.find(x=>x.id===id);if(!l)return;cur=id;const c=
  const nm=$("#nMore");if(nm)nm.onclick=()=>{const t=$("#nTxt");t.hidden=!t.hidden;nm.textContent=t.hidden?"Mostrar":"Esconder"};
  const cp=$("#cpTel");if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(txt(l.phone));toast("Telefone copiado")}catch(e){toast(txt(l.phone))}};
  $("#rS").onclick=()=>registrar(l.id);
- $("#dr").classList.add("on");$("#scrim").classList.add("on");$("#dB").scrollTop=0;
+ {const ir=[["Resumo","Resumo para a call"],["Registrar","Registrar ligação"],["Conversa","Conversa no WhatsApp"],["Fase","Fase e respons"],["Agenda","Follow-up, agenda"],["Dados","O que já sabemos"]];$("#dNav").innerHTML=ir.map(([n,t])=>`<button data-ir="${t}">${n}</button>`).join("")}
+ $("#dr").classList.add("on");$("#scrim").classList.add("on");document.body.classList.add("trava");$("#dB").scrollTop=0;
  if(reg)setTimeout(()=>{$("#regBlk").scrollIntoView({block:"start",behavior:"smooth"});$("#rN").focus({preventScroll:true})},380);else $("#dX").focus()}
 const mHtml=i=>{const n=isNote(i),inn=isIn(i);return `<div class="m${n?" nt":inn?"":" out"}"><small>${n?"Ligação":inn?"Lead":esc(i.by||"Nós")} · ${esc(fmt(i.at))}</small>${esc(i.txt||i.text||i.note||"")}</div>`};
-const fechar=()=>{$("#dr").classList.remove("on");$("#scrim").classList.remove("on");cur=null};
+const fechar=()=>{$("#dr").classList.remove("on");$("#scrim").classList.remove("on");document.body.classList.remove("trava");cur=null};
 
 async function fresh(id){const s=await db.doc("leads/"+id).get();return s.exists?s.data():null}
 async function salvar(){if(!cur||!db)return;const cr={};$$("[data-c]").forEach(i=>cr[i.dataset.c]=i.checked);
@@ -1233,13 +1249,13 @@ function bindDrag(){const b=$("#board");if(!b)return;
  b.addEventListener("dragover",e=>{const w=e.target.closest(".col");if(w){e.preventDefault();w.classList.add("drop")}});
  b.addEventListener("dragleave",e=>{const w=e.target.closest(".col");if(w&&!w.contains(e.relatedTarget))w.classList.remove("drop")});
  b.addEventListener("drop",e=>{const w=e.target.closest(".col");if(!w)return;e.preventDefault();w.classList.remove("drop");const id=e.dataTransfer.getData("text/plain");if(id)mover(id,w.dataset.f)})}
-function irPara(t){tab=t;$$("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===t));$$(".view").forEach(v=>v.hidden=v.id!=="v-"+t);render();window.scrollTo({top:0,behavior:"smooth"})}
+function irPara(t){tab=t;menu(false);filtros(false);$$("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===t));$$(".view").forEach(v=>v.hidden=v.id!=="v-"+t);render();window.scrollTo({top:0})}
 
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-ssok],[data-ssno]");if(!b||!db)return;e.preventDefault();e.stopPropagation();const ok=!!b.dataset.ssok,id=b.dataset.ssok||b.dataset.ssno;const l=L.find(x=>x.id===id);if(!l||!l.socialSelling)return;
  const ta=document.querySelector(`[data-sstx="${CSS.escape(id)}"]`),tx=(ta?ta.value:"").trim();if(ok&&!tx){toast("Escreva o comentário antes de aprovar");return}
  const n=new Date().toISOString(),quem=$("#fVend").value||"time",cm=Object.assign({},l.socialSelling.comentario||{},ok?{texto:tx,status:"aprovado",aprovadoPor:quem,aprovadoEm:n}:{status:"recusado",recusadoPor:quem,recusadoEm:n});
  b.disabled=true;try{await db.doc("leads/"+id).update({socialSelling:Object.assign({},l.socialSelling,{comentario:cm}),updatedAt:n});toast(ok?"Comentário aprovado":"Comentário recusado")}catch(err){b.disabled=false;toast("Não deu para salvar")}});
-document.addEventListener("click",e=>{const bs=e.target.closest("[data-bsc]");if(bs){boardStep(+bs.dataset.bsc);return}
+document.addEventListener("click",e=>{const ir=e.target.closest("[data-ir]");if(ir){const h=[...$("#dB").querySelectorAll(".gh")].find(x=>x.textContent.startsWith(ir.dataset.ir));if(h)$("#dB").scrollTo({top:h.offsetTop-$("#dB").offsetTop-6,behavior:"smooth"});return}const fc=e.target.closest("[data-fcol]");if(fc){const c=document.querySelector(`.col[data-f="${fc.dataset.fcol}"]`);if(c){glide.x.t=null;$("#board").scrollTo({left:c.offsetLeft-$("#board").offsetLeft-12,behavior:"smooth"})}return}const bs=e.target.closest("[data-bsc]");if(bs){boardStep(+bs.dataset.bsc);return}
  const lv=e.target.closest("[data-lgv]");if(lv){lgVend=lv.dataset.lgv;rLig();return}
  const lo=e.target.closest("[data-lgo]");if(lo){e.preventDefault();e.stopPropagation();salvarLig(lo.dataset.id,lo.dataset.lgo,lo);return}
  const qb=e.target.closest("[data-qa]");if(qb){e.preventDefault();e.stopPropagation();aplicar(qb.dataset.id,qb.dataset.qa,qb);return}
@@ -1249,14 +1265,17 @@ document.addEventListener("click",e=>{const bs=e.target.closest("[data-bsc]");if
  const gt=e.target.closest("[data-gotab]");if(gt){irPara(gt.dataset.gotab);return}
  const m=e.target.closest("[data-more]");if(m){LIM[m.dataset.more]=(LIM[m.dataset.more]||40)+40;return render()}
  const o=e.target.closest("[data-open]");if(o){abrir(o.dataset.open,!!o.dataset.reg);return}const c=e.target.closest(".kc");if(c)abrir(c.dataset.id)});
-$$("[data-marca]").forEach(b=>b.onclick=()=>{marca=b.dataset.marca;$$("[data-marca]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#fVend").value="";render()});
+$$("button[data-marca]").forEach(b=>b.onclick=()=>{marca=b.dataset.marca;$$("button[data-marca]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.marca===marca));$("#fVend").value="";render()});
 $$("[data-per]").forEach(b=>b.onclick=()=>{per=b.dataset.per;$$("[data-per]").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
 $$("[data-tab]").forEach(b=>b.onclick=()=>irPara(b.dataset.tab));
 document.addEventListener("keydown",e=>{if(!(e.key==="Enter"||e.key===" "))return;const g=e.target.closest&&e.target.closest('[role=button][data-open],.kc[data-id]');if(g&&e.target===g){e.preventDefault();abrir(g.dataset.open||g.dataset.id,!!g.dataset.reg)}});
 setInterval(()=>{if(L.length&&!$("#dr").classList.contains("on"))render()},60000);
 ["q","fOrig","fVend","fReg","fTier","fLinha"].forEach(i=>$("#"+i).addEventListener("input",render));
 ["fEsp","fConv"].forEach(i=>$("#"+i).addEventListener("click",e=>{const b=e.currentTarget;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");render()}));
-$("#dX").onclick=fechar;$("#dC").onclick=fechar;$("#scrim").onclick=fechar;$("#dS").onclick=salvar;document.addEventListener("keydown",e=>{if(e.key==="Escape")fechar()});
+$("#bMais").onclick=()=>menu(!$("#nav").classList.contains("on"));$("#nscrim").onclick=()=>{menu(false);filtros(false)};$("#bFlt").onclick=()=>filtros(!$("#flt").classList.contains("on"));$("#bFltOk").onclick=()=>filtros(false);
+$("#bLimpa").onclick=()=>{["fVend","fOrig","fReg","fLinha","fTier"].forEach(i=>$("#"+i).value="");$("#fEsp").setAttribute("aria-pressed","false");per="semana";$$("[data-per]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.per===per));render()};
+$("#nav").addEventListener("click",e=>{if(e.target.closest("#bFin,#bEq,#bBackup,#bInstr,#bImpB"))menu(false)});
+$("#dX").onclick=fechar;$("#dC").onclick=fechar;$("#scrim").onclick=fechar;$("#dS").onclick=salvar;document.addEventListener("keydown",e=>{if(e.key==="Escape"){fechar();menu(false);filtros(false)}});
 /* ===== Backup de retomada: zip com tudo para continuar de outro número ===== */
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
@@ -1359,6 +1378,7 @@ function pintarBk(){const t=cfgBk&&(cfgBk.ultimoEm||cfgBk.ultimoManualEm);$("#bk
 $("#bSdr").onclick=async()=>{if(!db)return;const on=cfgSdr.ativo!==false,n=new Date().toISOString();
  try{await db.doc("config/sdr").set(Object.assign({},cfgSdr,{ativo:!on,alteradoEm:n}));toast(on?"WhatsApp pausado. O Claude não envia nada até você ligar de novo.":"WhatsApp ligado. O Claude volta na próxima rodada.")}catch(e){toast("Não deu para mudar: "+(e.message||e))}};
 
+window.CG={$,$$,esc,txt,D,T,fmt,hora,ymd,ago,diaLongo,fase,FASES,nome,quem,origem,oc,av,sc,digits,foneFmt,waUrl,marcaDe,vend,ints,isIn,isNote,crit,tierN,nCrit,prioLig,foraDaFila,resumo,prontidao,pqHtml,tierHtml,raioxHtml,mHtml,toast,IC,abrir,irPara,render,igUrl,get L(){return L},get db(){return db},get marca(){return marca},get tab(){return tab},get sdr(){return cfgSdr}};
 (async()=>{const tm=setTimeout(()=>{if(!L.length)$("#st").textContent="O banco demorou para responder. Recarregue a página."},10000);
  try{db=window.__DB_SUPABASE__?await window.__DB_SUPABASE__():await claude.use("db")}catch(e){db=null}
  if(!db){clearTimeout(tm);$("#st").textContent="Entre no claude.ai para ver os leads.";return}
@@ -1367,10 +1387,12 @@ $("#bSdr").onclick=async()=>{if(!db)return;const on=cfgSdr.ativo!==false,n=new D
  db.doc("config/plano").onSnapshot(s=>{cfgPlano=s.exists?s.data():null;if(tab==="passos")rPassos()},()=>{});
  db.doc("config/backup").onSnapshot(s=>{cfgBk=s.exists?s.data():null;pintarBk()},()=>{});
  db.doc("config/importacoes").onSnapshot(s=>{cfgImp=s.exists?s.data():null;pintarImp()},()=>{pintarImp()});
- db.collection("leads").onSnapshot(s=>{clearTimeout(tm);L=s.docs.map(d=>Object.assign({id:d.id},d.data()));render()},e=>{clearTimeout(tm);$("#st").textContent="Erro ao ler os leads: "+(e.message||e)});
+ db.collection("leads").onSnapshot(s=>{clearTimeout(tm);L=s.docs.map(d=>Object.assign({id:d.id},d.data()));render();if(!window.__PRONTO__){window.__PRONTO__=true;dispatchEvent(new Event("central-pronta"))}},e=>{clearTimeout(tm);$("#st").textContent="Erro ao ler os leads: "+(e.message||e)});
  try{dl=window.__DL__||await claude.use("downloads");if(dl)$("#bBackup").hidden=false}catch(e){}})();
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cptel]");if(!b)return;e.preventDefault();e.stopPropagation();const v=b.dataset.cptel;const done=()=>{const t=b.textContent;b.textContent="Copiado ✓";setTimeout(()=>b.textContent=t,1500)};try{navigator.clipboard.writeText(v).then(done,()=>{})}catch(_){}} ,true);
 </script>
+<link rel="stylesheet" href="v2.css?v=20261222b">
+<script src="ligar.js?v=20261222b" defer></script>
 </body>
 </html>
