@@ -103,9 +103,15 @@ svg{display:block}
 #acc button{border:1px solid var(--line,#ddd);background:var(--glass,#fff);color:inherit;border-radius:999px;padding:7px 12px;font-size:12px;cursor:pointer;backdrop-filter:blur(12px)}
 #acc[hidden]{display:none}
 body #bImp{display:none!important}
+#fin{position:fixed;inset:0;z-index:9000;background:#0F0D0B;display:flex;flex-direction:column}#fin[hidden]{display:none}
+#fin .t{display:flex;align-items:center;gap:12px;padding:8px 14px;background:#000;color:#F4EFEA;font:14px system-ui,sans-serif}
+#fin .t button{border:1px solid #3a332d;background:#1A1714;color:#F4EFEA;border-radius:999px;padding:7px 14px;font:600 13px system-ui,sans-serif;cursor:pointer}
+#fin .t span{color:#A79C91;font-size:12.5px}#fin iframe{flex:1;border:0;width:100%}
+#bFin{height:36px;border:0;border-radius:999px;padding:0 16px;font-size:13.5px;font-weight:600;background:#FF6A13;color:#fff;cursor:pointer}
 body .next .rs{background:rgba(255,255,255,.08)}
 </style>
 <div id="gate" hidden><div class="bx" id="gbx"></div></div>
+<div id="fin" hidden><div class="t"><button id="finX">← Voltar aos CRMs</button><span>Financeiro · só Timóteo e Gustavo</span></div></div>
 <div id="acc" hidden><button id="bEq" hidden title="Criar e gerenciar os logins da equipe">Equipe</button><button id="bImpB" hidden title="Importa o leads-completo.json do Backup da Central antiga">Importar backup</button><button id="bSair">Sair</button></div>
 <input type="file" id="fImp" accept=".json,.zip,application/json,application/zip" hidden>
 <script>
@@ -183,7 +189,7 @@ async function garantirLogin() {
     const { data: eq } = await sb.from("equipe").select("nome,papel,ativo,frentes").eq("user_id", session.user.id).maybeSingle();
     if (!eq || !eq.ativo) { tela(`<p>Seu login funciona, mas o acesso à Central ainda não foi liberado. Fale com o Timóteo.</p><button id="out">Sair</button>`); bx.querySelector("#out").onclick = async () => { await sb.auth.signOut(); location.reload(); }; await new Promise(() => {}); }
     papel = eq.papel; meuNome = eq.nome; const fr = papel === "admin" ? ["gtr", "pump", "pandora"] : (eq.frentes || ["gtr"]); document.querySelectorAll("button[data-marca]").forEach(b => { if (!fr.includes(b.dataset.marca)) b.remove(); }); const seg = document.querySelector('.seg[aria-label="Marca"]'); if (seg && fr.length < 2) seg.hidden = true; if (!fr.includes("gtr")) setTimeout(() => document.querySelector("button[data-marca]")?.click(), 0); g.hidden = true; document.getElementById("acc").hidden = false;
-    if (papel === "admin") { document.getElementById("bImpB").hidden = false; document.getElementById("bEq").hidden = false; } else { const z = document.getElementById("bSdr"); if (z) { z.style.pointerEvents = "none"; z.setAttribute("aria-disabled", "true"); z.tabIndex = -1; } }
+    if (papel === "admin") { document.getElementById("bImpB").hidden = false; document.getElementById("bEq").hidden = false; botaoFin(); } else { const z = document.getElementById("bSdr"); if (z) { z.style.pointerEvents = "none"; z.setAttribute("aria-disabled", "true"); z.tabIndex = -1; } }
     return session;
   }
 }
@@ -208,6 +214,7 @@ function doc(path) {
   return {
     async get() { return snapDoc(id, await ler()); },
     async set(obj) { const { error } = await sb.from(T).upsert({ colecao: col, id, data: obj }); if (error) throw error; },
+    async delete() { const { error } = await sb.from(T).delete().eq("colecao", col).eq("id", id); if (error) throw error; },
     async update(obj) { const { error } = await sb.rpc("crm_merge", { p_colecao: col, p_id: id, p_patch: obj }); if (error) throw error; },
     onSnapshot(cb, err) {
       ler().then(r => cb(snapDoc(id, r))).catch(e => err && err(e));
@@ -217,6 +224,7 @@ function doc(path) {
 }
 function collection(col) {
   return {
+    async get() { const { data, error } = await sb.from(T).select("id,data").eq("colecao", col).range(0, 999); if (error) throw error; return { docs: data.map(r => ({ id: r.id, data: () => r.data })) }; },
     onSnapshot(cb, err) {
       const m = new Map(); let pronto = false, t = null;
       const emitir = () => { clearTimeout(t); t = setTimeout(() => cb({ docs: [...m.values()].map(r => ({ id: r.id, data: () => r.data })) }), 120); };
@@ -224,6 +232,23 @@ function collection(col) {
       return canal(col, p => { if (p.eventType === "DELETE") m.delete(p.old.id); else m.set(p.new.id, { id: p.new.id, data: p.new.data }); if (pronto) emitir(); });
     },
   };
+}
+// ---- Financeiro (só admin): a página e os dados ficam no banco; quem não é sócio não recebe nada ----
+function comCodigo() { // segunda etapa: exigida pelo banco para aprovar ação no Asaas
+  return (async () => { const { data: f } = await sb.auth.mfa.listFactors(); const v = (f?.totp || []).find(x => x.status === "verified"); if (v) await pedirCodigo(v.id); else await cadastrarApp(); g.hidden = true; })();
+}
+window.__FIN__ = {
+  use: async (n) => n === "db" ? { doc, collection } : n === "user" ? { canEdit: async () => true, can: async () => true } : null,
+  acoes: async () => { const { data, error } = await sb.rpc("fin_acoes"); if (error) throw error; return data; },
+  decidir: async (ids, ok) => { let r = await sb.rpc("fin_decidir", { p_ids: ids, p_aprovar: ok }); if (r.error && /PRECISA_CODIGO/.test(r.error.message)) { await comCodigo(); r = await sb.rpc("fin_decidir", { p_ids: ids, p_aprovar: ok }); } if (r.error) throw r.error; return r.data; },
+};
+function botaoFin() {
+  if (document.getElementById("bFin")) return;
+  const b = document.createElement("button"); b.id = "bFin"; b.textContent = "Financeiro"; const bk = document.getElementById("bBackup"); bk.parentNode.insertBefore(b, bk);
+  const cx = document.getElementById("fin"), fechar = () => { cx.hidden = true; cx.querySelector("iframe")?.remove(); document.body.style.overflow = ""; };
+  document.getElementById("finX").onclick = fechar;
+  b.onclick = async () => { b.disabled = true; try { const { data, error } = await sb.from(T).select("data").eq("colecao", "paginas").eq("id", "financeiro").maybeSingle(); if (error) throw error; if (!data) { alert("O financeiro ainda não foi importado."); return; }
+    const f = document.createElement("iframe"); f.title = "Financeiro"; f.srcdoc = data.data.html; cx.append(f); cx.hidden = false; document.body.style.overflow = "hidden"; } catch (e) { alert("Não deu para abrir: " + (e.message || e)); } finally { b.disabled = false; } };
 }
 window.__DB_SUPABASE__ = async () => { await garantirLogin(); return { doc, collection }; };
 window.__DL__ = { async save({ filename, data }) { const b = data instanceof Blob ? data : new Blob([data]); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); } };
@@ -264,7 +289,12 @@ document.getElementById("bImpB").onclick = () => fImp.click();
 fImp.onchange = async () => {
   const f = fImp.files[0]; if (!f) return; let txt;
   try { if (/\.zip$/i.test(f.name)) { const z = lerZipStore(await f.arrayBuffer()); txt = z["leads-completo.json"]; if (!txt) throw new Error("O zip não tem leads-completo.json (descompacte e envie o .json)."); } else txt = await f.text();
-    const j = JSON.parse(txt); const leads = Array.isArray(j) ? j : j.leads; if (!Array.isArray(leads)) throw new Error("Arquivo sem a lista de leads.");
+    const j = JSON.parse(txt);
+    if (Array.isArray(j.docs)) { // pacote de outras áreas (ex.: financeiro)
+      if (!confirm(`Importar ${j.docs.length} documentos do financeiro?`)) return;
+      for (let k = 0; k < j.docs.length; k += 10) { const { error } = await sb.from(T).upsert(j.docs.slice(k, k + 10)); if (error) throw error; }
+      alert(`Pronto: ${j.docs.length} documentos importados. Clique em Financeiro, no topo.`); return; }
+    const leads = Array.isArray(j) ? j : j.leads; if (!Array.isArray(leads)) throw new Error("Arquivo sem a lista de leads.");
     if (!confirm(`Importar ${leads.length} leads para a Central? Leads com o mesmo id são substituídos pela versão do arquivo.`)) return;
     const linhas = leads.filter(l => l && l.id).map(l => { const { id, ...data } = l; return { colecao: "leads", id: String(id), data }; });
     for (let k = 0; k < linhas.length; k += 300) { const { error } = await sb.from(T).upsert(linhas.slice(k, k + 300)); if (error) throw error; }
