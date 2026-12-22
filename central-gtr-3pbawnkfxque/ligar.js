@@ -76,10 +76,10 @@ function telaInicio() {
   cx.querySelector("[data-l=treino]").onclick = () => comecar(null, true);
 }
 const EX = () => { const g = G.marca === "gtr", at = h => new Date(Date.now() - h * H).toISOString(); return [
-  { id: "treino1", company: g ? "Pizzaria do Exemplo" : "Clínica do Exemplo", contact: "Marina", city: "Campinas · SP", phone: "5500000000000", marca: G.marca, segment: g ? "pizzaria" : "odontologia", fase: "ligar", criterios: { decisor: true }, dor: g ? "“quarta-feira é muito fraca”" : "“à noite ninguém responde e o paciente some”", interactions: [{ at: at(27), by: "SDR", dir: "out", txt: g ? "qual é o dia mais fraco aí hoje?" : "e quando o paciente chama à noite, como fica?" }, { at: at(26), by: "lead", dir: "in", txt: g ? "Quarta-feira. Pode me ligar amanhã à tarde" : "fica sem resposta até o outro dia. Pode me ligar" }], porqueLigar: { motivo: "Ela pediu a ligação e já contou o problema.", resultado: "Marcar a call de venda." } },
+  { id: "treino1", company: g ? "Pizzaria do Exemplo" : "Clínica do Exemplo", contact: "Marina", city: "Campinas · SP", phone: "5500000000000", marca: G.marca, segment: g ? "pizzaria" : "odontologia", fase: "ligar", criterios: { decisor: true }, socios: "ela e o marido", dor: g ? "“quarta-feira é muito fraca”" : "“à noite ninguém responde e o paciente some”", interactions: [{ at: at(27), by: "SDR", dir: "out", txt: g ? "qual é o dia mais fraco aí hoje?" : "e quando o paciente chama à noite, como fica?" }, { at: at(26), by: "lead", dir: "in", txt: g ? "Quarta-feira. Pode me ligar amanhã à tarde" : "fica sem resposta até o outro dia. Pode me ligar" }], porqueLigar: { motivo: "Ela pediu a ligação e já contou o problema.", resultado: "Marcar a call de venda." } },
   { id: "treino2", company: g ? "Sushi do Exemplo" : "Ótica do Exemplo", contact: "Rafael", city: "Sorocaba · SP", phone: "5500000000001", marca: G.marca, segment: g ? "japonês" : "ótica", fase: "respondeu", faturamento: "R$ 80 mil/mês", faturamentoDito: 80000, interactions: [{ at: at(72), by: "lead", dir: "in", txt: "tenho interesse sim, me explica melhor" }] }] };
 function comecar(f, treino, o) {
-  S = { treino: !!treino, marca: G.marca, fila: treino ? "treino" : f.k, ids: [], i: 0, acum: o ? o.acum : 0, desde: Date.now(), toque: Date.now(), n: o ? o.n : { f: 0, a: 0, x: 0, c: 0, p: 0 }, id: o ? o.id : null, vistos: o ? o.vistos || [] : [], lig: 0, ult: null, ex: treino ? EX() : null };
+  S = { treino: !!treino, marca: G.marca, fila: treino ? "treino" : f.k, ids: [], i: 0, acum: o ? o.acum : 0, desde: Date.now(), toque: Date.now(), n: o ? o.n : { f: 0, a: 0, x: 0, c: 0, p: 0 }, id: o ? o.id : null, vistos: o ? o.vistos || [] : [], lig: 0, ult: null, rasc: {}, ex: treino ? EX() : null };
   S.ids = treino ? S.ex.map(x => x.id) : f.ids.filter(i => !S.vistos.includes(i)); S.total = S.ids.length;
   cx.innerHTML = `${treino ? `<div class="tr">Treino: nada é gravado e o telefone é de mentira</div>` : ""}<div class="lb1"><div><div class="tm" id="ltm">00:00</div><small id="lct"></small></div><span class="g"></span><button class="lbt" id="lps">Pausar</button><button class="lbt" id="lfim">Encerrar</button></div><div class="lpg"><i id="lpg"></i></div>
    <div class="lmb"><div class="dk" id="dk"></div><div class="lside" id="lside"></div></div>
@@ -102,20 +102,37 @@ function abertura(l) {
   if (l.noShow || G.fase(l) === "no_show") return oi + "A gente tinha uma conversa marcada e acabou não acontecendo. Consegue falar dois minutos agora?";
   if (G.fase(l) === "call_marcada") return oi + "Estou ligando só para confirmar a nossa conversa" + (D(l.meetingAt) ? ` de ${G.fmt(l.meetingAt)}` : "") + ". Está de pé?";
   if (G.ints(l).some(G.isIn)) return oi + "A gente conversou pelo WhatsApp e fiquei de entender melhor o seu negócio. Pode falar dois minutos?";
-  return oi + `Falo com quem cuida ${/^\(|sem nome/i.test(G.nome(l)) ? "do negócio" : "do " + G.nome(l)}?`;
+  const neg = G.nome(l).replace(/\s*\([^)]*\)/g, "").trim(), ok = neg && !/sem nome/i.test(neg) && neg !== G.quem(l); return oi + (n ? `É você quem cuida ${ok ? "da empresa " + neg : "do negócio"}?` : `Falo com quem cuida ${ok ? "da empresa " + neg : "do negócio"}?`);
 }
-function faltas(l) {
-  const g = G.marca === "gtr", pm = G.marca === "pump", c = G.crit(l), q = [];
-  if (!temValor(G.quem(l))) q.push(["nome", "Com quem eu falo?"]);
-  if (!c.decisor) q.push(["decisor", "É você quem decide sobre isso ou tem mais alguém?"]);
-  if (!temValor(l.dor) && !c.dor) q.push(["dor", g ? "Qual é o dia da semana mais fraco aí hoje?" : pm ? "O que mais trava as vendas hoje?" : "O que acontece com quem chama no WhatsApp à noite ou no meio do atendimento?"]);
-  if (!temValor(l.comoVende) && !temValor(l.qualificacao) && !temValor(l.pedidosDia)) q.push(["vende", g ? "Vende mais no salão, no delivery próprio ou no iFood?" : pm ? "De onde vem a maior parte dos clientes hoje?" : "Mais ou menos quantas pessoas chamam por dia?"]);
-  if (!temValor(l.faturamentoDito) && !temValor(l.faturamento)) q.push(["fat", "Hoje entra mais ou menos quanto por mês? Pode ser uma faixa."]);
-  return q;
+const MINF = () => G.marca === "gtr" ? 50000 : 30000, rs = n => "R$ " + Math.round(n).toLocaleString("pt-BR"), rasc = l => S.rasc[l.id] = S.rasc[l.id] || {};
+const numFat = v => { let k = Number(String(v || "").replace(/[^\d.,]/g, "").replace(/\.(?=\d{3})/g, "").replace(",", ".")); return k > 0 ? (k < 5000 ? k * 1000 : k) : 0 };
+// o que precisa estar claro antes da call de venda: [chave, nome, valor que já temos, pergunta, dica do campo, essencial]
+function ficha(l) {
+  const g = G.marca === "gtr", pm = G.marca === "pump", c = G.crit(l), q = l.qualifTier || {}, t = v => temValor(v) && v !== true && v !== false ? txt(v) : "", est = Number(typeof l.faturamentoEstimado === "object" && l.faturamentoEstimado ? l.faturamentoEstimado.valor : l.faturamentoEstimado) || 0;
+  return [
+    ["fat", "Faturamento", (/^\s*\d{4,}\s*$/.test(txt(l.faturamento)) ? rs(+l.faturamento) + "/mês" : t(l.faturamento)) || (Number(l.faturamentoDito) > 0 ? rs(l.faturamentoDito) + "/mês" : ""), "Hoje entra mais ou menos quanto por mês? Pode ser uma faixa." + (est ? ` (estimamos ${rs(est)})` : ""), "Em mil reais por mês. Ex.: 80", 1],
+    ["socios", "Sócios", t(l.socios) || t(l.socio) || (l.lemitAt ? t(l.lemitResumo) : ""), "Você toca sozinho ou tem sócio?", "Ex.: ele e o irmão", 1],
+    ["decisor", "Quem decide", c.decisor ? (/^sim\W*$/i.test(t(l.decisor)) ? "" : t(l.decisor)) || "A pessoa com quem falamos" : "", "Para fechar algo assim, decide sozinho ou alguém participa?", "Ex.: ele decide com a esposa", 1],
+    ["dor", "Principal problema", t(l.dor) || (c.dor ? "Já contou na conversa" : ""), g ? "Qual é o dia da semana mais fraco aí hoje?" : pm ? "O que mais trava as vendas hoje?" : "O que acontece com quem chama no WhatsApp à noite ou no meio do atendimento?", "Do jeito que ele falou", 1],
+    ["vol", g ? "Pedidos por dia" : pm ? "Clientes por mês" : "Conversas por dia", [l.cotacoesDia, l.pedidosDia, l.volume].map(t).find(v => /\d/.test(v.replace(/\(.*?\)/g, ""))) || (temValor(l.cotacoesSemana) ? txt(l.cotacoesSemana) + " por semana" : ""), g ? "Num dia normal, saem quantos pedidos?" : pm ? "Vocês atendem quantos clientes por mês?" : "Mais ou menos quantas pessoas chamam por dia?", "Ex.: 40", 0],
+    g || pm ? ["vende", "Como vende", t(l.comoVende) || t(l.qualificacao), g ? "Vende mais no salão, no delivery próprio ou no iFood?" : "De onde vem a maior parte dos clientes?", g ? "Ex.: mais iFood, salão no fim de semana" : "Ex.: indicação e Instagram", 0]
+      : ["resp", "Quem responde o WhatsApp", t(l.quemResponde) || t(l.equipe), "Quem responde o WhatsApp hoje?", "Ex.: ele e uma atendente", 0],
+    ["inv", "Marketing hoje", t(l.investeHoje) || t(q.trafegoPago) || t(l.trafegoPago) || t(q.agencia) || t(l.agencia), "Faz anúncio ou tem agência hoje? Investe quanto?", "Ex.: agência, R$ 1.500 por mês", 0],
+  ];
 }
-function fatos(l) {
-  const a = [["Dor", l.dor], ["Faturamento", l.faturamento || (l.faturamentoDito ? "R$ " + Number(l.faturamentoDito).toLocaleString("pt-BR") + "/mês" : "")], ["Como vende", l.comoVende || l.pedidosDia || l.qualificacao], ["Objeção", l.objecao], ["Momento", l.momento], ["Oferta", l.oferta], ["Ramo", l.segment]].filter(x => temValor(x[1]));
-  return a.slice(0, 4);
+const falta = l => ficha(l).filter(x => !x[2] && !rasc(l)[x[0]]);
+const FALA = { fat: "o faturamento", socios: "se ele tem sócio", decisor: "quem decide", dor: "o principal problema" };
+const fatN = l => { const d = numFat(rasc(l).fat) || Number(l.faturamentoDito); if (d > 0) return d; const t = txt(l.faturamento); if (/^\s*\d{4,}\s*$/.test(t)) return +t; const m = t.match(/(?:abaixo|menos) de R?\$?\s*(\d{1,3})\s*(?:mil|k)/i); return m ? m[1] * 1000 - 1 : 0 };
+function pronta(l) {
+  const f = ficha(l), d = rasc(l), e = f.filter(x => x[5] && !x[2] && !d[x[0]]).map(x => FALA[x[0]]), v = fatN(l), n = f.filter(x => x[2] || d[x[0]]).length;
+  const j = e.length > 1 ? e.slice(0, -1).join(", ") + " e " + e.slice(-1) : e[0];
+  return { n, t: f.length, e, j, baixo: v > 0 && v < MINF(), msg: v > 0 && v < MINF() ? `Fatura menos de ${rs(MINF())} por mês. Combine com o Timóteo antes de marcar a call.` : e.length ? `Antes de marcar a call, descubra ${j}.` : "Pode marcar a call de venda." };
+}
+function painelCall(l) {
+  const f = ficha(l), d = rasc(l), p = pronta(l), tem = f.filter(x => x[2] || d[x[0]]), nao = f.filter(x => !x[2] && !d[x[0]]);
+  return `<div class="pc-h"><h4>Para a call de venda</h4><span>${p.n} de ${p.t}</span></div><div class="pc-b" aria-hidden="true">${f.map(x => `<i class="${x[2] || d[x[0]] ? "on" : ""}"></i>`).join("")}</div><p class="pc-m${p.baixo ? " bx" : p.e.length ? "" : " ok"}">${esc(p.msg)}</p>
+   ${nao.length ? `<h5>Falta pegar</h5><ul class="pc-l">${nao.map(x => `<li><button data-pk="${x[0]}"><b>${x[1]}</b><span>${esc(x[3])}</span><em>Anotar</em></button></li>`).join("")}</ul>` : ""}
+   ${tem.length ? `<h5>Já temos</h5><ul class="pc-l">${tem.map(x => `<li class="on"><b>${x[1]}</b><span>${esc(d[x[0]] ? (x[0] === "fat" && numFat(d.fat) ? rs(numFat(d.fat)) + "/mês" : d[x[0]]) : corta(x[2], 150))}</span>${d[x[0]] ? `<button data-pk="${x[0]}" class="ed">Corrigir</button>` : ""}</li>`).join("")}</ul>` : ""}`;
 }
 function cheia(l) {
   const lg = (Array.isArray(l.ligacoes) ? l.ligacoes : []).slice(-6).reverse(), ms = G.ints(l).filter(i => !G.isNote(i));
@@ -124,16 +141,16 @@ function cheia(l) {
    ${ms.length ? `<div class="grp"><div class="msgs">${ms.slice(-20).map(G.mHtml).join("")}</div></div>` : ""}${l.notes ? `<div class="grp gpad" style="white-space:pre-wrap;font-size:14px">${esc(txt(l.notes))}</div>` : ""}`;
 }
 function carta(l) {
-  const p = S.treino ? [3, "Pronto para ligar"] : G.prioLig(l) || [5, l.soLigacao ? "Primeira ligação" : "Primeiro contato"], q = l.porqueLigar && typeof l.porqueLigar === "object" ? l.porqueLigar : {}, fs = fatos(l), fq = faltas(l).slice(0, 3), ms = G.ints(l).filter(i => !G.isNote(i)).slice(-2);
+  const p = S.treino ? [3, "Pronto para ligar"] : G.prioLig(l) || [5, l.soLigacao ? "Primeira ligação" : "Primeiro contato"], q = l.porqueLigar && typeof l.porqueLigar === "object" ? l.porqueLigar : {}, ms = G.ints(l).filter(i => !G.isNote(i)).slice(-2);
   const lg = (Array.isArray(l.ligacoes) ? l.ligacoes : []).slice(-1)[0], limpa = t => txt(t).replace(/\s*\((?:sugerir|sugest)[^)]*\)/gi, ""), porque = corta(limpa(q.motivo || q.pronto || ""), 230), alvo = corta(limpa(q.resultado || ""), 150), passo = !porque && l.nextAction && !/^não atendeu/i.test(l.nextAction) ? corta(l.nextAction, 230) : "";
   return `<span class="selo s">Atendeu</span><span class="selo n">Não atendeu</span><div class="sc1">
    <div class="ch">${G.av(l)}<div><h2>${esc(G.nome(l))}</h2><p>${esc([G.quem(l), l.city].filter(Boolean).join(" · ") || G.origem(l))}</p></div></div>
-   <div class="cpl"><span class="pl ${p[0] <= 2 ? "red" : "ac"}">${esc(p[1])}</span><span class="pl">${esc(G.origem(l))}</span>${G.crit(l).decisor ? `<span class="pl green">Decide</span>` : ""}</div>
+   <div class="cpl"><span class="pl ${p[0] <= 2 ? "red" : "ac"}">${esc(p[1])}</span>${fatN(l) >= 1000 ? `<span class="pl${fatN(l) < MINF() ? " red" : " green"}">${fatN(l) % 1000 === 999 ? "Abaixo de R$ " + Math.ceil(fatN(l) / 1000) : "R$ " + Math.round(fatN(l) / 1000)} mil/mês</span>` : `<span class="pl">Sem faturamento</span>`}<span class="pl">${esc(G.origem(l))}</span>${G.crit(l).decisor ? `<span class="pl green">Decide</span>` : ""}</div>
    <div class="ctl"><a data-a="lig">${esc(S.treino ? "(00) 00000-0000" : G.foneFmt(l.phone).replace("+55 ", ""))}</a><button data-cp="${esc(G.foneFmt(l.phone))}">Copiar</button></div>
    <div class="cx ab"><h4>Comece assim</h4><p>${esc(abertura(l))}</p></div>
+   <div class="cx pc" data-pc>${painelCall(l)}</div>
+   ${temValor(l.objecao) ? `<div class="cx"><h4>Objeção que ele já deu</h4><p>${esc(corta(l.objecao, 170))}</p></div>` : ""}
    ${porque || alvo || passo ? `<div class="cx"><h4>${porque || alvo ? "Por que ligar" : "Próximo passo"}</h4><p>${esc([porque, alvo].filter(Boolean).join(" ") || passo)}</p></div>` : ""}
-   ${fs.length ? `<div class="cx"><h4>O que já sabemos</h4><ul>${fs.map(([k, v]) => `<li><b>${k}:</b> ${esc(corta(v, 170))}</li>`).join("")}</ul></div>` : ""}
-   ${fq.length ? `<div class="cx pg"><h4>Pergunte na ligação</h4><ul>${fq.map(x => `<li>${esc(x[1])}</li>`).join("")}</ul></div>` : ""}
    ${ms.length ? `<div class="cx"><h4>Última conversa no WhatsApp</h4><ul>${ms.map(i => `<li class="um${G.isIn(i) ? "" : " o"}"><small>${G.isIn(i) ? "Ele" : "Nós"} · ${esc(G.ago(i.at))}</small>${esc(corta(i.txt || i.text, 220))}</li>`).join("")}</ul></div>` : ""}
    ${lg ? `<div class="cx"><h4>Última ligação</h4><p>${esc(G.fmt(lg.at))} · ${esc(lg.por || "")} · ${esc(lg.resultado || "")}${lg.notas ? ": " + esc(corta(lg.notas, 170)) : ""}</p></div>` : ""}
    <button class="cmais" data-mais>Ver ficha completa</button><div class="cful" hidden></div></div>`;
@@ -144,13 +161,17 @@ function mostrar() {
   const l = S.l = pega(S.ids[S.i]), sobra = S.ids.length - S.i - 1; dk.innerHTML = `${sobra > 1 ? `<div class="gc b"></div>` : ""}${sobra ? `<div class="gc a"></div>` : ""}<article class="ct" id="ct" tabindex="-1">${carta(l)}</article>`;
   const dg = G.digits(l.phone); cx.querySelectorAll("a[data-a=lig]").forEach(a => S.treino ? a.removeAttribute("href") : a.href = "tel:+" + dg); const wa = cx.querySelector("[data-a=wa]"); if (S.treino) wa.removeAttribute("href"); else wa.href = G.waUrl(dg);
   $("#lside").innerHTML = `<h3>Ficha completa</h3><div class="cful">${cheia(l)}</div>`; $("#lside").scrollTop = 0;
-  const ct = $("#ct"); ct.onclick = e => { const m = e.target.closest("[data-mais]"); if (m) { const f = ct.querySelector(".cful"); if (!f.innerHTML) f.innerHTML = cheia(l); f.hidden = !f.hidden; m.textContent = f.hidden ? "Ver ficha completa" : "Esconder ficha" } const c = e.target.closest("[data-cp]"); if (c) { try { navigator.clipboard.writeText(c.dataset.cp).then(() => { c.textContent = "Copiado" }) } catch (x) {} } if (e.target.closest("[data-a=lig]")) acoes(e) };
+  const ct = $("#ct"); ct.onclick = e => { const m = e.target.closest("[data-mais]"); if (m) { const f = ct.querySelector(".cful"); if (!f.innerHTML) f.innerHTML = cheia(l); f.hidden = !f.hidden; m.textContent = f.hidden ? "Ver ficha completa" : "Esconder ficha" } const c = e.target.closest("[data-cp]"); if (c) { try { navigator.clipboard.writeText(c.dataset.cp).then(() => { c.textContent = "Copiado" }) } catch (x) {} } if (e.target.closest("[data-a=lig]")) acoes(e); const k = e.target.closest("[data-pk]"); if (k) anotar(l, k) };
   arrastar(ct);
+}
+function anotar(l, b) {
+  const k = b.dataset.pk, x = ficha(l).find(y => y[0] === k), li = b.closest("li"), pc = b.closest("[data-pc]"); li.innerHTML = `<form><label><b>${x[1]}</b><input${k === "fat" ? ' inputmode="decimal"' : ""} placeholder="${esc(x[4])}" value="${esc(rasc(l)[k] || "")}" autocomplete="off"></label><button>OK</button></form>`;
+  const f = li.firstChild, i = f.querySelector("input"); i.focus(); let feito = false; const fim = () => { if (feito) return; feito = true; const v = i.value.trim(); if (v) rasc(l)[k] = v; else delete rasc(l)[k]; if (pc.isConnected) pc.innerHTML = painelCall(l) }; f.onsubmit = e => { e.preventDefault(); fim() }; i.onblur = () => setTimeout(fim, 120);
 }
 function arrastar(ct) {
   let x0 = 0, y0 = 0, dx = 0, on = false, id = null, t0 = 0; const s = ct.querySelector(".selo.s"), n = ct.querySelector(".selo.n");
   const poe = d => { ct.style.transform = d ? `translateX(${d}px) rotate(${d / 26}deg)` : ""; s.style.opacity = Math.min(1, Math.max(0, d / 90)); n.style.opacity = Math.min(1, Math.max(0, -d / 90)) };
-  ct.addEventListener("pointerdown", e => { if (e.target.closest("a,button") || (e.pointerType === "mouse" && e.button)) return; x0 = e.clientX; y0 = e.clientY; id = e.pointerId; on = false; dx = 0; t0 = Date.now(); ct.classList.remove("vai") });
+  ct.addEventListener("pointerdown", e => { if (e.target.closest("a,button,input,label") || (e.pointerType === "mouse" && e.button)) return; x0 = e.clientX; y0 = e.clientY; id = e.pointerId; on = false; dx = 0; t0 = Date.now(); ct.classList.remove("vai") });
   ct.addEventListener("pointermove", e => { if (e.pointerId !== id) return; const mx = e.clientX - x0, my = e.clientY - y0; if (!on) { if (Math.abs(mx) < 10) return; if (Math.abs(my) > Math.abs(mx)) { id = null; return } on = true; try { ct.setPointerCapture(id) } catch (x) {} } dx = mx; poe(dx) });
   const fim = e => { if (e.pointerId !== id) return; id = null; if (!on) return; on = false; ct.classList.add("vai"); const v = Math.abs(dx) / Math.max(1, Date.now() - t0); if (e.type === "pointerup" && (Math.abs(dx) > Math.min(130, ct.offsetWidth * .3) || (v > .7 && Math.abs(dx) > 55))) { const d = dx > 0 ? 1 : -1; vib(12); poe(d * 70); (d > 0 ? atendeu : naoAtendeu)() } else poe(0) };
   ct.addEventListener("pointerup", fim); ct.addEventListener("pointercancel", fim);
@@ -195,12 +216,12 @@ function naoAtendeu() {
   };
 }
 function atendeu() {
-  if (!S || document.querySelector(".lfs")) return; const l = S.l, st = {}, va = vagas(), vo = voltas(), fq = faltas(l), prox = S.ids.length - S.i > 1;
+  if (!S || document.querySelector(".lfs")) return; const l = S.l, st = {}, va = vagas(), vo = voltas(), fq = ficha(l).filter(x => !x[2]), semNome = !temValor(G.quem(l)), prox = S.ids.length - S.i > 1;
   const f = folha(`<header><div><h2>Como foi a ligação?</h2><p>${esc(G.nome(l))}</p></div>${X}</header><div class="cp">
    ${ops("res", [["call", "Marcou a call"], ["volta", "Ligar de novo", "Pediu outro horário ou falei com outra pessoa"], ["pensa", "Vai pensar", "Continua sendo cuidado pelo WhatsApp"], ["nao", "Sem interesse ou não serve"], ["errado", "Número errado"]], "", true)}
    <div data-bl hidden></div>
    <div class="q" data-nt hidden><b>O que ele falou? <small>do jeito dele</small></b><div class="ops" data-at style="margin-bottom:9px"></div><textarea placeholder="Pode ditar pelo microfone do teclado" aria-label="O que ele falou"></textarea></div>
-   ${fq.length ? `<details data-fx hidden><summary>Completar a ficha <small>${fq.length} ${fq.length === 1 ? "dado" : "dados"} em falta</small></summary><div class="in">${fq.map(([k, p]) => k === "decisor" ? `<label class="sw" style="box-shadow:none;background:var(--card2)"><span style="color:var(--ink)">Ele decide sozinho</span><input type="checkbox" role="switch" data-k="decisor"></label>` : `<label>${{ nome: "Nome de quem falou", dor: "Principal problema dele", vende: G.marca === "gtr" ? "Onde vende mais (salão, delivery, iFood)" : G.marca === "pump" ? "De onde vêm os clientes hoje" : "Quantas pessoas chamam por dia", fat: "Faturamento por mês, em mil reais" }[k]}<input data-k="${k}"${k === "fat" ? ' inputmode="decimal" placeholder="Ex.: 80"' : ""}></label>`).join("")}</div></details>` : ""}
+   ${fq.length || semNome ? `<div class="q dd" data-fx hidden><b>O que ainda falta saber <small>preencha o que descobriu</small></b>${semNome ? `<label>Nome de quem falou<input data-k="nome"></label>` : ""}${fq.map(x => `<label>${x[1]}${x[5] ? ' <i>importante</i>' : ""}<input data-k="${x[0]}"${x[0] === "fat" ? ' inputmode="decimal"' : ""} placeholder="${esc(x[4])}" value="${esc(rasc(l)[x[0]] || "")}"></label>`).join("")}</div>` : ""}
    <p class="er" hidden></p></div><footer hidden><button class="gd">${prox ? "Salvar e ir para o próximo" : "Salvar"}</button></footer>`);
   const bl = f.querySelector("[data-bl]"), nt = f.querySelector("[data-nt]"), ta = nt.querySelector("textarea"), fx = f.querySelector("[data-fx]"), at = f.querySelector("[data-at]");
   const AT = { volta: ["Falei com funcionário", "Estava ocupado", "Pediu para ligar depois"], pensa: ["Quer ver por escrito", "Vai falar com o sócio", "Achou interessante"], call: ["Quer ver funcionando", "Quer resolver logo"], nao: [], errado: [] };
@@ -209,7 +230,7 @@ function atendeu() {
   ligaOps(f, st, g => {
     if (g === "res") { const gr = f.querySelector("[data-g=res]"), dn = gr.classList.toggle("um1"); if (!dn) { gr.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", false)); bl.hidden = nt.hidden = true; if (fx) fx.hidden = true; f.querySelector("footer").hidden = true; return } const r = st.res; st.t = null; st.mot = null; bl.hidden = r === "pensa" || r === "errado";
       bl.className = "q"; bl.innerHTML = r === "call" ? `<b>Dia e hora da call</b>` + quando("sl", va) : r === "volta" ? `<b>Ligar quando?</b>` + quando("sl", vo) : r === "nao" ? `<b>Qual foi o motivo?</b>` + ops("mot", [["Já tem quem faça", "Já tem quem faça"], ["Sem dinheiro agora", "Sem dinheiro agora"], ["Negócio pequeno demais", "Negócio pequeno demais"], ["Não quis ouvir", "Não quis ouvir"], ["Fechou o negócio", "Fechou o negócio"], ["Pediu para não ligar mais", "Pediu para não ligar mais"]], "") + `<label class="sw" style="margin-top:10px"><span>Guardar para falar daqui a 30 dias</span><input type="checkbox" role="switch" data-gd checked></label>` : "";
-      nt.hidden = r === "errado"; at.innerHTML = (AT[r] || []).map(t => `<button type="button" data-t="${t}">${t}</button>`).join(""); at.hidden = !at.innerHTML; if (fx) fx.hidden = r === "errado"; f.querySelector("footer").hidden = false;
+      nt.hidden = r === "errado"; at.innerHTML = (AT[r] || []).map(t => `<button type="button" data-t="${t}">${t}</button>`).join(""); at.hidden = !at.innerHTML; if (fx) fx.hidden = r === "errado" || r === "nao"; delete f.dataset.ok; f.querySelector(".gd").textContent = prox ? "Salvar e ir para o próximo" : "Salvar"; f.querySelector("footer").hidden = false;
       nt.querySelector("b small").textContent = r === "nao" ? "opcional" : "do jeito dele"; f.querySelector(".er").hidden = true; setTimeout(() => (bl.hidden ? nt : bl).scrollIntoView({ block: "nearest", behavior: "smooth" }), 40) }
     if (g === "sl") { const d = new Date(+st.sl); bl.querySelector("[data-d]").value = dLoc(d); bl.querySelector("[data-h]").value = hLoc(d); conf() }
     if (g === "mot") { const s = bl.querySelector("[data-gd]"); if (/não ligar mais|Fechou o neg/.test(st.mot)) { s.checked = false; s.disabled = /não ligar mais/.test(st.mot) } else s.disabled = false }
@@ -221,16 +242,19 @@ function atendeu() {
     if ((r === "call" || r === "volta") && !st.t) return erro("Escolha o dia e a hora."); if (st.t && st.t < Date.now()) return erro("Esse horário já passou.");
     if (r === "nao" && !st.mot) return erro("Escolha o motivo."); if (["call", "volta", "pensa"].includes(r) && !notas) return erro("Conte em uma frase o que ele falou.");
     const up = { retornoLigacaoEm: null, ligarDepoisDe: null, criterios: {} }, hj = new Date().toISOString(); let res = "", tp = "a";
-    const v = {}; f.querySelectorAll("[data-k]").forEach(i => v[i.dataset.k] = i.type === "checkbox" ? i.checked : i.value.trim());
-    if (v.nome) up.contact = v.nome; if (v.decisor) up.criterios.decisor = true; if (v.dor) { up.dor = v.dor; up.criterios.dor = true } if (v.vende) up[G.marca === "pandora" ? "pedidosDia" : "comoVende"] = v.vende + " (dito na ligação)";
-    if (v.fat) { let k = Number(v.fat.replace(/[^\d.,]/g, "").replace(/\.(?=\d{3})/g, "").replace(",", ".")); if (k > 0) { if (k < 5000) k *= 1000; up.faturamentoDito = Math.round(k); up.faturamento = "R$ " + Math.round(k).toLocaleString("pt-BR") + "/mês (dito na ligação)" } }
-    if (r === "call") { res = "Marcou reunião"; tp = "c"; up.criterios.aceitou = true; Object.assign(up, { meetingAt: st.t.toISOString(), fase: "call_marcada", vesperaEnviadaEm: null, confirmouVespera: false, confirmacaoDiaEm: null, lembrete1hEm: null, link10Em: null, confirmacao: "pendente", resultadoCall: null, noShow: false, horarioProposto: null, remarcarTentativas: 0, nextAction: "Reunião marcada por ligação: SDR manda confirmação com dia, hora e link" }) }
+    const v = {}, dados = []; f.querySelectorAll("[data-k]").forEach(i => { v[i.dataset.k] = i.value.trim(); if (S.rasc[l.id] && i.dataset.k !== "nome") { if (v[i.dataset.k]) rasc(l)[i.dataset.k] = v[i.dataset.k]; else delete rasc(l)[i.dataset.k] } });
+    if (r === "call" && !f.dataset.ok) { const p = pronta(l), av = p.baixo ? p.msg : p.e.length ? `Ainda falta saber ${p.j}. Pergunte antes de desligar, se der.` : ""; if (av) { f.dataset.ok = 1; erro(av); f.querySelector(".gd").textContent = "Marcar a call mesmo assim"; return } }
+    const dito = " (dito na ligação)"; if (v.nome) up.contact = v.nome;
+    if (v.fat) { const k = numFat(v.fat); if (k) up.faturamentoDito = Math.round(k); up.faturamento = (k ? rs(k) + "/mês" : v.fat) + dito; dados.push("faturamento " + (k ? rs(k) : v.fat)) }
+    if (v.socios) { up.socios = v.socios + dito; dados.push("sócios: " + v.socios) } if (v.decisor) { up.decisor = v.decisor + dito; up.criterios.decisor = true; dados.push("quem decide: " + v.decisor) } if (v.dor) { up.dor = v.dor; up.criterios.dor = true; dados.push("problema: " + v.dor) }
+    if (v.vol) { up.pedidosDia = v.vol + dito; dados.push("volume: " + v.vol) } if (v.vende) { up.comoVende = v.vende + dito; dados.push("como vende: " + v.vende) } if (v.resp) { up.quemResponde = v.resp + dito; dados.push("responde o WhatsApp: " + v.resp) } if (v.inv) { up.investeHoje = v.inv + dito; dados.push("marketing hoje: " + v.inv) }
+    if (r === "call") { res = "Marcou reunião"; tp = "c"; up.criterios.aceitou = true; Object.assign(up, { meetingAt: st.t.toISOString(), fase: "call_marcada", vesperaEnviadaEm: null, confirmouVespera: false, confirmacaoDiaEm: null, lembrete1hEm: null, link10Em: null, confirmacao: "pendente", resultadoCall: null, noShow: false, horarioProposto: null, remarcarTentativas: 0, nextAction: "Reunião marcada por ligação: SDR manda confirmação com dia, hora e link" + (pronta(l).e.length ? ". Falta saber: " + pronta(l).j : "") }) }
     else if (r === "volta") { res = "Atendeu, ligar de novo"; Object.assign(up, { fase: "ligar", retornoLigacaoEm: st.t.toISOString(), nextAction: `${eu() || "Vendedor"} liga de novo ${G.fmt(st.t)} (combinado na ligação)` }) }
     else if (r === "pensa") { res = "Atendeu, vai pensar"; Object.assign(up, { fase: "qualificando", proximoToqueEm: dLoc(new Date(Date.now() + 2 * DIA)), nextAction: "Atendeu e vai pensar: SDR retoma pelo WhatsApp com base no que ele falou" }) }
     else if (r === "errado") { res = "Número errado"; Object.assign(up, { telefoneInvalido: true, nextAction: "Número errado: achar outro telefone antes de ligar de novo" }) }
     else { const g = bl.querySelector("[data-gd]").checked, para = /não ligar mais/.test(st.mot); res = "Sem interesse: " + st.mot.toLowerCase(); up.objecao = st.mot;
       Object.assign(up, g ? { fase: "nutricao", proximoToqueEm: dLoc(new Date(Date.now() + 30 * DIA)), nextAction: "Sem interesse agora (" + st.mot.toLowerCase() + "): retomar em 30 dias" } : { fase: "perdido", motivoPerda: st.mot, nextAction: para ? "Pediu para não ligar mais: não contatar" : "Encerrado: " + st.mot.toLowerCase() }); if (para) up.naoContatar = true }
-    gravar(f, res, notas, up, {}, tp, 1);
+    gravar(f, res, notas, up, dados.length ? { dados: dados.join("; ") } : {}, tp, 1);
   };
 }
 
@@ -238,7 +262,7 @@ function atendeu() {
 async function gravar(f, res, notas, up, extra, tp, lado) {
   const b = f.querySelector(".gd"), l = S.l, at = new Date().toISOString(); b.disabled = true; b.textContent = "Salvando…";
   const d = S.lig ? Math.min(3 * 3600, Math.round((Date.now() - S.lig) / 1000)) : null, lg = Object.assign({ at, tipo: "Ligação (telefone)", resultado: res, notas, por: eu() || "Gustavo", via: "iniciar ligações" }, d ? { duracaoSeg: d } : {}, extra);
-  const nota = { at, by: lg.por, dir: "note", type: "ligacao", txt: `Ligação (telefone) · ${res}${notas ? ": " + notas : ""}` }; up.updatedAt = at; if (up.criterios && !Object.keys(up.criterios).length) delete up.criterios;
+  const nota = { at, by: lg.por, dir: "note", type: "ligacao", txt: `Ligação (telefone) · ${res}${notas ? ": " + notas : ""}${extra.dados ? " · " + extra.dados : ""}` }; up.updatedAt = at; if (up.criterios && !Object.keys(up.criterios).length) delete up.criterios;
   const antes = {}; Object.keys(up).forEach(k => antes[k] = l[k] === undefined ? null : l[k]);
   try {
     if (!S.treino) await registra(l.id, lg, nota, up);
@@ -264,7 +288,7 @@ async function desfazer() {
 function encerrar(acabou) {
   if (!S) return; acabou = acabou === true; const s = seg(), n = S.n, tr = S.treino; S.acum = s; S.desde = 0; salvarSessao(true, true); if (!tr) guarda.por("sessao", null); clearInterval(tique);
   cx.innerHTML = topoFechar + `<div class="lini"><div><h1>${tr ? "É assim que funciona" : acabou ? "Fila concluída" : "Bom trabalho" + (eu() ? ", " + esc(eu()) : "")}</h1>${tr ? `<p>Quando for de verdade, cada carta é um lead seu e tudo o que você marcar vai para o CRM.</p>` : `<div class="lsm"><div><b>${dur(s)}</b><small>dedicados a ligações</small></div><div><b>${n.f}</b><small>ligações registradas</small></div><div><b>${n.a}</b><small>atenderam${n.f ? " · " + Math.round(100 * n.a / n.f) + "%" : ""}</small></div><div><b>${n.c}</b><small>calls marcadas</small></div><div><b>${n.x}</b><small>não atenderam</small></div></div>`}
-   ${tr && (!window.EU || EU.papel !== "admin") ? opiniao() : ""}${tr ? `<button class="lgo" data-l="ini">Ir para a fila real</button>` : ""}<button class="lgo${tr ? " s" : ""}" data-l="fechar">${tr ? "Agora não" : "Voltar ao CRM"}</button></div></div>`;
+   ${tr ? opiniao() : ""}${tr ? `<button class="lgo" data-l="ini">Ir para a fila real</button>` : ""}<button class="lgo${tr ? " s" : ""}" data-l="fechar">${tr ? "Agora não" : "Voltar ao CRM"}</button></div></div>`;
   S = null; if (tr) guarda.por("viu_" + N, "testou"); const i = cx.querySelector("[data-l=ini]"); if (i) i.onclick = telaInicio; ligaOpiniao();
 }
 const opiniao = () => `<div class="q" data-op><p style="margin-bottom:8px">O que você achou?</p><div class="ops"><button data-n="1">Gostei</button><button data-n="0">Precisa melhorar</button></div><textarea hidden rows="2" style="width:100%;margin-top:9px;border:0;border-radius:14px;padding:12px 14px;font-size:16px;background:var(--card)" placeholder="O que mudaria? (opcional)"></textarea><button class="lgo s" hidden data-env style="width:100%;margin-top:9px">Enviar opinião</button></div>`;
@@ -297,7 +321,7 @@ window.LigPainel = () => { pintarEquipe(); lerEquipe() }; setInterval(() => { if
 
 /* ---------- convite para o time testar ---------- */
 function convite() {
-  if (!window.EU || EU.papel === "admin" || window.LIGANDO) return; const v = guarda.ler("viu_" + N, null); if (v === "testou" || v === "nao" || (v && Date.now() - v < 20 * H)) return; const vez = guarda.ler("vez_" + N, 0) + 1; guarda.por("vez_" + N, vez);
+  if (!window.EU || window.LIGANDO) return; const v = guarda.ler("viu_" + N, null); if (v === "testou" || v === "nao" || (v && Date.now() - v < 20 * H)) return; const vez = guarda.ler("vez_" + N, 0) + 1; guarda.por("vez_" + N, vez);
   const c = document.createElement("div"); c.className = "conv"; c.setAttribute("role", "dialog"); c.setAttribute("aria-modal", "true");
   c.innerHTML = `<div><div class="cdm" aria-hidden="true"><i></i><i></i><i>${IC.ph}</i></div><h2>${esc(EU.nome)}, quer testar um jeito novo de ligar?</h2><p>Um lead por vez, com o que você precisa saber na tela. Atendeu, arraste para a direita. Não atendeu, para a esquerda. O CRM se atualiza sozinho.</p><p>É opcional: a lista de sempre continua na aba Ligações.</p><button class="lgo" data-c="t">Testar com leads de exemplo</button><button class="lgo s" data-c="d">${vez >= 3 ? "Não mostrar mais" : "Agora não"}</button></div>`;
   document.body.append(c); c.querySelector("[data-c=t]").focus({ preventScroll: true });
